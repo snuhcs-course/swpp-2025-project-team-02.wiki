@@ -1,4 +1,8 @@
-# Fortuna.
+# 🔮 Fortuna.
+
+## 🎨 Design Documentation
+
+## 📝 Requirements and Specifications
 
 ## 👨🏻‍💻 Meeting Logs
 
