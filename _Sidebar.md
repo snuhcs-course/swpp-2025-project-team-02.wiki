@@ -1,9 +1,19 @@
-## Project Overview
+<details>
+<summary> Project Overview </summary>
 - [[Home]]
+</details>
 
-## Design Documentation
+<details>
+<summary> Design Documentation </summary>
+- [[Home]]
+</details>
 
-## Requirements and Specifications
+<details>
+<summary> Requirements and Specifications </summary>
+- [[Home]]
+</details>
 
-## Meeting Logs
+<details>
+<summary> Meeting Logs </summary>
 - [[Meeting Logs/2025-09-11]]
+</details>
