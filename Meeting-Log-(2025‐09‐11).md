@@ -1,5 +1,3 @@
-# Meeting Log (2025-09-11)
-
 ## Attendees
 
 * Ji Hyeok Kang (2019-12731)
