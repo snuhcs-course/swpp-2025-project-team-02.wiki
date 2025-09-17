@@ -6,4 +6,4 @@
 
 ## 👨🏻‍💻 Meeting Logs
 
-- [[💡 Main Project Idea Discussion|Meeting Logs 2025 09 11]]
+- [[💡 Main Project Idea Discussion(0911)|Meeting Logs 2025 09 11]]
