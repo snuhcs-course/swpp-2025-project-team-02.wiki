@@ -1,19 +1,5 @@
-<details>
-<summary> Project Overview </summary>
-- [[Home]]
-</details>
+# Fortuna.
 
-<details>
-<summary> Design Documentation </summary>
-- [[Home]]
-</details>
+## 👨🏻‍💻 Meeting Logs
 
-<details>
-<summary> Requirements and Specifications </summary>
-- [[Home]]
-</details>
-
-<details>
-<summary> Meeting Logs </summary>
-- [[Meeting Logs/2025-09-11]]
-</details>
+- [[💡 Main Project Idea Discussion|Meeting Logs 2025 09 11]]
