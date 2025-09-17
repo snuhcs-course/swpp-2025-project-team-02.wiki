@@ -17,11 +17,12 @@
 * The team selected **an AI-based personalized fortune-telling service** (idea initially proposed by Chang A) as the project topic through voting.
 * Core feature: Users upload daily photos, which are combined with fortune data (사주) to generate next-day personalized fortune content.
 * UX direction: Encourage users to take and upload a daily photo (similar to *BeReal*) → no text input at the start.
+* Iteration 1 PM -> Chang A
 
 ## Action Items
 
 * [ ] Each member prepares a **rough visual sketch** of the service by **Sep 12**.
-* [ ] **Chang A Kim** will draft the **pre-proposal** by **Sep 12**.
+* [ ] Chang A will draft the **pre-proposal** by **Sep 12**.
 * [ ] Next meeting scheduled for **Sep 14, 8:00 PM (Zoom)**.
 
 ## Discussion Notes
