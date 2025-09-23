@@ -4,7 +4,7 @@
 
 ## 📝 Requirements and Specifications
 - [[👨‍🦰 User story]]
-
+- [[🔬 Research & PoC]]
 
 ## 👨🏻‍💻 Meeting Logs
 
