@@ -3,6 +3,8 @@
 ## 🎨 Design Documentation
 
 ## 📝 Requirements and Specifications
+- [[👨‍🦰 User story]]
+
 
 ## 👨🏻‍💻 Meeting Logs
 
