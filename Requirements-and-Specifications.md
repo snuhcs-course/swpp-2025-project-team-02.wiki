@@ -1,4 +1,4 @@
-# Requirements and Specifications
+# Project: Fortuna
 
 ### Table of Contents
 
@@ -16,6 +16,10 @@
   - [7.2 Views](#72-views)
 
 ## 1. Document Revision History
+
+| Version | Date       | Description                                    |
+| ------- | ---------- | ---------------------------------------------- |
+| Rev 1.0 | 2025-09-25 | Initial version                                |
 
 ## 2. Project Abstract
 
