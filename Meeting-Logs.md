@@ -1,3 +1,160 @@
 # Meeting Logs
 
 _This page contains the logs from project meetings._
+
+<details>
+<summary><strong>📄 Meeting Log: 2025-09-21</strong></summary>
+
+---
+## Meeting-Logs-2025-09-21
+## Attendees
+
+* Ji Hyeok Kang (2019-12731)
+* Chang A Kim (2021-10023)
+* Hyeon Seob Kim (2020-16032)
+* Seung Woo Baek (2021-14506)
+* Hyun Jin Lee (2021-11308)
+
+---
+
+## Agenda
+
+1. Reviewing the **final refined proposal**
+2. Defining **next actions** for project initiation
+
+---
+
+## Key Decisions
+
+* **Proposal Update:** Final proposal draft reviewed and confirmed. Minor edits applied for clarity and conciseness.
+* **Project Kickoff:** Repository initialization set as the immediate next step.
+
+---
+
+## Action Items
+
+* [ ] **Repository Initialization**
+
+  * Ji Hyeok & Hyeon Seob → Initialize **Django + Agent server** together
+  * Seung Woo → Initialize **Android repository**
+  * Hyun Jin → Conduct **camera object recognition PoC** for core features and document findings
+
+---
+
+## Discussion Notes
+
+* Confirmed readiness to move from proposal stage into implementation.
+
+---
+
+## Next Meeting
+
+Date & Time: 2025-09-23, 3:20 PM
+Location/Platform: In-person
+---
+</details>
+
+<details>
+<summary><strong>📄 Meeting Log: 2025-09-18</strong></summary>
+
+---
+## Meeting-Logs-2025-09-18
+## Attendees
+
+* Ji Hyeok Kang (2019-12731)
+* Chang A Kim (2021-10023)
+* Hyeon Seob Kim (2020-16032)
+* Seung Woo Baek (2021-14506)
+* Hyun Jin Lee (2021-11308)
+
+---
+
+## Agenda
+
+1. Refining the proposal for submission (reflecting TA feedback)
+2. Defining the concrete format of “Tomorrow’s Fortune” content
+3. Confirming initial extension ideas (technical depth + stronger link to daily Saju)
+4. Planning Iteration 1 scope, timeline, and role distribution
+
+---
+
+## Key Decisions
+
+* **Core Feature & Flow:** Users upload daily photos → At 10 PM, the system generates and delivers the next day’s personalized Saju Fortune Card.
+* **Photo Themes:** To strengthen the credibility of tomorrow’s fortune, users will be guided to upload **Saju-specific themes** (e.g., AR-based “energy collected,” sun position, OOTD, meal of the day, special places).
+* **Immediate Feedback Issue:** Fortune will **not** appear instantly after upload; instead, photos accumulate throughout the day (4–5 prompts) and the fortune is revealed at a fixed time (22:00). To keep engagement, gamified elements like gauges or chakra collection may be used.
+
+* **Iteration Roadmap Draft:**
+
+  * Iter 1 → Basic Saju Fortune Card
+  * Iter 2 → AR integration
+  * Iter 3–5 → Social and advanced personalization features
+
+---
+
+## Action Items
+
+* [ ] Draft the **Refined Proposal** integrating feedback by **Sep 19**.
+* [ ] Explore **open-source/academic references** for metadata preprocessing methods.
+* [ ] Iteration 1 scope, schedule, and role division to be finalized on **Sep 21**.
+
+---
+
+## Discussion Notes
+
+* AR camera interaction suggested as the main way to **collect personal data with joy**.
+* Metadata must be processed beyond simple LLM calls → need structured pipeline (GPS, timestamps, image context).
+---
+
+## Next Meeting
+
+* **Date & Time:** 2025-09-21, 8:00 PM
+* **Location/Platform:** In-person (Team meeting room)
+---
+</details>
+
+<details>
+<summary><strong>📄 Meeting Log: 2025-09-11</strong></summary>
+
+---
+## Meeting-Logs-2025-09-11
+## Attendees
+
+* Ji Hyeok Kang (2019-12731)
+* Chang A Kim (2021-10023)
+* Hyeon Seob Kim (2020-16032)
+* Seung Woo Baek (2021-14506)
+* Hyun Jin Lee (2021-11308)
+
+## Agenda
+
+1. Selection of the main project idea
+2. Discussion of core product features
+3. Assignment of tasks and preparation for the next meeting
+
+## Key Decisions
+
+* The team selected **an AI-based personalized fortune-telling service** (idea initially proposed by Chang A) as the project topic through voting.
+* Core feature: Users upload daily photos, which are combined with fortune data (사주) to generate next-day personalized fortune content.
+* UX direction: Encourage users to take and upload a daily photo (similar to *BeReal*) → no text input at the start.
+* Iteration 1 PM -> Chang A
+
+## Action Items
+
+* [ ] Each member prepares a **rough visual sketch** of the service by **Sep 12**.
+* [ ] Chang A will draft the **pre-proposal** by **Sep 12**.
+* [ ] Next meeting scheduled for **Sep 14, 8:00 PM (Zoom)**.
+
+## Discussion Notes
+
+* Potential additional features:
+
+  * Time-specific fortune events (e.g., 자시, 축시, etc.) — suggested by **Ji Hyeok**.
+  * Friendship compatibility (궁합) feature — suggested by **Hyeon Seob**.
+
+## Next Meeting
+
+* Date & Time: **2025-09-14, 8:00 PM**
+* Location/Platform: **Zoom**
+---
+</details>
