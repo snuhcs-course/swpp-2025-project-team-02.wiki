@@ -1,10 +1,10 @@
-# Fortuna User API 명세서 (간소화 버전)
+# Fortuna User/Login API Docs
 
-이 문서는 Fortuna 앱의 핵심 사용자 인증 및 프로필 관리 API를 정의합니다.
+이 문서는 Fortuna 앱의 사용자 인증 및 프로필 관리 API를 정의합니다.
 
 ## Base URL
 ```
-http://localhost:8000/api/v1/user/
+http://localhost:8000/api/user/
 ```
 
 ## 인증 방식
