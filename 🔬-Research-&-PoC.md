@@ -32,7 +32,14 @@ After detection, ARCore calculates the 3D coordinate of objects and anchors 2D i
 When the user clicks the clear button, all AR objects (anchored information) are deleted immediately.
 
 ### 5. Implementation Examples 👍
-(No content)
+<img src="https://github.com/user-attachments/assets/4fd6298b-7baa-4d73-b6b1-1f919325eee4" width="400px" height="400px"/>
+
+Object Detection
+
+<img src="https://github.com/user-attachments/assets/e8c3c8dd-e684-4dce-b50f-30f83595b8a8" width="300px" height="400px"/>
+
+Anchored in 3D coordinate
+
 
 ### 6. Technical Specifications 🛠️
 #### Target platform
