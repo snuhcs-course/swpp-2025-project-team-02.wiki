@@ -1,6 +1,40 @@
 # Meeting Logs
 
-_This page contains the logs from project meetings._
+<details>
+<summary><strong>📄 Meeting Log: 2025-09-28</strong></summary>
+
+---
+## Ji Hyuk Kang
+- ✅ Yesterday: 
+- 🔧 Today: 
+- ⚠️ Blockers: 
+
+## Chang A Kim
+- ✅ Yesterday: wiki docs setup & wireframe revision
+- 🔧 Today: wireframe organization
+- ⚠️ Blockers: none
+
+## HyeonSeob Kim
+- ✅ Yesterday: Remove redundant part for User API
+- 🔧 Today: Make integration test code for User API
+- ⚠️ Blockers: none
+
+## Seungwoo BAEK
+- ✅ Yesterday: API Docs and spec view and install dependency
+- 🔧 Today: developing auth signin & login
+- ⚠️ Blockers: none
+
+
+## Hyunjin Lee
+- ✅ Yesterday: Yesterday: Make fragments for MainActivity
+- 🔧 Today: Implement Permission Check and Request
+- ⚠️ Blockers: none
+
+
+
+
+---
+</details>
 
 <details>
 <summary><strong>📄 Meeting Log: 2025-09-21</strong></summary>
