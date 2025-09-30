@@ -15,11 +15,12 @@
 
 ## 1. Document Revision History
 
-| Version | Date       | Description                                    |
-| ------- | ---------- | ---------------------------------------------- |
-| Rev 1.0 | 2025-09-25 | Initial version                                |
+| Version | Date       | Description     |
+| ------- | ---------- | --------------- |
+| Rev 1.0 | 2025-09-25 | Initial version |
 
 ## 2. Project Abstract
+
 The Korean fortune-telling (Saju) market has grown to 1.4–3 trillion KRW as of 2024, with platforms like Jeomsin surpassing 15 million downloads and 1.64 million monthly users. This reflects a shift in how younger generations, especially Gen Z, approach fortune-telling—not as mere curiosity, but as a solution for uncertain futures and a source of daily guidance. Yet traditional Saju remains inaccessible, relying on complex Chinese characters and abstract concepts that fail to provide practical advice.
 
 Fortuna bridges this gap by reimagining Saju with AI-driven personalization and gamified data collection. Through AR overlays, users capture daily photos of outfits or activities, guided by interactive elements that make data gathering engaging. This gamification ensures consistent participation while enabling richer, more accurate Saju analysis.
@@ -29,9 +30,11 @@ By applying multimodal AI to photos, location data, and timestamps, Fortuna gene
 Fortuna transforms traditional fortune-telling into a modern, interactive daily companion.
 
 ## 3. Customer
+
 Our target customers are GenZ users who check their daily fortune but often find traditional Saju difficult to use. Complex Chinese characters and vague explanations make it hard for them to connect Saju to their real life. Fortuna helps them design their daily routine more easily with clear, personalized guidance based on Korean Saju principles.
 
 ## 4. Competitive Landscape
+
 ![Competitive Landscape](competitive_landscape.png)
 
 Compared to existing Saju services, Fortuna stands out by combining accessibility with depth. Jeomsin offers short, category-based fortunes such as business, love, or study luck, which are easy to read but overly simplistic—often reduced to daily colors or generic advice with no personalization or actionable meaning. Posteller, on the other hand, provides detailed interpretations rooted in the Manse Calendar, but the explanations rely heavily on technical Saju concepts that are difficult for most users to understand, and they still lack personalization or guidance that connects to daily life. Similarly, Shinhan Life delivers category-based fortunes across yearly, monthly, and daily scopes, but its content remains generalized, simple to consume, and non-actionable.
@@ -152,5 +155,14 @@ As a registered user, I want to receive daily push notifications that guide me t
 `Then` the system should save my photo and generated a personalized fortune card at OO pm based on the collected data
 
 ## 6. Non-functional Requirements
+
+|     | Requirement                   | Domain                           | Description                                                                                                                                                                                                                                                                                          |
+| --- | ----------------------------- | -------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1   | Fortune Generation Latency    | AI Processing                    | Fortune cards must be pre-generated and ready for instant display at designated times (e.g., 9 PM). The system should process daily photos in background throughout the day, completing AI analysis, Saju calculations, and content generation before the scheduled notification time to ensure users can immediately access their personalized fortune without any loading delay. |
+| 2   | Photo Upload Performance      | Photo Management                 | Photo uploads through AR interface must complete within 5 seconds under normal network conditions. The system should compress images to optimize upload time while maintaining sufficient quality for AI analysis. Progress indicators must be displayed during upload.                              |
+| 3   | Security & Privacy            | Authentication & Data Protection | Implement secure social login with OAuth 2.0, encrypt all user data including photos and personal information (birth date, time) using AES-256. All API communications must use HTTPS. Personal Saju data and photos should be stored securely with access controls and regular security audits.     |
+| 4   | AR Performance                | Augmented Reality                | AR photo capture interface must maintain 30 FPS performance on target devices with minimal latency. AR overlays and interactive elements should respond within 100ms to user interactions to provide smooth gamified experience.                                                                     |
+| 5   | Push Notification Reliability | User Engagement                  | Daily push notifications must be delivered with 95% reliability at user-configured times. The system should handle different time zones and provide fallback mechanisms for failed notifications to ensure consistent user engagement.                                                               |
+| 6   | Offline Capability            | Reliability & Usability          | The app should cache previously generated fortune cards for offline viewing. Photo gallery must be accessible offline with cached images. Network errors should be handled gracefully with appropriate user feedback and retry mechanisms.                                                           |
 
 ## 7. User Interface Requirements
