@@ -1,6 +1,40 @@
 # Meeting Logs
 
 <details>
+<summary><strong>📄 Meeting Log: 2025-09-29</strong></summary>
+
+---
+## Ji Hyuk Kang
+- ✅ Yesterday: 
+- 🔧 Today: 
+- ⚠️ Blockers: 
+
+## Chang A Kim
+- ✅ Yesterday: Requirements & Specification - Project Abstract, Customer
+- 🔧 Today: Requirements & Specification - Workflows, Views
+- ⚠️ Blockers: none
+
+## HyeonSeob Kim
+- ✅ Yesterday: Make integration test for user login feature
+- 🔧 Today: Set develop deploy environment for django code
+- ⚠️ Blockers: none
+
+## Seungwoo BAEK
+- ✅ Yesterday: Get Token from Google OAuth 2.0
+- 🔧 Today: Make connection between local server and frontside
+- ⚠️ Blockers: none
+
+
+## Hyunjin Lee
+- ✅ Yesterday: Yesterday: Implement Permission Check and Request
+- 🔧 Today: Add metadata on taken photo
+- ⚠️ Blockers: none
+
+---
+</details>
+
+
+<details>
 <summary><strong>📄 Meeting Log: 2025-09-28</strong></summary>
 
 ---
@@ -29,9 +63,6 @@
 - ✅ Yesterday: Yesterday: Make fragments for MainActivity
 - 🔧 Today: Implement Permission Check and Request
 - ⚠️ Blockers: none
-
-
-
 
 ---
 </details>
