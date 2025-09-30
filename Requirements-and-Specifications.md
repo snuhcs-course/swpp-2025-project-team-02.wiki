@@ -18,6 +18,7 @@
 | Version | Date       | Description     |
 | ------- | ---------- | --------------- |
 | Rev 1.0 | 2025-09-25 | Initial version |
+| Rev 1.1 | 2025-10-01 | Draft           |
 
 ## 2. Project Abstract
 
