@@ -165,4 +165,35 @@ As a registered user, I want to receive daily push notifications that guide me t
 | 5   | Push Notification Reliability | User Engagement                  | Daily push notifications must be delivered with 95% reliability at user-configured times. The system should handle different time zones and provide fallback mechanisms for failed notifications to ensure consistent user engagement.                                                               |
 | 6   | Offline Capability            | Reliability & Usability          | The app should cache previously generated fortune cards for offline viewing. Photo gallery must be accessible offline with cached images. Network errors should be handled gracefully with appropriate user feedback and retry mechanisms.                                                           |
 
+
 ## 7. User Interface Requirements
+
+### 7.1 First Access Screen
+![First Access Screen](first_access.png)
+
+Initial login screen with Google social login option and onboarding flow (4 steps) for collecting user's birth date, time, gender, and nickname.
+
+### 7.2 Main Screen - No Photos Uploaded
+![Main Screen - No Photos](main_no_photo.png)
+
+Main screen prompting users to upload their first photo of the day. Shows current date/time and camera button to start photo capture.
+
+### 7.3 AR Photo Capture Screen
+![Take Photo Screen](take_photo.png)
+
+Camera interface with AR overlay showing detected elements (e.g., "물 원소" - water element). Includes confirmation dialog after capture to save the photo with collected Chakra data.
+
+### 7.4 Main Screen - After Photo Upload
+![Main Screen - After Login](main_after_login.png)
+
+Main screen displaying uploaded photos in a grid layout with collection progress indicator (1/4). Shows how many photos have been collected and prompts for more uploads.
+
+### 7.5 Fortune Card Display Screen
+![Fortune Card Screen](main_saju.png)
+
+Fortune card with traditional Korean design displaying personalized fortune interpretation and guidance for the next day based on collected photos. Users can tap uploaded photos to view a daily summary and the collected elements (오행) associated with that image.
+
+### 7.6 Profile Screen
+![Profile Screen](profile.png)
+
+User profile showing nickname, birth information, and collected element statistics (목·화·토·금·수). Includes settings options and tracking of accumulated Chakra collection history.
