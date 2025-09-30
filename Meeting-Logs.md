@@ -5,9 +5,9 @@
 
 ---
 ## Ji Hyuk Kang
-- ✅ Yesterday: 
-- 🔧 Today: 
-- ⚠️ Blockers: 
+- ✅ Yesterday: CICD setup
+- 🔧 Today: concretize specification for iter#1 and hand out to FE devs
+- ⚠️ Blockers: a16z speedrun batch 마감일이었..
 
 ## Chang A Kim
 - ✅ Yesterday: Requirements & Specification - Project Abstract, Customer
