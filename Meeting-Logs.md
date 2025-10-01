@@ -99,7 +99,6 @@
 ---
 </details>
 
-
 <details>
 <summary><strong>📄 Meeting Log: 2025-09-28</strong></summary>
 
@@ -131,6 +130,192 @@
 - 🔧 Today: Implement Permission Check and Request
 - ⚠️ Blockers: none
 
+---
+</details>
+
+<details>
+<summary><strong>📄 Meeting Log: 2025-09-27 (Sat)</strong></summary>
+
+---
+## Ji Hyuk Kang
+- ✅ Yesterday: Configure server deployment environment
+- 🔧 Today: CICD setup
+- ⚠️ Blockers: none
+
+## Chang A Kim
+- ✅ Yesterday: Organize wireframes and specs for wiki upload
+- 🔧 Today: Wiki docs setup & wireframe revision
+- ⚠️ Blockers: none
+
+## HyeonSeob Kim
+- ✅ Yesterday: Implement basic User API (sign-up/login)
+- 🔧 Today: Remove redundant part for User API
+- ⚠️ Blockers: none
+
+## Seungwoo BAEK
+- ✅ Yesterday: Finalize auth UI layout
+- 🔧 Today: API Docs and spec view and install dependency
+- ⚠️ Blockers: none
+
+## Hyunjin Lee
+- ✅ Yesterday: Set up MainActivity structure
+- 🔧 Today: Make fragments for MainActivity
+- ⚠️ Blockers: none
+---
+</details>
+
+<details>
+<summary><strong>📄 Meeting Log: 2025-09-26 (Fri)</strong></summary>
+
+---
+## Ji Hyuk Kang
+- ✅ Yesterday: Set up media storage for image uploads
+- 🔧 Today: Configure server deployment environment
+- ⚠️ Blockers: none
+
+## Chang A Kim
+- ✅ Yesterday: Complete draft of Iteration 1 functional specification
+- 🔧 Today: Organize wireframes and specs for wiki upload
+- ⚠️ Blockers: none
+
+## HyeonSeob Kim
+- ✅ Yesterday: Implement User model and serializer
+- 🔧 Today: Implement basic User API (sign-up/login)
+- ⚠️ Blockers: none
+
+## Seungwoo BAEK
+- ✅ Yesterday: Integrate and test Google login button UI
+- 🔧 Today: Finalize auth UI layout
+- ⚠️ Blockers: none
+
+## Hyunjin Lee
+- ✅ Yesterday: Research and decide on library for camera implementation
+- 🔧 Today: Set up MainActivity structure
+- ⚠️ Blockers: none
+---
+</details>
+
+<details>
+<summary><strong>📄 Meeting Log: 2025-09-25 (Thu)</strong></summary>
+
+---
+## Ji Hyuk Kang
+- ✅ Yesterday: Design API endpoint for image upload
+- 🔧 Today: Set up media storage for image uploads
+- ⚠️ Blockers: none
+
+## Chang A Kim
+- ✅ Yesterday: Detail feature list based on user stories
+- 🔧 Today: Complete draft of Iteration 1 functional specification
+- ⚠️ Blockers: none
+
+## HyeonSeob Kim
+- ✅ Yesterday: Create and configure User app in Django project
+- 🔧 Today: Implement User model and serializer
+- ⚠️ Blockers: none
+
+## Seungwoo BAEK
+- ✅ Yesterday: Develop UI for login/sign-up screens
+- 🔧 Today: Integrate and test Google login button UI
+- ⚠️ Blockers: none
+
+## Hyunjin Lee
+- ✅ Yesterday: Summarize and share camera PoC results
+- 🔧 Today: Research and decide on library for camera implementation
+- ⚠️ Blockers: none
+---
+</details>
+
+<details>
+<summary><strong>📄 Meeting Log: 2025-09-24 (Wed)</strong></summary>
+
+---
+## Ji Hyuk Kang
+- ✅ Yesterday: Design basic Django project structure (app separation)
+- 🔧 Today: Design API endpoint for image upload
+- ⚠️ Blockers: none
+
+## Chang A Kim
+- ✅ Yesterday: Refine wireframes based on the project proposal
+- 🔧 Today: Detail feature list based on user stories
+- ⚠️ Blockers: none
+
+## HyeonSeob Kim
+- ✅ Yesterday: Initial Django server setup and DB connection
+- 🔧 Today: Create and configure User app in Django project
+- ⚠️ Blockers: none
+
+## Seungwoo BAEK
+- ✅ Yesterday: Set up basic dependencies for the Android project
+- 🔧 Today: Develop UI for login/sign-up screens
+- ⚠️ Blockers: none
+
+## Hyunjin Lee
+- ✅ Yesterday: Conduct camera object recognition PoC
+- 🔧 Today: Summarize and share camera PoC results
+- ⚠️ Blockers: none
+---
+</details>
+
+<details>
+<summary><strong>📄 Meeting Log: 2025-09-23 (Tue)</strong></summary>
+
+---
+## Ji Hyuk Kang
+- ✅ Yesterday: Initialize Django + Agent server repository
+- 🔧 Today: Design basic Django project structure (app separation)
+- ⚠️ Blockers: none
+
+## Chang A Kim
+- ✅ Yesterday: Define scope and goals for Iteration 1
+- 🔧 Today: Refine wireframes based on the project proposal
+- ⚠️ Blockers: none
+
+## HyeonSeob Kim
+- ✅ Yesterday: Initialize Django + Agent server repository
+- 🔧 Today: Initial Django server setup and DB connection
+- ⚠️ Blockers: none
+
+## Seungwoo BAEK
+- ✅ Yesterday: Initialize Android repository
+- 🔧 Today: Set up basic dependencies for the Android project
+- ⚠️ Blockers: none
+
+## Hyunjin Lee
+- ✅ Yesterday: Set up dev environment for camera PoC
+- 🔧 Today: Conduct camera object recognition PoC
+- ⚠️ Blockers: none
+---
+</details>
+
+<details>
+<summary><strong>📄 Meeting Log: 2025-09-22 (Mon)</strong></summary>
+
+---
+## Ji Hyuk Kang
+- ✅ Yesterday: Project kick-off meeting
+- 🔧 Today: Initialize Django + Agent server repository
+- ⚠️ Blockers: none
+
+## Chang A Kim
+- ✅ Yesterday: Project kick-off meeting
+- 🔧 Today: Define scope and goals for Iteration 1
+- ⚠️ Blockers: none
+
+## HyeonSeob Kim
+- ✅ Yesterday: Project kick-off meeting
+- 🔧 Today: Initialize Django + Agent server repository
+- ⚠️ Blockers: none
+
+## Seungwoo BAEK
+- ✅ Yesterday: Project kick-off meeting
+- 🔧 Today: Initialize Android repository
+- ⚠️ Blockers: none
+
+## Hyunjin Lee
+- ✅ Yesterday: Project kick-off meeting
+- 🔧 Today: Set up dev environment for camera PoC
+- ⚠️ Blockers: none
 ---
 </details>
 
