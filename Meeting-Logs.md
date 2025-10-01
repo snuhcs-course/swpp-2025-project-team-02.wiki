@@ -1,6 +1,39 @@
 # Meeting Logs
 
 <details>
+<summary><strong>📄 Meeting Log: 2025-10-01</strong></summary>
+
+---
+## Ji Hyuk Kang
+- ✅ Yesterday: none
+- 🔧 Today: ERD extraction / Server Code QC / Object storage link
+- ⚠️ Blockers: none
+
+## Chang A Kim
+- ✅ Yesterday: Draft version of the Requirements and Specification
+- 🔧 Today: Reviewed Android and Django code
+- ⚠️ Blockers: none
+
+## HyeonSeob Kim
+- ✅ Yesterday:
+- 🔧 Today: 
+- ⚠️ Blockers: 
+
+## Seungwoo BAEK
+- ✅ Yesterday: API Connection, Auth and signin development
+- 🔧 Today: Dependency Refinement and divide activity-scale codes into fragment-scale, strengthen the Android feature.
+- ⚠️ Blockers: none
+
+
+## Hyunjin Lee
+- ✅ Yesterday: API Connection
+- 🔧 Today: Android Feature Integration
+- ⚠️ Blockers: none
+
+---
+</details>
+
+<details>
 <summary><strong>📄 Meeting Log: 2025-09-30</strong></summary>
 
 ---
