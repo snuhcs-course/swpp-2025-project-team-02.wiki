@@ -23,6 +23,8 @@
 
 ### 2.1.1 High-Level Architecture
 
+![High-Level Architecture](high_level_system_arch.svg)
+
 ---
 
 ### 2.1.2 MVC Diagram
