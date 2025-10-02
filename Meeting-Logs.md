@@ -323,8 +323,6 @@
 <summary><strong>📄 Meeting Log: 2025-09-21</strong></summary>
 
 ---
-
----
 ## Meeting-Logs-2025-09-21
 ## Attendees
 
