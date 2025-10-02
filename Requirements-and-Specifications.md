@@ -22,17 +22,23 @@
 
 ## 2. Project Abstract
 
-The Korean fortune-telling (Saju) market has grown to 1.4–3 trillion KRW as of 2024, with platforms like Jeomsin surpassing 15 million downloads and 1.64 million monthly users. This reflects a shift in how younger generations, especially Gen Z, approach fortune-telling—not as mere curiosity, but as a solution for uncertain futures and a source of daily guidance. Yet traditional Saju remains inaccessible, relying on complex Chinese characters and abstract concepts that fail to provide practical advice.
+The Korean fortune-telling (Saju) market has grown to 1.4–3 trillion KRW as of 2024, with platforms like Jeomsin surpassing 15 million downloads and 1.64 million monthly users. This reflects growing interest among younger generations, especially Gen Z, who seek answers about their uncertain futures through fortune-telling. Yet traditional Saju remains inaccessible, relying on complex Chinese characters and abstract concepts that fail to provide practical advice.
 
-Fortuna bridges this gap by reimagining Saju with AI-driven personalization and gamified data collection. Through AR overlays, users capture daily photos of outfits or activities, guided by interactive elements that make data gathering engaging. This gamification ensures consistent participation while enabling richer, more accurate Saju analysis.
+Fortuna bridges this gap by reimagining Saju with AI-driven personalization and engaging daily interactions. Through AR overlays, users capture daily photos of outfits or activities, guided by interactive elements that transform routine data gathering into an enjoyable experience. This approach ensures consistent participation while enabling richer, more accurate Saju analysis.
 
-By applying multimodal AI to photos, location data, and timestamps, Fortuna generates actionable insights that reinterpret traditional concepts such as Ohang (오행) and Sipsin (십신). The result is clear, personalized guidance that connects ancient wisdom with modern routines.
+By applying multimodal AI to photos, location data, and timestamps, Fortuna generates actionable insights that reinterpret traditional concepts such as Ohang (five elements, 오행) and Sipsin (ten heavenly stems, 십신). The result is clear, personalized guidance that connects ancient wisdom with modern routines.
 
 Fortuna transforms traditional fortune-telling into a modern, interactive daily companion.
 
 ## 3. Customer
 
-Our target customers are GenZ users who check their daily fortune but often find traditional Saju difficult to use. Complex Chinese characters and vague explanations make it hard for them to connect Saju to their real life. Fortuna helps them design their daily routine more easily with clear, personalized guidance based on Korean Saju principles.
+Our target customers are GenZ users who check their daily fortune but often find traditional Saju difficult to use.
+
+**Primary customer segments include:**
+- **Existing fortune app users**: Users who regularly check apps like Jeomsin but struggle to apply generic fortune readings (e.g., "today's lucky color: blue") to their actual daily decisions and routines
+- **Casual fortune enthusiasts**: Users curious about Saju but intimidated by complex terminology and traditional interfaces
+
+Complex Chinese characters and vague explanations make it hard for them to connect Saju to their real life. Fortuna helps them design their daily routine more easily with clear, personalized guidance based on Korean Saju principles.
 
 ## 4. Competitive Landscape
 
