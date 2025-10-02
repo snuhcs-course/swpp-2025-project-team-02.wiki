@@ -26,7 +26,7 @@
 
 
 ## Hyunjin Lee
-- ✅ Yesterday: API Connection
+- ✅ Yesterday: API Connection & implement getSaju
 - 🔧 Today: Android Feature Integration
 - ⚠️ Blockers: none
 
@@ -60,7 +60,7 @@
 
 ## Hyunjin Lee
 - ✅ Yesterday: Add metadata on taken photo
-- 🔧 Today: API Connection
+- 🔧 Today: API Connection & implement getSaju
 - ⚠️ Blockers: none
 
 ---
@@ -126,7 +126,7 @@
 
 
 ## Hyunjin Lee
-- ✅ Yesterday: Yesterday: Make fragments for MainActivity
+- ✅ Yesterday: Yesterday: Make Camera feature in Camera Fragment
 - 🔧 Today: Implement Permission Check and Request
 - ⚠️ Blockers: none
 
@@ -158,8 +158,8 @@
 - ⚠️ Blockers: none
 
 ## Hyunjin Lee
-- ✅ Yesterday: Set up MainActivity structure
-- 🔧 Today: Make fragments for MainActivity
+- ✅ Yesterday: Implement navigation bar
+- 🔧 Today: Make Camera feature in Camera Fragment
 - ⚠️ Blockers: none
 ---
 </details>
@@ -189,8 +189,8 @@
 - ⚠️ Blockers: none
 
 ## Hyunjin Lee
-- ✅ Yesterday: Research and decide on library for camera implementation
-- 🔧 Today: Set up MainActivity structure
+- ✅ Yesterday: Set up MainActivity and Fragement structure
+- 🔧 Today: Implement navigation bar
 - ⚠️ Blockers: none
 ---
 </details>
@@ -221,7 +221,7 @@
 
 ## Hyunjin Lee
 - ✅ Yesterday: Summarize and share camera PoC results
-- 🔧 Today: Research and decide on library for camera implementation
+- 🔧 Today: Set up MainActivity and Fragment structure
 - ⚠️ Blockers: none
 ---
 </details>
@@ -252,7 +252,7 @@
 
 ## Hyunjin Lee
 - ✅ Yesterday: Conduct camera object recognition PoC
-- 🔧 Today: Summarize and share camera PoC results
+- 🔧 Today: Summarize and share AR PoC results
 - ⚠️ Blockers: none
 ---
 </details>
@@ -283,7 +283,7 @@
 
 ## Hyunjin Lee
 - ✅ Yesterday: Set up dev environment for camera PoC
-- 🔧 Today: Conduct camera object recognition PoC
+- 🔧 Today: Conduct AR object recognition PoC
 - ⚠️ Blockers: none
 ---
 </details>
@@ -314,7 +314,7 @@
 
 ## Hyunjin Lee
 - ✅ Yesterday: Project kick-off meeting
-- 🔧 Today: Set up dev environment for camera PoC
+- 🔧 Today: Set up dev environment for AR PoC
 - ⚠️ Blockers: none
 ---
 </details>
