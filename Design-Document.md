@@ -8,7 +8,6 @@
   - [2.1 System Architecture](#21-system-architecture)
 
     - [2.1.1 High-Level Architecture](#211-high-level-architecture)
-    - [2.1.2 MVC Diagram](#212-mvc-diagram)
 
   - [2.2 Class Diagrams and Data Models](#22-class-diagrams-and-data-models)
     - [2.2.1 Android Class Diagram](#221-db-model)
@@ -23,13 +22,9 @@
 
 ### 2.1.1 High-Level Architecture
 
-![High-Level Architecture](high_level_system_arch.svg)
+![High-Level Architecture](./design-document/high_level_system_arch.svg)
 
 Our project follows a client-server architecture with an Android client, Django REST backend, and external services. The Android client is built using Kotlin with **Google AR Core** for AR interactions and **Retrofit** for HTTP communication. The backend uses Django REST Framework with Python, handling fortune calculation, Saju analysis, and AI-powered content generation via OpenAI API. PostgreSQL (AWS RDS) serves as the main database, AWS S3 for image storage, and Redis for session management. Authentication is managed through Google OAuth2 with JWT tokens.
-
----
-
-### 2.1.2 MVC Diagram
 
 ---
 

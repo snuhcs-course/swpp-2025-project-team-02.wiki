@@ -35,6 +35,7 @@ Fortuna transforms traditional fortune-telling into a modern, interactive daily 
 Our target customers are GenZ users who check their daily fortune but often find traditional Saju difficult to use.
 
 **Primary customer segments include:**
+
 - **Existing fortune app users**: Users who regularly check apps like Jeomsin but struggle to apply generic fortune readings (e.g., "today's lucky color: blue") to their actual daily decisions and routines
 - **Casual fortune enthusiasts**: Users curious about Saju but intimidated by complex terminology and traditional interfaces
 
@@ -42,7 +43,7 @@ Complex Chinese characters and vague explanations make it hard for them to conne
 
 ## 4. Competitive Landscape
 
-![Competitive Landscape](competitive_landscape.png)
+![Competitive Landscape](./requirements-and-specifications/competitive_landscape.png)
 
 Compared to existing Saju services, Fortuna stands out by combining accessibility with depth. Jeomsin offers short, category-based fortunes such as business, love, or study luck, which are easy to read but overly simplistic—often reduced to daily colors or generic advice with no personalization or actionable meaning. Posteller, on the other hand, provides detailed interpretations rooted in the Manse Calendar, but the explanations rely heavily on technical Saju concepts that are difficult for most users to understand, and they still lack personalization or guidance that connects to daily life. Similarly, Shinhan Life delivers category-based fortunes across yearly, monthly, and daily scopes, but its content remains generalized, simple to consume, and non-actionable.
 
@@ -163,44 +164,49 @@ As a registered user, I want to receive daily push notifications that guide me t
 
 ## 6. Non-functional Requirements
 
-|     | Requirement                   | Domain                           | Description                                                                                                                                                                                                                                                                                          |
-| --- | ----------------------------- | -------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+|     | Requirement                   | Domain                           | Description                                                                                                                                                                                                                                                                                                                                                                        |
+| --- | ----------------------------- | -------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | 1   | Fortune Generation Latency    | AI Processing                    | Fortune cards must be pre-generated and ready for instant display at designated times (e.g., 9 PM). The system should process daily photos in background throughout the day, completing AI analysis, Saju calculations, and content generation before the scheduled notification time to ensure users can immediately access their personalized fortune without any loading delay. |
-| 2   | Photo Upload Performance      | Photo Management                 | Photo uploads through AR interface must complete within 5 seconds under normal network conditions. The system should compress images to optimize upload time while maintaining sufficient quality for AI analysis. Progress indicators must be displayed during upload.                              |
-| 3   | Security & Privacy            | Authentication & Data Protection | Implement secure social login with OAuth 2.0, encrypt all user data including photos and personal information (birth date, time) using AES-256. All API communications must use HTTPS. Personal Saju data and photos should be stored securely with access controls and regular security audits.     |
-| 4   | AR Performance                | Augmented Reality                | AR photo capture interface must maintain 30 FPS performance on target devices with minimal latency. AR overlays and interactive elements should respond within 100ms to user interactions to provide smooth gamified experience.                                                                     |
-| 5   | Push Notification Reliability | User Engagement                  | Daily push notifications must be delivered with 95% reliability at user-configured times. The system should handle different time zones and provide fallback mechanisms for failed notifications to ensure consistent user engagement.                                                               |
-| 6   | Offline Capability            | Reliability & Usability          | The app should cache previously generated fortune cards for offline viewing. Photo gallery must be accessible offline with cached images. Network errors should be handled gracefully with appropriate user feedback and retry mechanisms.                                                           |
-
+| 2   | Photo Upload Performance      | Photo Management                 | Photo uploads through AR interface must complete within 5 seconds under normal network conditions. The system should compress images to optimize upload time while maintaining sufficient quality for AI analysis. Progress indicators must be displayed during upload.                                                                                                            |
+| 3   | Security & Privacy            | Authentication & Data Protection | Implement secure social login with OAuth 2.0, encrypt all user data including photos and personal information (birth date, time) using AES-256. All API communications must use HTTPS. Personal Saju data and photos should be stored securely with access controls and regular security audits.                                                                                   |
+| 4   | AR Performance                | Augmented Reality                | AR photo capture interface must maintain 30 FPS performance on target devices with minimal latency. AR overlays and interactive elements should respond within 100ms to user interactions to provide smooth gamified experience.                                                                                                                                                   |
+| 5   | Push Notification Reliability | User Engagement                  | Daily push notifications must be delivered with 95% reliability at user-configured times. The system should handle different time zones and provide fallback mechanisms for failed notifications to ensure consistent user engagement.                                                                                                                                             |
+| 6   | Offline Capability            | Reliability & Usability          | The app should cache previously generated fortune cards for offline viewing. Photo gallery must be accessible offline with cached images. Network errors should be handled gracefully with appropriate user feedback and retry mechanisms.                                                                                                                                         |
 
 ## 7. User Interface Requirements
 
 ### 7.1 First Access Screen
-![First Access Screen](first_access.png)
+
+![First Access Screen](./requirements-and-specifications/first_access.png)
 
 Initial login screen with Google social login option and onboarding flow (4 steps) for collecting user's birth date, time, gender, and nickname.
 
 ### 7.2 Main Screen - No Photos Uploaded
-![Main Screen - No Photos](main_no_photo.png)
+
+![Main Screen - No Photos](./requirements-and-specifications/main_no_photo.png)
 
 Main screen prompting users to upload their first photo of the day. Shows current date/time and camera button to start photo capture.
 
 ### 7.3 AR Photo Capture Screen
-![Take Photo Screen](take_photo.png)
+
+![Take Photo Screen](./requirements-and-specifications/take_photo.png)
 
 Camera interface with AR overlay showing detected elements (e.g., "물 원소" - water element). Includes confirmation dialog after capture to save the photo with collected Chakra data.
 
 ### 7.4 Main Screen - After Photo Upload
-![Main Screen - After Login](main_after_login.png)
+
+![Main Screen - After Login](./requirements-and-specifications/main_after_login.png)
 
 Main screen displaying uploaded photos in a grid layout with collection progress indicator (1/4). Shows how many photos have been collected and prompts for more uploads.
 
 ### 7.5 Fortune Card Display Screen
-![Fortune Card Screen](main_saju.png)
+
+![Fortune Card Screen](./requirements-and-specifications/main_saju.png)
 
 Fortune card with traditional Korean design displaying personalized fortune interpretation and guidance for the next day based on collected photos. Users can tap uploaded photos to view a daily summary and the collected elements (오행) associated with that image.
 
 ### 7.6 Profile Screen
-![Profile Screen](profile.png)
+
+![Profile Screen](./requirements-and-specifications/profile.png)
 
 User profile showing nickname, birth information, and collected element statistics (목·화·토·금·수). Includes settings options and tracking of accumulated Chakra collection history.
