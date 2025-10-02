@@ -26,7 +26,7 @@ The Korean fortune-telling (Saju) market has grown to 1.4–3 trillion KRW as of
 
 Fortuna bridges this gap by reimagining Saju with AI-driven personalization and engaging daily interactions. Through AR overlays, users capture daily photos of outfits or activities, guided by interactive elements that transform routine data gathering into an enjoyable experience. This approach ensures consistent participation while enabling richer, more accurate Saju analysis.
 
-By applying multimodal AI to photos, location data, and timestamps, Fortuna generates actionable insights that reinterpret traditional concepts such as Ohang (five elements, 오행) and Sipsin (ten heavenly stems, 십신). The result is clear, personalized guidance that connects ancient wisdom with modern routines.
+By applying multimodal AI to photos, location data, and timestamps, Fortuna generates actionable insights that reinterpret traditional concepts such as Ohang (five Chakras, 오행) and Sipsin (ten heavenly stems, 십신). The result is clear, personalized guidance that connects ancient wisdom with modern routines.
 
 Fortuna transforms traditional fortune-telling into a modern, interactive daily companion.
 
@@ -169,7 +169,7 @@ As a registered user, I want to receive daily push notifications that guide me t
 | 1   | Fortune Generation Latency    | AI Processing                    | Fortune cards must be pre-generated and ready for instant display at designated times (e.g., 9 PM). The system should process daily photos in background throughout the day, completing AI analysis, Saju calculations, and content generation before the scheduled notification time to ensure users can immediately access their personalized fortune without any loading delay. |
 | 2   | Photo Upload Performance      | Photo Management                 | Photo uploads through AR interface must complete within 5 seconds under normal network conditions. The system should compress images to optimize upload time while maintaining sufficient quality for AI analysis. Progress indicators must be displayed during upload.                                                                                                            |
 | 3   | Security & Privacy            | Authentication & Data Protection | Implement secure social login with OAuth 2.0, encrypt all user data including photos and personal information (birth date, time) using AES-256. All API communications must use HTTPS. Personal Saju data and photos should be stored securely with access controls and regular security audits.                                                                                   |
-| 4   | AR Performance                | Augmented Reality                | AR photo capture interface must maintain 30 FPS performance on target devices with minimal latency. AR overlays and interactive elements should respond within 100ms to user interactions to provide smooth gamified experience.                                                                                                                                                   |
+| 4   | AR Performance                | Augmented Reality                | AR photo capture interface must maintain 30 FPS performance on target devices with minimal latency. AR overlays and interactive Chakras should respond within 100ms to user interactions to provide smooth gamified experience.                                                                                                                                                    |
 | 5   | Push Notification Reliability | User Engagement                  | Daily push notifications must be delivered with 95% reliability at user-configured times. The system should handle different time zones and provide fallback mechanisms for failed notifications to ensure consistent user engagement.                                                                                                                                             |
 | 6   | Offline Capability            | Reliability & Usability          | The app should cache previously generated fortune cards for offline viewing. Photo gallery must be accessible offline with cached images. Network errors should be handled gracefully with appropriate user feedback and retry mechanisms.                                                                                                                                         |
 
@@ -191,7 +191,7 @@ Main screen prompting users to upload their first photo of the day. Shows curren
 
 ![Take Photo Screen](./requirements-and-specifications/take_photo.png)
 
-Camera interface with AR overlay showing detected elements (e.g., "물 원소" - water element). Includes confirmation dialog after capture to save the photo with collected Chakra data.
+Camera interface with AR overlay showing detected Chakras (e.g., "물 원소" - water Chakra). Includes confirmation dialog after capture to save the photo with collected Chakra data.
 
 ### 7.4 Main Screen - After Photo Upload
 
@@ -203,10 +203,10 @@ Main screen displaying uploaded photos in a grid layout with collection progress
 
 ![Fortune Card Screen](./requirements-and-specifications/main_saju.png)
 
-Fortune card with traditional Korean design displaying personalized fortune interpretation and guidance for the next day based on collected photos. Users can tap uploaded photos to view a daily summary and the collected elements (오행) associated with that image.
+Fortune card with traditional Korean design displaying personalized fortune interpretation and guidance for the next day based on collected photos. Users can tap uploaded photos to view a daily summary and the collected Chakras (오행) associated with that image.
 
 ### 7.6 Profile Screen
 
 ![Profile Screen](./requirements-and-specifications/profile.png)
 
-User profile showing nickname, birth information, and collected element statistics (목·화·토·금·수). Includes settings options and tracking of accumulated Chakra collection history.
+User profile showing nickname, birth information, and collected Chakras statistics (목·화·토·금·수). Includes settings options and tracking of accumulated Chakra collection history.
