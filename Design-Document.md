@@ -16,6 +16,11 @@
 
 # 1. Document Revision History
 
+| Version | Date       | Description     |
+| ------- | ---------- | --------------- |
+| Rev 1.0 | 2025-09-25 | Initial version |
+| Rev 1.1 | 2025-10-03 | Draft           |
+
 # 2. System Design
 
 ## 2.1 System Architecture
@@ -32,7 +37,15 @@ Our project follows a client-server architecture with an Android client, Django 
 
 ### 2.2.1 Android Class Diagram
 
+The following class diagram depicts relationships and dependencies of activities, fragments, and data classes of the Android project. One thing to note is that activities and fragments are organized following the MVVM pattern, where `MainActivity` and `AuthContainerActivity` serve as entry points containing multiple fragments. The `ApiService` and `RetrofitClient` handle HTTP communication with the backend using Retrofit. Data classes are categorized into Auth & User classes (managing login and profile data), Image classes (handling photo uploads with metadata), and Fortune classes (storing Saju results and Chakra information). Dotted lines connecting fragments to data classes imply dependencies through ViewModel architecture, separating UI and data layers for better maintainability.
+
+![fe_code_diagram](./design-document/fe_code_diagram.png)
+
 ### 2.2.2 Backend Class Diagram
+
+The following class diagram illustrates the backend architecture built with Django REST Framework. One thing to note is that the backend follows a layered architecture separating services, models, and serializers. The `FortunaService` acts as the core business logic layer, orchestrating interactions between various specialized services: `SajuCalculatorService` (handles traditional Saju calculations), `FortuneCalculator` (generates fortune predictions), `ImageService` (manages photo uploads and processing), and `TestFortuneOfflineService` (provides offline testing capabilities). Models represent database entities including `User`, `FortunaServiceConfiguration`, `FortunaServiceUserAssignment`, and others for managing Saju data and fortune results. Serializers handle data transformation between JSON and model instances for API communication. The diagram shows clear separation of concerns, where services encapsulate business logic, models define data structure, and serializers manage API contracts.
+
+![be_code_diagram](./design-document/be_code_diagram.png)
 
 ### 2.2.3 DB Model
 
