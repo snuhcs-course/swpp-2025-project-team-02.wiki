@@ -1,6 +1,39 @@
 # Meeting Logs
 
 <details>
+<summary><strong>📄 Meeting Log: 2025-10-02</strong></summary>
+
+---
+## Ji Hyuk Kang
+- ✅ Yesterday: ERD extraction / Server Code QC / Object storage link
+- 🔧 Today: 
+- ⚠️ Blockers: 
+
+## Chang A Kim
+- ✅ Yesterday: Read Android&Django Code & Draw High-level diagram
+- 🔧 Today: Refine Requirements&Specification docs and Design Document
+- ⚠️ Blockers: none
+
+## HyeonSeob Kim
+- ✅ Yesterday: Google Cloud Console Setting Adjustment, Find unnecessary dependency on django code
+- 🔧 Today: Refine overall oauth2.0 flow, change verify api's response structure, fix android deploy issue with frontend engineer
+- ⚠️ Blockers: none
+
+## Seungwoo BAEK
+- ✅ Yesterday: Dependency Refinement and divide activity-scale codes into fragment-scale, strengthen the Android feature.
+- 🔧 Today: Login Session Storage issue follow up and make android feature diagram
+- ⚠️ Blockers: none
+
+
+## Hyunjin Lee
+- ✅ Yesterday: 
+- 🔧 Today: 
+- ⚠️ Blockers: 
+
+---
+</details>
+
+<details>
 <summary><strong>📄 Meeting Log: 2025-10-01</strong></summary>
 
 ---
