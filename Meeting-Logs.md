@@ -6,8 +6,8 @@
 ---
 ## Ji Hyuk Kang
 - ✅ Yesterday: ERD extraction / Server Code QC / Object storage link
-- 🔧 Today: 
-- ⚠️ Blockers: 
+- 🔧 Today: configured Presigned URL & Migrated API to build fortune data asynchornously
+- ⚠️ Blockers: It's a holiday week
 
 ## Chang A Kim
 - ✅ Yesterday: Read Android&Django Code & Draw High-level diagram
@@ -71,9 +71,9 @@
 
 ---
 ## Ji Hyuk Kang
-- ✅ Yesterday: 
-- 🔧 Today: 
-- ⚠️ Blockers: 
+- ✅ Yesterday: Django project setup & coorporation tools setup & ERD ideation
+- 🔧 Today: none
+- ⚠️ Blockers: none
 
 ## Chang A Kim
 - ✅ Yesterday: Requirements & Specification - Competitive Landscape, Functional Requirements
@@ -104,9 +104,9 @@
 
 ---
 ## Ji Hyuk Kang
-- ✅ Yesterday: 
-- 🔧 Today: 
-- ⚠️ Blockers: 
+- ✅ Yesterday: concretize specification for iter#1 and hand out to FE devs
+- 🔧 Today: Django project setup & coorporation tools setup & ERD ideation
+- ⚠️ Blockers: none
 
 ## Chang A Kim
 - ✅ Yesterday: Requirements & Specification - Project Abstract, Customer
