@@ -31,9 +31,9 @@
 
 ## Hyunjin Lee
 
-- ✅ Yesterday:
-- 🔧 Today:
-- ⚠️ Blockers:
+- ✅ Yesterday: android code review
+- 🔧 Today: Requirements & Specifications, Design Document discussion
+- ⚠️ Blockers: none
 
 ---
 
@@ -70,9 +70,9 @@
 
 ## Hyunjin Lee
 
-- ✅ Yesterday:
-- 🔧 Today:
-- ⚠️ Blockers:
+- ✅ Yesterday: fix timestamp communication
+- 🔧 Today: android code review
+- ⚠️ Blockers: none
 
 ---
 
@@ -109,9 +109,9 @@
 
 ## Hyunjin Lee
 
-- ✅ Yesterday:
-- 🔧 Today:
-- ⚠️ Blockers:
+- ✅ Yesterday: Google OAuth Client ID management, fix android deploy issue
+- 🔧 Today: fix timestamp communication
+- ⚠️ Blockers: none
 
 ---
 
@@ -148,9 +148,9 @@
 
 ## Hyunjin Lee
 
-- ✅ Yesterday:
-- 🔧 Today:
-- ⚠️ Blockers:
+- ✅ Yesterday: Android Feature Integration
+- 🔧 Today: Google OAuth Client ID management, fix android deploy issue
+- ⚠️ Blockers: none
 
 ---
 
