@@ -19,15 +19,15 @@
 
 ## HyeonSeob Kim
 
-- ✅ Yesterday:
-- 🔧 Today:
-- ⚠️ Blockers:
+- ✅ Yesterday: Finalize User Login Feature and Saju Calculation Logic. Improve readability of the code
+- 🔧 Today: Review Documents(Requirement & Specification, Design Document, Daily Log Document) for iter1. Get ready for final submission of iter 1,
+- ⚠️ Blockers: none
 
 ## Seungwoo BAEK
 
 - ✅ Yesterday: Review the Android codes
 - 🔧 Today: Fix the problem of login session storage while onResume().
-- ⚠️ Blockers:
+- ⚠️ Blockers: none
 
 ## Hyunjin Lee
 
@@ -58,9 +58,9 @@
 
 ## HyeonSeob Kim
 
-- ✅ Yesterday:
-- 🔧 Today:
-- ⚠️ Blockers:
+- ✅ Yesterday:Fix Saju-Calculation issue. Review saju calculation logic, find encoding error and fix it
+- 🔧 Today: Finalize User Login Feature and Saju Calculation Logic. Improve readability of the code
+- ⚠️ Blockers: none
 
 ## Seungwoo BAEK
 
