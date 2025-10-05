@@ -7,9 +7,9 @@
 
 ## Ji Hyuk Kang
 
-- ✅ Yesterday:
-- 🔧 Today:
-- ⚠️ Blockers:
+- ✅ Yesterday: Stabilize deployed features
+- 🔧 Today: Writing docs & communications
+- ⚠️ Blockers: none
 
 ## Chang A Kim
 
@@ -46,9 +46,9 @@
 
 ## Ji Hyuk Kang
 
-- ✅ Yesterday:
-- 🔧 Today:
-- ⚠️ Blockers:
+- ✅ Yesterday: none 
+- 🔧 Today: Stabilize deployed features
+- ⚠️ Blockers: none
 
 ## Chang A Kim
 
@@ -85,9 +85,9 @@
 
 ## Ji Hyuk Kang
 
-- ✅ Yesterday:
-- 🔧 Today:
-- ⚠️ Blockers:
+- ✅ Yesterday: configured Presigned URL & Migrated API to build 
+- 🔧 Today: none
+- ⚠️ Blockers: none
 
 ## Chang A Kim
 
