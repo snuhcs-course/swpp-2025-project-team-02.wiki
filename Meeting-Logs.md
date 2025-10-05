@@ -25,8 +25,8 @@
 
 ## Seungwoo BAEK
 
-- ✅ Yesterday:
-- 🔧 Today:
+- ✅ Yesterday: Review the Android codes
+- 🔧 Today: Fix the problem of login session storage while onResume().
 - ⚠️ Blockers:
 
 ## Hyunjin Lee
@@ -64,8 +64,8 @@
 
 ## Seungwoo BAEK
 
-- ✅ Yesterday:
-- 🔧 Today:
+- ✅ Yesterday: Finalize the Android Feature Diagram
+- 🔧 Today: Review the Android codes
 - ⚠️ Blockers:
 
 ## Hyunjin Lee
@@ -103,9 +103,9 @@
 
 ## Seungwoo BAEK
 
-- ✅ Yesterday:
-- 🔧 Today:
-- ⚠️ Blockers:
+- ✅ Yesterday: Login Session Storage issue follow up and make android feature diagram
+- 🔧 Today: Finalize the Android Feature Diagram
+- ⚠️ Blockers: none
 
 ## Hyunjin Lee
 
