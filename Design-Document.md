@@ -14,12 +14,17 @@
     - [2.2.2 Backend Class Diagram](#222-db-model)
     - [2.2.3 DB Model](#223-db-model)
 
+- [3. Testing Plan](#3-testing-plan)
+  - [3.1 Unit Testing & Integration Testing](#31-unit-testing--integration-testing)
+  - [3.2 Acceptance Testing](#32-acceptance-testing)
+
 # 1. Document Revision History
 
-| Version | Date       | Description     |
-| ------- | ---------- | --------------- |
-| Rev 1.0 | 2025-09-25 | Initial version |
-| Rev 1.1 | 2025-10-03 | Draft           |
+| Version | Date       | Description              |
+| ------- | ---------- | ------------------------ |
+| Rev 1.0 | 2025-09-25 | Initial version          |
+| Rev 1.1 | 2025-10-03 | Draft                    |
+| Rev 1.2 | 2025-10-05 | Added Testing Plan       |
 
 # 2. System Design
 
@@ -60,3 +65,43 @@ This diagram shows the complete database schema including the custom `fortuna_us
 ![erd_fortuna](./design-document/erd_fortuna.png)
 
 This diagram focuses on the core service-related tables: `fortuna_users` (user and Saju data), `core_fortuneresult` (generated fortune predictions with Gapja codes and element information), and `core_chakraimage` (uploaded photos with detected Chakra types, location data, and device information). These tables form the foundation of Fortuna's fortune calculation and personalized content generation features.
+
+---
+
+# 3. Testing Plan
+
+## 3.1 Unit & Integration Testing
+
+### Framework & Tools
+
+- **Backend (Django)**: Django TestCase, pytest, coverage.py
+- **Frontend (Android)**: JUnit, Espresso, Mockito
+
+### Coverage Goals
+
+- **Backend**: 80%+ overall (Model: 90%, Service: 85%, View: 75%)
+- **Frontend**: 70%+ overall (ViewModel: 80%, UI: 60%)
+
+### Backend Testing Strategy
+
+- **Models**: User model, FortuneResult, ChakraImage CRUD and validation
+- **Services**: FortuneService AI integration, Saju calculations, ImageService
+- **Views/API**: Authentication endpoints, fortune generation, photo upload
+
+### Frontend Testing Strategy
+
+- **ViewModel**: FortuneViewModel state management, LiveData updates, error handling
+- **Views**: Fragment lifecycle, navigation, API response rendering
+- **Integration**: Retrofit API calls, authentication flow, camera-to-upload pipeline
+
+---
+
+## 3.2 Acceptance Testing
+
+### User Stories
+
+1. **As a new user**, I want to sign up with Google OAuth and input my birth information, so that I can receive personalized fortune readings
+2. **As a registered user**, I want to upload daily photos and receive AI-generated fortune readings based on my Saju and photo context
+3. **As a user checking my fortune**, I want to view my daily fortune summary with compatibility scores and lucky colors displayed clearly
+4. **As a user exploring features**, I want to take AR photos that overlay chakra visualization on camera preview
+5. **As a returning user**, I want to log in automatically with saved credentials and view my fortune history without re-authentication
