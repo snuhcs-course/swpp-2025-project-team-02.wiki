@@ -13,9 +13,9 @@
 
 ## Chang A Kim
 
-- ✅ Yesterday:
-- 🔧 Today:
-- ⚠️ Blockers:
+- ✅ Yesterday: none
+- 🔧 Today: Check metrics & Review Iteration 1
+- ⚠️ Blockers: none
 
 ## HyeonSeob Kim
 
@@ -46,15 +46,15 @@
 
 ## Ji Hyuk Kang
 
-- ✅ Yesterday: none 
+- ✅ Yesterday: none
 - 🔧 Today: Stabilize deployed features
 - ⚠️ Blockers: none
 
 ## Chang A Kim
 
-- ✅ Yesterday:
-- 🔧 Today:
-- ⚠️ Blockers:
+- ✅ Yesterday: Check Schedule & Ready iteration 1 submission
+- 🔧 Today: none
+- ⚠️ Blockers: none
 
 ## HyeonSeob Kim
 
@@ -85,15 +85,15 @@
 
 ## Ji Hyuk Kang
 
-- ✅ Yesterday: configured Presigned URL & Migrated API to build 
+- ✅ Yesterday: configured Presigned URL & Migrated API to build
 - 🔧 Today: none
 - ⚠️ Blockers: none
 
 ## Chang A Kim
 
-- ✅ Yesterday:
-- 🔧 Today:
-- ⚠️ Blockers:
+- ✅ Yesterday: Refine Requirements&Specification docs and Design Document
+- 🔧 Today: Refine android&backend code diagram & record iteration-1-demo
+- ⚠️ Blockers: None
 
 ## HyeonSeob Kim
 
