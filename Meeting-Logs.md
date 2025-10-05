@@ -97,8 +97,8 @@
 
 ## HyeonSeob Kim
 
-- ✅ Yesterday:
-- 🔧 Today:
+- ✅ Yesterday: Refine overall oauth2.0 flow, change verify api's response structure, fix android deploy issue with frontend engineer
+- 🔧 Today: Fix Saju-Calculation issue. Review saju calculation logic, find encoding error and fix it
 - ⚠️ Blockers:
 
 ## Seungwoo BAEK
