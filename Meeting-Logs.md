@@ -313,7 +313,7 @@
 </details>
 
 <details>
-<summary><strong>📄 Meeting Log: 2025-09-27 (Sat)</strong></summary>
+<summary><strong>📄 Meeting Log: 2025-09-27</strong></summary>
 
 ---
 
@@ -352,7 +352,7 @@
 </details>
 
 <details>
-<summary><strong>📄 Meeting Log: 2025-09-26 (Fri)</strong></summary>
+<summary><strong>📄 Meeting Log: 2025-09-26</strong></summary>
 
 ---
 
@@ -391,7 +391,7 @@
 </details>
 
 <details>
-<summary><strong>📄 Meeting Log: 2025-09-25 (Thu)</strong></summary>
+<summary><strong>📄 Meeting Log: 2025-09-25</strong></summary>
 
 ---
 
@@ -430,7 +430,7 @@
 </details>
 
 <details>
-<summary><strong>📄 Meeting Log: 2025-09-24 (Wed)</strong></summary>
+<summary><strong>📄 Meeting Log: 2025-09-24</strong></summary>
 
 ---
 
@@ -469,7 +469,7 @@
 </details>
 
 <details>
-<summary><strong>📄 Meeting Log: 2025-09-23 (Tue)</strong></summary>
+<summary><strong>📄 Meeting Log: 2025-09-23</strong></summary>
 
 ---
 
@@ -508,7 +508,7 @@
 </details>
 
 <details>
-<summary><strong>📄 Meeting Log: 2025-09-22 (Mon)</strong></summary>
+<summary><strong>📄 Meeting Log: 2025-09-22</strong></summary>
 
 ---
 
