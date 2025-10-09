@@ -1,6 +1,123 @@
 # Meeting Logs
 
 <details>
+<summary><strong>📄 Meeting Log: 2025-10-10</strong></summary>
+
+---
+
+## Ji Hyuk Kang
+
+- ✅ Yesterday:
+- 🔧 Today: 
+- ⚠️ Blockers: none
+
+## Chang A Kim
+
+- ✅ Yesterday:
+- 🔧 Today:
+- ⚠️ Blockers: none
+
+## HyeonSeob Kim
+
+- ✅ Yesterday:
+- 🔧 Today: 
+- ⚠️ Blockers: none
+
+## Seungwoo BAEK
+
+- ✅ Yesterday: Complete the Schedule Sheet of Iteration 2
+- 🔧 Today:
+- ⚠️ Blockers: none
+
+## Hyunjin Lee
+
+- ✅ Yesterday:
+- 🔧 Today: 
+- ⚠️ Blockers: none
+
+---
+
+</details>
+
+<details>
+<summary><strong>📄 Meeting Log: 2025-10-09</strong></summary>
+
+---
+
+## Ji Hyuk Kang
+
+- ✅ Yesterday:
+- 🔧 Today: 
+- ⚠️ Blockers: none
+
+## Chang A Kim
+
+- ✅ Yesterday:
+- 🔧 Today:
+- ⚠️ Blockers: none
+
+## HyeonSeob Kim
+
+- ✅ Yesterday:
+- 🔧 Today: 
+- ⚠️ Blockers: none
+
+## Seungwoo BAEK
+
+- ✅ Yesterday:
+- 🔧 Today: Complete the Schedule Sheet of Iteration 2
+- ⚠️ Blockers: none
+
+## Hyunjin Lee
+
+- ✅ Yesterday:
+- 🔧 Today: 
+- ⚠️ Blockers: none
+
+---
+
+</details>
+
+<details>
+<summary><strong>📄 Meeting Log: 2025-10-08</strong></summary>
+
+---
+
+## Ji Hyuk Kang
+
+- ✅ Yesterday:
+- 🔧 Today: 
+- ⚠️ Blockers: none
+
+## Chang A Kim
+
+- ✅ Yesterday:
+- 🔧 Today:
+- ⚠️ Blockers: none
+
+## HyeonSeob Kim
+
+- ✅ Yesterday:
+- 🔧 Today: 
+- ⚠️ Blockers: none
+
+## Seungwoo BAEK
+
+- ✅ Yesterday: Take a rest.
+- 🔧 Today: 
+- ⚠️ Blockers: none
+
+## Hyunjin Lee
+
+- ✅ Yesterday: modify to authenticated API
+- 🔧 Today: 
+- ⚠️ Blockers: none
+
+---
+
+</details>
+
+<details>
 <summary><strong>📄 Meeting Log: 2025-10-07</strong></summary>
 
 ---
@@ -20,13 +137,13 @@
 ## HyeonSeob Kim
 
 - ✅ Yesterday: Brainstorm and list feature candidates for iter2
-- 🔧 Today: Take a rest.
+- 🔧 Today:
 - ⚠️ Blockers: none
 
 ## Seungwoo BAEK
 
 - ✅ Yesterday: Think about the features in Iter2
-- 🔧 Today: 
+- 🔧 Today: Take a rest.
 - ⚠️ Blockers: none
 
 ## Hyunjin Lee
