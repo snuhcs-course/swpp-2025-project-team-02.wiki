@@ -1,6 +1,45 @@
 # Meeting Logs
 
 <details>
+<summary><strong>📄 Meeting Log: 2025-10-07</strong></summary>
+
+---
+
+## Ji Hyuk Kang
+
+- ✅ Yesterday:
+- 🔧 Today: 
+- ⚠️ Blockers: none
+
+## Chang A Kim
+
+- ✅ Yesterday:
+- 🔧 Today:
+- ⚠️ Blockers: none
+
+## HyeonSeob Kim
+
+- ✅ Yesterday: Brainstorm and list feature candidates for iter2
+- 🔧 Today: Take a rest.
+- ⚠️ Blockers: none
+
+## Seungwoo BAEK
+
+- ✅ Yesterday: Think about the features in Iter2
+- 🔧 Today: 
+- ⚠️ Blockers: none
+
+## Hyunjin Lee
+
+- ✅ Yesterday: fix async fortune generation
+- 🔧 Today: modify to authenticated API
+- ⚠️ Blockers: none
+
+---
+
+</details>
+
+<details>
 <summary><strong>📄 Meeting Log: 2025-10-06</strong></summary>
 
 ---
@@ -32,7 +71,7 @@
 ## Hyunjin Lee
 
 - ✅ Yesterday: Requirements & Specifications, Design Document discussion
-- 🔧 Today: 
+- 🔧 Today: fix async fortune generation
 - ⚠️ Blockers: none
 
 ---
