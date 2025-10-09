@@ -1,6 +1,45 @@
 # Meeting Logs
 
 <details>
+<summary><strong>📄 Meeting Log: 2025-10-06</strong></summary>
+
+---
+
+## Ji Hyuk Kang
+
+- ✅ Yesterday: Writing docs & communications
+- 🔧 Today: 
+- ⚠️ Blockers: none
+
+## Chang A Kim
+
+- ✅ Yesterday: Check Metrics & Review iter 1 & submit iter 1
+- 🔧 Today: none
+- ⚠️ Blockers: none
+
+## HyeonSeob Kim
+
+- ✅ Yesterday: Review Documents(Requirement & Specification, Design Document, Daily Log Document) for iter1. Get ready for final submission of iter 1
+- 🔧 Today: Brainstorm and list feature candidates for iter2
+- ⚠️ Blockers: none
+
+## Seungwoo BAEK
+
+- ✅ Yesterday: Clean up the Iteration 1 codes
+- 🔧 Today: Think about the features in Iter2
+- ⚠️ Blockers: none
+
+## Hyunjin Lee
+
+- ✅ Yesterday: Requirements & Specifications, Design Document discussion
+- 🔧 Today: 
+- ⚠️ Blockers: none
+
+---
+
+</details>
+
+<details>
 <summary><strong>📄 Meeting Log: 2025-10-05</strong></summary>
 
 ---
