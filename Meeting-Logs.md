@@ -13,8 +13,8 @@
 
 ## Chang A Kim
 
-- ✅ Yesterday:
-- 🔧 Today:
+- ✅ Yesterday: none
+- 🔧 Today: 
 - ⚠️ Blockers: none
 
 ## HyeonSeob Kim
@@ -52,8 +52,8 @@
 
 ## Chang A Kim
 
-- ✅ Yesterday:
-- 🔧 Today:
+- ✅ Yesterday: Iter 2 zoom call & Planning agent architecture
+- 🔧 Today: none
 - ⚠️ Blockers: none
 
 ## HyeonSeob Kim
@@ -91,8 +91,8 @@
 
 ## Chang A Kim
 
-- ✅ Yesterday:
-- 🔧 Today:
+- ✅ Yesterday: none
+- 🔧 Today: Iter 2 zoom call & Planning agent architecture 
 - ⚠️ Blockers: none
 
 ## HyeonSeob Kim
@@ -130,8 +130,8 @@
 
 ## Chang A Kim
 
-- ✅ Yesterday:
-- 🔧 Today:
+- ✅ Yesterday: none
+- 🔧 Today: none
 - ⚠️ Blockers: none
 
 ## HyeonSeob Kim
