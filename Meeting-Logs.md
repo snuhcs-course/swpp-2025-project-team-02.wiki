@@ -14,7 +14,7 @@
 ## Chang A Kim
 
 - ✅ Yesterday: none
-- 🔧 Today: 
+- 🔧 Today: feature: android profile edit
 - ⚠️ Blockers: none
 
 ## HyeonSeob Kim
