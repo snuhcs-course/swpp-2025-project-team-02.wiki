@@ -25,6 +25,7 @@
 | Rev 1.0 | 2025-09-25 | Initial version          |
 | Rev 1.1 | 2025-10-03 | Draft                    |
 | Rev 1.2 | 2025-10-05 | Added Testing Plan       |
+| Rev 2.0 | 2025-10-19 | Modify the Concepts      |
 
 # 2. System Design
 
@@ -48,7 +49,36 @@ The following class diagram depicts relationships and dependencies of activities
 
 ### 2.2.2 Backend Class Diagram
 
-The following class diagram illustrates the backend architecture built with Django REST Framework. One thing to note is that the backend follows a layered architecture separating services, models, and serializers. The `FortunaService` acts as the core business logic layer, orchestrating interactions between various specialized services: `SajuCalculatorService` (handles traditional Saju calculations), `FortuneCalculator` (generates fortune predictions), `ImageService` (manages photo uploads and processing), and `TestFortuneOfflineService` (provides offline testing capabilities). Models represent database entities including `User`, `FortunaServiceConfiguration`, `FortunaServiceUserAssignment`, and others for managing Saju data and fortune results. Serializers handle data transformation between JSON and model instances for API communication. The diagram shows clear separation of concerns, where services encapsulate business logic, models define data structure, and serializers manage API contracts.
+The following class diagram illustrates the backend architecture built with Django REST Framework, organized into distinct layers following clean architecture principles. The architecture is structured into four main layers:
+
+**Models Layer** (Data/Database entities)
+- `User`: Custom user model extending Django's AbstractUser with additional fields for Saju data (birth dates, time units, Ganji characters, profile information, soft delete support with deleted_at field)
+- `ChakraImage`: Stores uploaded photos with metadata (chakra type, GPS coordinates, device information, timestamps)
+- `FortuneResult`: Stores generated fortune predictions (Gapja codes, fortune data in JSONB format, fortune scores, status tracking)
+- `FortunaServiceConfiguration`: Configuration settings for fortune generation services
+- `FortunaServiceUserAssignment`: Maps users to specific fortune service configurations
+
+**Serializers Layer** (Data transformation)
+- `UserSerializer`, `UserProfileSerializer`: Handle user data serialization for API responses
+- `ChakraImageSerializer`: Manages photo upload data transformation
+- `FortuneResultSerializer`: Converts fortune prediction data between JSON and model instances
+- Additional serializers for authentication and profile management
+
+**Services Layer** (Business logic)
+- `FortunaService`: Core orchestration service coordinating all fortune-related operations
+- `SajuCalculatorService`: Implements traditional Four Pillars of Destiny calculations (yearly, monthly, daily, hourly Ganji)
+- `FortuneCalculator`: Generates personalized fortune predictions using Saju data and AI
+- `ImageService`: Handles photo uploads, metadata extraction, and S3 storage integration
+- `DaewoonService`: Calculates and manages Daewoon (大運, major life cycles) for long-term fortune analysis
+- `TestFortuneOfflineService`: Provides offline testing capabilities for development
+
+**Views Layer** (API endpoints)
+- `UserViewSet`: RESTful endpoints for user management (registration, profile updates, soft delete)
+- `ChakraImageViewSet`: Endpoints for photo upload and retrieval
+- `FortuneResultViewSet`: Endpoints for fortune generation and history
+- Authentication views handling Google OAuth2 flow and JWT token management
+
+The diagram shows clear separation of concerns with dependency flow from Views → Serializers → Services → Models, ensuring maintainability and testability. Services encapsulate complex business logic, models define data structure, serializers manage API contracts, and views handle HTTP request/response cycles.
 
 ![be_code_diagram](./design-document/be_code_diagram.png)
 
@@ -56,15 +86,53 @@ The following class diagram illustrates the backend architecture built with Djan
 
 #### Complete Database Schema
 
+This diagram shows the complete database schema centered around the `fortuna_users` table with its relationships to authentication groups and core service tables. The database design follows Django's authentication framework while extending it with custom fields for Fortuna's specific requirements.
+
+**fortuna_users** (Main user table)
+- **Authentication fields**: password (varchar128), username (varchar150), google_id (varchar100), email (varchar254)
+- **User information**: first_name, last_name (varchar150), nickname (varchar20), gender (varchar1), profile_image (varchar500)
+- **Status flags**: is_superuser, is_staff, is_active, is_profile_complete (all boolean)
+- **Timestamps**: date_joined, created_at, updated_at, last_login, deleted_at (timestamp with time zone) - supports soft delete functionality
+- **Saju calculation data**:
+  - birth_date_lunar, birth_date_solar (date) - stores both lunar and solar calendar birthdates
+  - birth_time_units (varchar10) - time of birth in traditional units
+  - daily_ganji, hourly_ganji, monthly_ganji, yearly_ganji (varchar2) - Four Pillars of Destiny characters
+  - solar_or_lunar (varchar10) - indicates which calendar system was used
+- **Primary key**: id (bigint)
+
+**auth_group** (Django authentication groups)
+- name (varchar150) - group name
+- id (integer) - primary key
+
+**fortuna_users_groups** (Many-to-many junction table)
+- user_id (bigint) - foreign key to fortuna_users
+- group_id (integer) - foreign key to auth_group
+- id (bigint) - primary key
+
+**core_chakraimage** (Photo uploads with AR/metadata)
+- image (varchar100) - image file path
+- chakra_type (varchar50) - detected Chakra type (earth, fire, metal, water, wood)
+- timestamp (timestamp with time zone) - when photo was taken
+- latitude, longitude (double precision) - GPS coordinates
+- device_make, device_model (varchar100) - device information
+- created_at (timestamp with time zone) - record creation time
+- user_id (bigint) - foreign key to fortuna_users
+- date (date) - date of photo capture
+- id (bigint) - primary key
+
+**core_fortuneresult** (Generated fortune predictions)
+- for_date (date) - date for which fortune is calculated
+- gapja_code (integer) - Gapja calendar code
+- gapja_name (varchar10) - Gapja name in Korean
+- gapja_element (varchar5) - associated element
+- fortune_data (jsonb) - detailed fortune content in JSON format
+- fortune_score (jsonb) - fortune scores by category in JSON format
+- status (varchar20) - processing status (pending, completed, failed)
+- created_at, updated_at (timestamp with time zone) - record timestamps
+- user_id (bigint) - foreign key to fortuna_users
+- id (bigint) - primary key
+
 ![erd_fortuna_users](./design-document/erd_fortuna_users.png)
-
-This diagram shows the complete database schema including the custom `fortuna_users` table and 13 additional tables automatically generated by Django authentication and JWT libraries (django-allauth, dj-rest-auth, etc.) for OAuth2 and token-based authentication. The `fortuna_users` table stores core user information including Saju data (birth dates in both lunar and solar calendars, time units, Ganji characters) and profile details.
-
-#### Core Service Tables
-
-![erd_fortuna](./design-document/erd_fortuna.png)
-
-This diagram focuses on the core service-related tables: `fortuna_users` (user and Saju data), `core_fortuneresult` (generated fortune predictions with Gapja codes and element information), and `core_chakraimage` (uploaded photos with detected Chakra types, location data, and device information). These tables form the foundation of Fortuna's fortune calculation and personalized content generation features.
 
 ---
 
@@ -100,8 +168,9 @@ This diagram focuses on the core service-related tables: `fortuna_users` (user a
 
 ### User Stories
 
-1. **As a new user**, I want to sign up with Google OAuth and input my birth information, so that I can receive personalized fortune readings
-2. **As a registered user**, I want to upload daily photos and receive AI-generated fortune readings based on my Saju and photo context
-3. **As a user checking my fortune**, I want to view my daily fortune summary with compatibility scores and lucky colors displayed clearly
-4. **As a user exploring features**, I want to take AR photos that overlay chakra visualization on camera preview
-5. **As a returning user**, I want to log in automatically with saved credentials and view my fortune history without re-authentication
+1. **As a new user**, I want to sign up with Google OAuth and input my birth information (date, time, gender, nickname), so that I can receive personalized Saju-based fortune readings and missions
+2. **As a registered user**, I want to view my daily fortune analysis and see which Chakras are deficient, so that I can understand what energy I need to collect today
+3. **As a user on a Chakra collection mission**, I want to use AR camera with real-time object detection that displays 3D Chakra objects when appropriate items are detected, so that I can collect the deficient Chakras in an engaging way
+4. **As a user collecting Chakras**, I want the system to automatically capture screenshots when I collect a Chakra, so that I can review these special moments later
+5. **As a user tracking progress**, I want to view my Chakra collection progress and history with thumbnail previews of my collection moments, so that I can see which energies I've replenished and which I still need
+6. **As a returning user**, I want to log in automatically with saved credentials and receive daily mission notifications, so that I can consistently engage with my fortune improvement journey

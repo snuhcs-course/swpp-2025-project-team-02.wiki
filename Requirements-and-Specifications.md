@@ -19,7 +19,7 @@
 | ------- | ---------- | --------------- |
 | Rev 1.0 | 2025-09-25 | Initial version |
 | Rev 1.1 | 2025-10-01 | Draft           |
-| Rev 2.1 | 2025-10-19 | Concept Modified|
+| Rev 2.0 | 2025-10-19 | Concept Modified|
 
 ## 2. Project Abstract
 
@@ -100,115 +100,80 @@ And they subsequently close and reopen the app.
 `Then` they should not be automatically logged in.
 And they should be presented with the login screen.
 
-#### 5.1.3 Daily Fortune Generation Based on Photo Upload
+#### 5.1.3 View Daily Fortune and Participate in Chakra Collection Missions
 
 **User Story**
-As a registered user, I want to upload photos of my daily outfit and receive personalized fortune predictions each evening, so that I can get actionable guidance for the next day based on traditional Saju principles.
+As a registered user, I want to check today's deficient energy and collect Chakras to replenish that energy.
 
 **User Acceptance Criteria 1**
 
-`Scenario` If user took pictures or uploaded his/her own cloth picture on our app, fortuna should provide tomorrow's fortune based on his/her SAJU and day cloth
-`Given` that user took red pants that day and uploaded his selfi on fortuna
-`When` designated time (right before sleep) comes
-`Then` User should get tomorrow's prediction based on his SAJU and occult meaning of red pants.
+`Scenario` User receives appropriate mission when accessing camera based on fortune information
+`Given` a user is viewing their surroundings through the camera lens.
+`When` an appropriate object is detected by the system.
+`Then` a Chakra object matching the detected object's attributes should be displayed on the screen, and the collected Chakra should be saved to the user's collection.
 
-**User Acceptance Criteria 2**
-
-`Scenario` Successful Fortune Generation and Display
-`Given` I am a registered user, logged into the application during the day.
-`When` I navigate to the fortune feature and successfully upload a clear, full-body photo of my outfit for the day.
-`Then` At night, I receive a notification containing my fortune for tomorrow, presented on a digital card designed with a traditional Korean art frame. The card displays a single paragraph that explains the day’s Chakra relationship based on my outfit and provides a prediction for the next day.
-
-**User Acceptance Criteria 3**
-
-`Scenario` AI Content Analysis and Relevance
-`Given` I have successfully uploaded a photo showing a distinct outfit (e.g., wearing a blue shirt in a park).
-`When` The AI processes the image and generates the fortune.
-`Then` The explanation within the fortune card should reflect the key elements of my photo, such as the color of my clothes (blue) and the environment (park), and connect them to concepts of 음양오행(Chakras).
-
-**User Acceptance Criteria 4**
-
-`Scenario` Handling Unclear or Invalid Photos
-`Given` I am a registered user attempting to upload a photo.
-`When` I upload a photo that is blurry, too dark, or does not clearly show my outfit.
-`Then` The system should reject the photo and provide an error message asking me to upload a clearer picture where my attire is visible to ensure an accurate fortune.
-
-**User Acceptance Criteria 5**
-
-`Scenario` Visual Presentation of the Fortune Card
-`Given` A fortune has been successfully generated for me.
-`When` I view the fortune.
-`Then` The text content must be enclosed within a visual design that clearly resembles a traditional Korean frame for drawings, enhancing the thematic experience.
-
-#### 5.1.4 Photo Gallery Management
+#### 5.1.4 Snapshot Management of Chakra Collection Moments
 
 **User Story**
-As a registered user who has uploaded photos, I want to view and manage my previous uploaded photos in a gallery tab, so that I can review my history and delete unwanted photos.
+As a user who has collected all deficient energies, I want to review the moments when I replenished my lacking energies from the past.
 
 **User Acceptance Criteria 1**
 
-`Scenario` Uploaded pictures should be added to 'gallery' tab
-`Given` that a user uploaded his own selfi on fortuna app
-`When` they click gallery tab right after uploading
-`Then` they should check pictures they uploaded to fortuna app
+`Scenario` Screenshots are saved for moments when user collected Chakras
+`Given` a user has collected Chakras through AR interaction.
+`When` the Chakra collection occurs.
+`Then` a screenshot of that moment should be captured and should be accessible for later viewing.
 
-#### 5.1.5 Daily AR Photo Upload Notifications
+#### 5.1.5 Daily Mission Creation Notifications
 
 **User Story**
-As a registered user, I want to receive daily push notifications that guide me to upload photos through AR interactions, so that I can maintain consistent engagement and receive personalized fortune cards each evening.
+As a registered user, I want to check the energy I need for today and receive missions that help me replenish that energy.
 
 **User Acceptance Criteria 1**
 
-`Scenario` Daily AR photo upload triggers next-day fortune
-`Given` that Iam registered user who receives a push notification at the set time,
-`When` I upload my daily outfit photos using the AR interaction
-`Then` the system should save my photo and generated a personalized fortune card at OO pm based on the collected data
+`Scenario` Daily fortune balance score is calculated and missions are generated when date changes
+`Given` a new day has started for the user.
+`When` the system calculates the user's daily fortune balance score based on their Saju.
+`Then` appropriate missions should be generated to help the user collect the deficient Chakras, and the user should be notified of these missions.
 
 ## 6. Non-functional Requirements
 
 |     | Requirement                   | Domain                           | Description                                                                                                                                                                                                                                                                                                                                                                        |
 | --- | ----------------------------- | -------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 1   | Fortune Generation Latency    | AI Processing                    | Fortune cards must be pre-generated and ready for instant display at designated times (e.g., 9 PM). The system should process daily photos in background throughout the day, completing AI analysis, Saju calculations, and content generation before the scheduled notification time to ensure users can immediately access their personalized fortune without any loading delay. |
-| 2   | Photo Upload Performance      | Photo Management                 | Photo uploads through AR interface must complete within 5 seconds under normal network conditions. The system should compress images to optimize upload time while maintaining sufficient quality for AI analysis. Progress indicators must be displayed during upload.                                                                                                            |
-| 3   | Security & Privacy            | Authentication & Data Protection | Implement secure social login with OAuth 2.0, encrypt all user data including photos and personal information (birth date, time) using AES-256. All API communications must use HTTPS. Personal Saju data and photos should be stored securely with access controls and regular security audits.                                                                                   |
-| 4   | AR Performance                | Augmented Reality                | AR photo capture interface must maintain 30 FPS performance on target devices with minimal latency. AR overlays and interactive Chakras should respond within 100ms to user interactions to provide smooth gamified experience.                                                                                                                                                    |
-| 5   | Push Notification Reliability | User Engagement                  | Daily push notifications must be delivered with 95% reliability at user-configured times. The system should handle different time zones and provide fallback mechanisms for failed notifications to ensure consistent user engagement.                                                                                                                                             |
-| 6   | Offline Capability            | Reliability & Usability          | The app should cache previously generated fortune cards for offline viewing. Photo gallery must be accessible offline with cached images. Network errors should be handled gracefully with appropriate user feedback and retry mechanisms.                                                                                                                                         |
+| 1   | Daily Fortune Calculation     | AI Processing                    | Daily fortune and deficient energy analysis must be calculated at the start of each day based on the user's Saju. The system should complete fortune balance score calculations and mission generation within 3 seconds to ensure users can immediately access their daily guidance without delay.                                                                                |
+| 2   | Real-time Object Detection    | AR & AI Processing               | Object detection in AR camera view must operate in real-time with detection latency under 500ms. The system should accurately identify objects that match the user's deficient Chakra attributes and trigger appropriate 3D Chakra object rendering immediately upon detection.                                                                                                   |
+| 3   | Security & Privacy            | Authentication & Data Protection | Implement secure social login with OAuth 2.0, encrypt all user data including screenshots and personal information (birth date, time) using AES-256. All API communications must use HTTPS. Personal Saju data and collected Chakra screenshots should be stored securely with access controls and regular security audits.                                                        |
+| 4   | AR Performance                | Augmented Reality                | AR interface must maintain 30 FPS performance on target devices with minimal latency. 3D Chakra objects should render and display within 200ms of object detection. AR overlays and interactive 3D Chakras should respond within 100ms to user interactions to provide smooth gamified experience. Screenshot capture must complete within 1 second.                               |
+| 5   | Push Notification Reliability | User Engagement                  | Daily mission notifications must be delivered with 95% reliability when new missions are generated each day. The system should handle different time zones and provide fallback mechanisms for failed notifications to ensure consistent user engagement.                                                                                                                          |
 
 ## 7. User Interface Requirements
 
 ### 7.1 First Access Screen
 
-![First Access Screen](./requirements-and-specifications/first_access.png)
+![First Access Screen](./requirements-and-specifications/ProfileEditingView.jpeg)
 
 Initial login screen with Google social login option and onboarding flow (4 steps) for collecting user's birth date, time, gender, and nickname.
 
-### 7.2 Main Screen - No Photos Uploaded
+### 7.2 Main Screen - Daily Fortune Display
 
-![Main Screen - No Photos](./requirements-and-specifications/main_no_photo.png)
+![Main Screen - No Photos](./requirements-and-specifications/FortuneView.jpeg)
 
-Main screen prompting users to upload their first photo of the day. Shows current date/time and camera button to start photo capture.
+Main screen displaying today's fortune analysis and deficient energy information. Shows current date/time, fortune balance score, and the specific Chakras the user needs to collect. Includes a camera button to start AR Chakra collection missions.
 
-### 7.3 AR Photo Capture Screen
+### 7.3 AR Chakra Collection Screen
 
-![Take Photo Screen](./requirements-and-specifications/take_photo.png)
+![Take Photo Screen](./requirements-and-specifications/ARView.jpeg)
 
-Camera interface with AR overlay showing detected Chakras (e.g., "물 원소" - water Chakra). Includes confirmation dialog after capture to save the photo with collected Chakra data.
+AR camera interface with real-time object detection. When an appropriate object matching the user's deficient Chakra is detected, a 3D Chakra object (e.g., "물 원소" - water Chakra) appears as an AR overlay on the detected object. Users can interact with the 3D Chakra to collect it, triggering an automatic screenshot capture of the collection moment.
 
-### 7.4 Main Screen - After Photo Upload
+### 7.4 Main Screen - Chakra Collection Progress
 
-![Main Screen - After Login](./requirements-and-specifications/main_after_login.png)
+![Main Screen - After Login](./requirements-and-specifications/Homeview.jpeg)
 
-Main screen displaying uploaded photos in a grid layout with collection progress indicator (1/4). Shows how many photos have been collected and prompts for more uploads.
+Main screen displaying Chakra collection progress with visual indicators showing which Chakras have been collected (e.g., 1/5 elements collected). Shows thumbnail previews of screenshot moments when each Chakra was collected. Displays remaining deficient Chakras that still need to be collected and prompts users to continue their missions.
 
-### 7.5 Fortune Card Display Screen
+### 7.5 Profile Screen
 
-![Fortune Card Screen](./requirements-and-specifications/main_saju.png)
+![Profile Screen](./requirements-and-specifications/ProfileView.jpeg)
 
-Fortune card with traditional Korean design displaying personalized fortune interpretation and guidance for the next day based on collected photos. Users can tap uploaded photos to view a daily summary and the collected Chakras (오행) associated with that image.
-
-### 7.6 Profile Screen
-
-![Profile Screen](./requirements-and-specifications/profile.png)
-
-User profile showing nickname, birth information, and collected Chakras statistics (목·화·토·금·수). Includes settings options and tracking of accumulated Chakra collection history.
+User profile showing nickname, birth information (Saju details), and accumulated Chakra collection statistics (목·화·토·금·수). Displays historical data of collected Chakras over time, achievement badges for mission completion, and settings options including notification preferences and AR camera permissions.
