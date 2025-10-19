@@ -7,32 +7,32 @@
 
 ## Ji Hyuk Kang
 
-- ✅ Yesterday:
-- 🔧 Today:
+- ✅ Yesterday: implementation on new version of saju
+- 🔧 Today: added batch-implementation for saju generation
 - ⚠️ Blockers: none
 
 ## Chang A Kim
 
-- ✅ Yesterday:
-- 🔧 Today:
+- ✅ Yesterday: discuss about fortuna ver2
+- 🔧 Today: discuss about new concept, re-develop Android UI/UX in home view and profile view
 - ⚠️ Blockers: none
 
 ## HyeonSeob Kim
 
-- ✅ Yesterday:
-- 🔧 Today:
+- ✅ Yesterday: Add dependencies and revise setting to implement 3d assets overlay
+- 🔧 Today: Make new fragment and xml to keep previous compatibility
 - ⚠️ Blockers: none
 
 ## Seungwoo BAEK
 
-- ✅ Yesterday:
-- 🔧 Today:
+- ✅ Yesterday: modify the documents and requirements
+- 🔧 Today: make discussions through every teammate for Fortuna ver2.0, update documents
 - ⚠️ Blockers: none
 
 ## Hyunjin Lee
 
-- ✅ Yesterday:
-- 🔧 Today:
+- ✅ Yesterday: discuss the concept of Fortuna 2.0
+- 🔧 Today: add object detection and AR anchor feature
 - ⚠️ Blockers: none
 
 ---
@@ -46,32 +46,32 @@
 
 ## Ji Hyuk Kang
 
-- ✅ Yesterday:
-- 🔧 Today:
+- ✅ Yesterday: reorganized saju generation logic
+- 🔧 Today: implementation on new version of saju
 - ⚠️ Blockers: none
 
 ## Chang A Kim
 
-- ✅ Yesterday:
-- 🔧 Today:
+- ✅ Yesterday: none
+- 🔧 Today: discuss about fortuna ver2
 - ⚠️ Blockers: none
 
 ## HyeonSeob Kim
 
-- ✅ Yesterday:
-- 🔧 Today:
+- ✅ Yesterday: Make five glb files (3d assets) which represents earth, fire, metal, water, wood
+- 🔧 Today: Add dependencies and revise setting to implement 3d assets overlay
 - ⚠️ Blockers: none
 
 ## Seungwoo BAEK
 
-- ✅ Yesterday:
-- 🔧 Today:
+- ✅ Yesterday: check the problems of status and check what to discuss
+- 🔧 Today: modify the documents and requirements
 - ⚠️ Blockers: none
 
 ## Hyunjin Lee
 
-- ✅ Yesterday:
-- 🔧 Today:
+- ✅ Yesterday: handle android device navigation bar
+- 🔧 Today: discuss the concept of Fortuna 2.0
 - ⚠️ Blockers: none
 
 ---
@@ -85,32 +85,32 @@
 
 ## Ji Hyuk Kang
 
-- ✅ Yesterday:
-- 🔧 Today:
+- ✅ Yesterday: none
+- 🔧 Today: reorganized saju generation logic
 - ⚠️ Blockers: none
 
 ## Chang A Kim
 
-- ✅ Yesterday:
-- 🔧 Today:
+- ✅ Yesterday: home, profile, profile UI edit
+- 🔧 Today: none
 - ⚠️ Blockers: none
 
 ## HyeonSeob Kim
 
-- ✅ Yesterday:
-- 🔧 Today:
+- ✅ Yesterday: Replace previous toast use case to CustomToast use case
+- 🔧 Today: Make five glb files (3d assets) which represents earth, fire, metal, water, wood
 - ⚠️ Blockers: none
 
 ## Seungwoo BAEK
 
-- ✅ Yesterday:
-- 🔧 Today:
+- ✅ Yesterday: design the profile and home view UI
+- 🔧 Today: check the problems of status and check what to discuss
 - ⚠️ Blockers: none
 
 ## Hyunjin Lee
 
-- ✅ Yesterday:
-- 🔧 Today:
+- ✅ Yesterday: fix authinterceptor
+- 🔧 Today: handle android device navigation bar
 - ⚠️ Blockers: none
 
 ---
@@ -124,32 +124,32 @@
 
 ## Ji Hyuk Kang
 
-- ✅ Yesterday:
-- 🔧 Today:
+- ✅ Yesterday: none
+- 🔧 Today: none
 - ⚠️ Blockers: none
 
 ## Chang A Kim
 
-- ✅ Yesterday:
-- 🔧 Today:
+- ✅ Yesterday: none
+- 🔧 Today: home, profile, profile UI edit
 - ⚠️ Blockers: none
 
 ## HyeonSeob Kim
 
-- ✅ Yesterday:
-- 🔧 Today:
+- ✅ Yesterday: Make custom toast design for user experience
+- 🔧 Today: Replace previous toast use case to CustomToast use case
 - ⚠️ Blockers: none
 
 ## Seungwoo BAEK
 
-- ✅ Yesterday:
-- 🔧 Today:
+- ✅ Yesterday: none
+- 🔧 Today: design the profile and home view UI
 - ⚠️ Blockers: none
 
 ## Hyunjin Lee
 
-- ✅ Yesterday:
-- 🔧 Today:
+- ✅ Yesterday: add authinterceptor
+- 🔧 Today: fix authinterceptor
 - ⚠️ Blockers: none
 
 ---
@@ -163,32 +163,32 @@
 
 ## Ji Hyuk Kang
 
-- ✅ Yesterday:
-- 🔧 Today:
+- ✅ Yesterday: none
+- 🔧 Today: none
 - ⚠️ Blockers: none
 
 ## Chang A Kim
 
-- ✅ Yesterday:
-- 🔧 Today:
+- ✅ Yesterday: profile view page, delete api connection
+- 🔧 Today: none
 - ⚠️ Blockers: none
 
 ## HyeonSeob Kim
 
-- ✅ Yesterday:
-- 🔧 Today:
+- ✅ Yesterday: Extend token expire time to reasonable period
+- 🔧 Today: Make custom toast design for user experience
 - ⚠️ Blockers: none
 
 ## Seungwoo BAEK
 
-- ✅ Yesterday:
-- 🔧 Today:
+- ✅ Yesterday: make the meeting slide, document digestion
+- 🔧 Today: none
 - ⚠️ Blockers: none
 
 ## Hyunjin Lee
 
-- ✅ Yesterday:
-- 🔧 Today:
+- ✅ Yesterday: none
+- 🔧 Today: add authinterceptor
 - ⚠️ Blockers: none
 
 ---
@@ -202,32 +202,32 @@
 
 ## Ji Hyuk Kang
 
-- ✅ Yesterday:
-- 🔧 Today:
+- ✅ Yesterday: recap on UX flow & discussions
+- 🔧 Today: none
 - ⚠️ Blockers: none
 
 ## Chang A Kim
 
-- ✅ Yesterday:
-- 🔧 Today:
+- ✅ Yesterday: none
+- 🔧 Today: profile view page, delete api connection
 - ⚠️ Blockers: none
 
 ## HyeonSeob Kim
 
-- ✅ Yesterday:
-- 🔧 Today:
+- ✅ Yesterday: Fix hourly saju pillars calculation logic
+- 🔧 Today: Extend token expire time to reasonable period
 - ⚠️ Blockers: none
 
 ## Seungwoo BAEK
 
-- ✅ Yesterday:
-- 🔧 Today:
+- ✅ Yesterday: decide the specification of profile updating logic
+- 🔧 Today: make the meeting slide, document digestion
 - ⚠️ Blockers: none
 
 ## Hyunjin Lee
 
-- ✅ Yesterday:
-- 🔧 Today:
+- ✅ Yesterday: async saju generation compatible
+- 🔧 Today: none
 - ⚠️ Blockers: none
 
 ---
@@ -241,32 +241,32 @@
 
 ## Ji Hyuk Kang
 
-- ✅ Yesterday:
-- 🔧 Today:
+- ✅ Yesterday: daewoon (대운) logic testing & merged into existing API
+- 🔧 Today: recap on UX flow & discussions
 - ⚠️ Blockers: none
 
 ## Chang A Kim
 
-- ✅ Yesterday:
-- 🔧 Today:
+- ✅ Yesterday: profile update api connection
+- 🔧 Today: none
 - ⚠️ Blockers: none
 
 ## HyeonSeob Kim
 
-- ✅ Yesterday:
-- 🔧 Today:
+- ✅ Yesterday: Update saju calculation logic to calculate from solar date
+- 🔧 Today: Fix hourly saju pillars calculation logic
 - ⚠️ Blockers: none
 
 ## Seungwoo BAEK
 
-- ✅ Yesterday:
-- 🔧 Today:
+- ✅ Yesterday: find the saju calculation error and send solution to teammate
+- 🔧 Today: decide the specification of profile updating logic
 - ⚠️ Blockers: none
 
 ## Hyunjin Lee
 
-- ✅ Yesterday:
-- 🔧 Today:
+- ✅ Yesterday: add android notifications
+- 🔧 Today: async saju generation compatible
 - ⚠️ Blockers: none
 
 ---
@@ -280,32 +280,32 @@
 
 ## Ji Hyuk Kang
 
-- ✅ Yesterday:
-- 🔧 Today:
+- ✅ Yesterday: daewoon (대운) logic implementation
+- 🔧 Today: daewoon (대운) logic testing & merged into existing API
 - ⚠️ Blockers: none
 
 ## Chang A Kim
 
-- ✅ Yesterday:
-- 🔧 Today:
+- ✅ Yesterday: none
+- 🔧 Today: profile update api connection
 - ⚠️ Blockers: none
 
 ## HyeonSeob Kim
 
-- ✅ Yesterday:
-- 🔧 Today:
+- ✅ Yesterday: Add integration tests for user deletion and re-registration logic
+- 🔧 Today: Update saju calculation logic to calculate from solar date
 - ⚠️ Blockers: none
 
 ## Seungwoo BAEK
 
-- ✅ Yesterday:
-- 🔧 Today:
+- ✅ Yesterday: check the status and think about profile feature
+- 🔧 Today: find the saju calculation error and send solution to teammate
 - ⚠️ Blockers: none
 
 ## Hyunjin Lee
 
-- ✅ Yesterday:
-- 🔧 Today:
+- ✅ Yesterday: link project to firebase
+- 🔧 Today: add android notifications
 - ⚠️ Blockers: none
 
 ---
@@ -319,32 +319,32 @@
 
 ## Ji Hyuk Kang
 
-- ✅ Yesterday:
-- 🔧 Today:
+- ✅ Yesterday: daewoon (대운) logic research
+- 🔧 Today: daewoon (대운) logic implementation
 - ⚠️ Blockers: none
 
 ## Chang A Kim
 
-- ✅ Yesterday:
-- 🔧 Today:
+- ✅ Yesterday: feature: android profile edit
+- 🔧 Today: none
 - ⚠️ Blockers: none
 
 ## HyeonSeob Kim
 
-- ✅ Yesterday:
-- 🔧 Today:
+- ✅ Yesterday: User Login and token generation code refactoring: stick to clean code principle. Apply another clean code logic to user login code: DRY, clear comments. Fix test to isolate middleware per test and set testing mode. Add user soft delete functionality with delete_at field. Add unit tests for user deletion functionality
+- 🔧 Today: Add integration tests for user deletion and re-registration logic
 - ⚠️ Blockers: none
 
 ## Seungwoo BAEK
 
-- ✅ Yesterday:
-- 🔧 Today:
+- ✅ Yesterday: none
+- 🔧 Today: check the status and think about profile feature
 - ⚠️ Blockers: none
 
 ## Hyunjin Lee
 
-- ✅ Yesterday:
-- 🔧 Today:
+- ✅ Yesterday: presigned image URL resolve
+- 🔧 Today: link project to firebase
 - ⚠️ Blockers: none
 
 ---
@@ -358,8 +358,8 @@
 
 ## Ji Hyuk Kang
 
-- ✅ Yesterday:
-- 🔧 Today: 
+- ✅ Yesterday: presigned url testing & deployment
+- 🔧 Today: daewoon (대운) logic research
 - ⚠️ Blockers: none
 
 ## Chang A Kim
@@ -370,20 +370,20 @@
 
 ## HyeonSeob Kim
 
-- ✅ Yesterday:
-- 🔧 Today: 
+- ✅ Yesterday: none
+- 🔧 Today: User Login and token generation code refactoring: stick to clean code principle. Apply another clean code logic to user login code: DRY, clear comments. Fix test to isolate middleware per test and set testing mode. Add user soft delete functionality with delete_at field. Add unit tests for user deletion functionality
 - ⚠️ Blockers: none
 
 ## Seungwoo BAEK
 
 - ✅ Yesterday: Complete the Schedule Sheet of Iteration 2
-- 🔧 Today:
+- 🔧 Today: none
 - ⚠️ Blockers: none
 
 ## Hyunjin Lee
 
-- ✅ Yesterday:
-- 🔧 Today: 
+- ✅ Yesterday: fix auth edgecase handle
+- 🔧 Today: presigned image URL resolve
 - ⚠️ Blockers: none
 
 ---
@@ -397,8 +397,8 @@
 
 ## Ji Hyuk Kang
 
-- ✅ Yesterday:
-- 🔧 Today: 
+- ✅ Yesterday: presigned url implementation
+- 🔧 Today: presigned url testing & deployment
 - ⚠️ Blockers: none
 
 ## Chang A Kim
@@ -409,20 +409,20 @@
 
 ## HyeonSeob Kim
 
-- ✅ Yesterday:
-- 🔧 Today: 
+- ✅ Yesterday: none
+- 🔧 Today: none
 - ⚠️ Blockers: none
 
 ## Seungwoo BAEK
 
-- ✅ Yesterday:
+- ✅ Yesterday: none
 - 🔧 Today: Complete the Schedule Sheet of Iteration 2
 - ⚠️ Blockers: none
 
 ## Hyunjin Lee
 
-- ✅ Yesterday:
-- 🔧 Today: 
+- ✅ Yesterday: none
+- 🔧 Today: fix auth edgecase handle
 - ⚠️ Blockers: none
 
 ---
@@ -436,8 +436,8 @@
 
 ## Ji Hyuk Kang
 
-- ✅ Yesterday:
-- 🔧 Today: 
+- ✅ Yesterday: presigned url research
+- 🔧 Today: presigned url implementation
 - ⚠️ Blockers: none
 
 ## Chang A Kim
@@ -448,20 +448,20 @@
 
 ## HyeonSeob Kim
 
-- ✅ Yesterday:
-- 🔧 Today: 
+- ✅ Yesterday: none
+- 🔧 Today: none
 - ⚠️ Blockers: none
 
 ## Seungwoo BAEK
 
 - ✅ Yesterday: Take a rest.
-- 🔧 Today: 
+- 🔧 Today: none
 - ⚠️ Blockers: none
 
 ## Hyunjin Lee
 
-- ✅ Yesterday: modify to authenticated API
-- 🔧 Today: 
+- ✅ Yesterday: modify to authenticated API, iter 1 code recap
+- 🔧 Today: none
 - ⚠️ Blockers: none
 
 ---
@@ -475,8 +475,8 @@
 
 ## Ji Hyuk Kang
 
-- ✅ Yesterday:
-- 🔧 Today: 
+- ✅ Yesterday: none
+- 🔧 Today: presigned url research
 - ⚠️ Blockers: none
 
 ## Chang A Kim
@@ -500,7 +500,7 @@
 ## Hyunjin Lee
 
 - ✅ Yesterday: fix async fortune generation
-- 🔧 Today: modify to authenticated API
+- 🔧 Today: modify to authenticated API, iter 1 code recap
 - ⚠️ Blockers: none
 
 ---
@@ -515,7 +515,7 @@
 ## Ji Hyuk Kang
 
 - ✅ Yesterday: Writing docs & communications
-- 🔧 Today: 
+- 🔧 Today: none
 - ⚠️ Blockers: none
 
 ## Chang A Kim
