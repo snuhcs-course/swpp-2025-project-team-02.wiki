@@ -43,7 +43,68 @@ Our project follows a client-server architecture with an Android client, Django 
 
 ### 2.2.1 Android Class Diagram
 
-The following class diagram depicts relationships and dependencies of activities, fragments, and data classes of the Android project. One thing to note is that activities and fragments are organized following the MVVM pattern, where `MainActivity` and `AuthContainerActivity` serve as entry points containing multiple fragments. The `ApiService` and `RetrofitClient` handle HTTP communication with the backend using Retrofit. Data classes are categorized into Auth & User classes (managing login and profile data), Image classes (handling photo uploads with metadata), and Fortune classes (storing Saju results and Chakra information). Dotted lines connecting fragments to data classes imply dependencies through ViewModel architecture, separating UI and data layers for better maintainability.
+The following class diagram depicts the comprehensive Android architecture organized into distinct functional layers following MVVM (Model-View-ViewModel) pattern and clean architecture principles. The architecture is structured into multiple specialized components:
+
+**Activities** (Application entry points)
+- `MainActivity`: Primary entry point hosting main UI fragments, manages Google Sign-In client, coordinates session handling, and controls fragment navigation
+- `AuthContainerActivity`: Dedicated authentication flow container managing signin and profile input fragments
+- `IntroActivity`: Onboarding screen for first-time users
+
+**Auth Fragments** (Authentication and user management)
+- `SigninFragment`: Handles Google OAuth sign-in flow
+- `ProfileInputFragment`: Collects user profile and Saju birth data after authentication
+- `TodayFortuneFragment`: Displays current day's fortune analysis
+- `ProfileFragment`: Shows user profile information
+- `DetailAnalysisFragment`: Presents detailed Saju analysis
+- `ProfileEditFragment`: Enables profile modification
+- `SettingFragment`: Application settings and preferences
+
+**Main UI Fragments** (Core functionality)
+- `HomeFragment`: Main dashboard with fortune cards and Chakra collection progress (uses FortuneViewModel, HomePageAdapter)
+- `CameraFragment`: Standard photo capture interface
+- `ARFragment`: AR camera experience with real-time object detection and 3D Chakra rendering (manages ARRenderer, ARSession)
+
+**ViewModels** (State management and business logic)
+- `FortuneViewModel`: Manages fortune data, Chakra collection state, loading states, error handling, and coordinates API calls for fortune retrieval
+
+**API Layer** (Network communication)
+- `RetrofitClient`: Singleton instance managing HTTP client configuration
+- `ApiService`: Defines RESTful API endpoints (login, profile operations, fortune retrieval, image upload, etc.)
+- `AuthInterceptor`: Intercepts requests to inject authentication tokens and handle token refresh
+
+**Services** (Background operations)
+- `FortunaFirebaseMessagingService`: Handles push notifications for daily fortune updates
+- `S3UploadService`: Manages asynchronous photo uploads to AWS S3
+- `NotificationManager`: Creates and displays local notifications
+
+**Data Models** (Response and request DTOs)
+- Response Models: `LoginResponse`, `UserProfile`, `FortuneResponse`, `FortuneData`, `TodayFortuneResponse`, `UploadResponse`, `ChakraReading`, `ElementPillar`, `FortuneScore`
+- Request Models: `LoginRequest`
+
+**UI Components** (Reusable views)
+- `FortuneCardView`: Custom view displaying fortune card with animations
+- `SajuPillarView`: Renders individual Saju pillar (Four Pillars of Destiny)
+- `TodaySajuPillarView`: Today's specific Saju pillar display
+- `HomePageAdapter`: ViewPager adapter for home screen
+- `CustomToast`: Custom toast notification design for consistent UX
+
+**AR & Rendering** (Augmented Reality)
+- `ARRenderer`: Main AR rendering coordinator managing object detection and 3D overlays
+- `ARFragment`: AR session lifecycle management
+- `PointCloudRender`: Renders environmental point clouds
+- `LabelRender`: Displays labels for detected objects
+- `TextTextureCache`: Caches text textures for performance
+- `YuvToRgbConverter`: Converts camera YUV frames to RGB
+- `ARCoreSessionLifecycleHelper`: Manages ARCore session lifecycle events
+
+**ML Classification** (Object detection and mapping)
+- `ObjectDetector`: Abstract interface for object detection
+- `MLKitObjectDetector`: Implementation using Google ML Kit for real-time object detection
+- `DetectedObjectResult`: Contains detection results (label, confidence, coordinates)
+- `ElementMapper`: Maps detected objects to Chakra elements (earth, fire, metal, water, wood)
+- `ImageUtils`: Utility functions for image processing
+
+The diagram shows clear separation of concerns with dotted lines indicating dependencies through ViewModels, maintaining loose coupling between UI and data layers. The architecture supports testability, maintainability, and scalability through well-defined boundaries between presentation, domain, and data layers.
 
 ![fe_code_diagram](./design-document/fe_code_diagram.png)
 
