@@ -1,6 +1,357 @@
 # Meeting Logs
 
 <details>
+<summary><strong>📄 Meeting Log: 2025-10-19</strong></summary>
+
+---
+
+## Ji Hyuk Kang
+
+- ✅ Yesterday:
+- 🔧 Today:
+- ⚠️ Blockers: none
+
+## Chang A Kim
+
+- ✅ Yesterday:
+- 🔧 Today:
+- ⚠️ Blockers: none
+
+## HyeonSeob Kim
+
+- ✅ Yesterday:
+- 🔧 Today:
+- ⚠️ Blockers: none
+
+## Seungwoo BAEK
+
+- ✅ Yesterday:
+- 🔧 Today:
+- ⚠️ Blockers: none
+
+## Hyunjin Lee
+
+- ✅ Yesterday:
+- 🔧 Today:
+- ⚠️ Blockers: none
+
+---
+
+</details>
+
+<details>
+<summary><strong>📄 Meeting Log: 2025-10-18</strong></summary>
+
+---
+
+## Ji Hyuk Kang
+
+- ✅ Yesterday:
+- 🔧 Today:
+- ⚠️ Blockers: none
+
+## Chang A Kim
+
+- ✅ Yesterday:
+- 🔧 Today:
+- ⚠️ Blockers: none
+
+## HyeonSeob Kim
+
+- ✅ Yesterday:
+- 🔧 Today:
+- ⚠️ Blockers: none
+
+## Seungwoo BAEK
+
+- ✅ Yesterday:
+- 🔧 Today:
+- ⚠️ Blockers: none
+
+## Hyunjin Lee
+
+- ✅ Yesterday:
+- 🔧 Today:
+- ⚠️ Blockers: none
+
+---
+
+</details>
+
+<details>
+<summary><strong>📄 Meeting Log: 2025-10-17</strong></summary>
+
+---
+
+## Ji Hyuk Kang
+
+- ✅ Yesterday:
+- 🔧 Today:
+- ⚠️ Blockers: none
+
+## Chang A Kim
+
+- ✅ Yesterday:
+- 🔧 Today:
+- ⚠️ Blockers: none
+
+## HyeonSeob Kim
+
+- ✅ Yesterday:
+- 🔧 Today:
+- ⚠️ Blockers: none
+
+## Seungwoo BAEK
+
+- ✅ Yesterday:
+- 🔧 Today:
+- ⚠️ Blockers: none
+
+## Hyunjin Lee
+
+- ✅ Yesterday:
+- 🔧 Today:
+- ⚠️ Blockers: none
+
+---
+
+</details>
+
+<details>
+<summary><strong>📄 Meeting Log: 2025-10-16</strong></summary>
+
+---
+
+## Ji Hyuk Kang
+
+- ✅ Yesterday:
+- 🔧 Today:
+- ⚠️ Blockers: none
+
+## Chang A Kim
+
+- ✅ Yesterday:
+- 🔧 Today:
+- ⚠️ Blockers: none
+
+## HyeonSeob Kim
+
+- ✅ Yesterday:
+- 🔧 Today:
+- ⚠️ Blockers: none
+
+## Seungwoo BAEK
+
+- ✅ Yesterday:
+- 🔧 Today:
+- ⚠️ Blockers: none
+
+## Hyunjin Lee
+
+- ✅ Yesterday:
+- 🔧 Today:
+- ⚠️ Blockers: none
+
+---
+
+</details>
+
+<details>
+<summary><strong>📄 Meeting Log: 2025-10-15</strong></summary>
+
+---
+
+## Ji Hyuk Kang
+
+- ✅ Yesterday:
+- 🔧 Today:
+- ⚠️ Blockers: none
+
+## Chang A Kim
+
+- ✅ Yesterday:
+- 🔧 Today:
+- ⚠️ Blockers: none
+
+## HyeonSeob Kim
+
+- ✅ Yesterday:
+- 🔧 Today:
+- ⚠️ Blockers: none
+
+## Seungwoo BAEK
+
+- ✅ Yesterday:
+- 🔧 Today:
+- ⚠️ Blockers: none
+
+## Hyunjin Lee
+
+- ✅ Yesterday:
+- 🔧 Today:
+- ⚠️ Blockers: none
+
+---
+
+</details>
+
+<details>
+<summary><strong>📄 Meeting Log: 2025-10-14</strong></summary>
+
+---
+
+## Ji Hyuk Kang
+
+- ✅ Yesterday:
+- 🔧 Today:
+- ⚠️ Blockers: none
+
+## Chang A Kim
+
+- ✅ Yesterday:
+- 🔧 Today:
+- ⚠️ Blockers: none
+
+## HyeonSeob Kim
+
+- ✅ Yesterday:
+- 🔧 Today:
+- ⚠️ Blockers: none
+
+## Seungwoo BAEK
+
+- ✅ Yesterday:
+- 🔧 Today:
+- ⚠️ Blockers: none
+
+## Hyunjin Lee
+
+- ✅ Yesterday:
+- 🔧 Today:
+- ⚠️ Blockers: none
+
+---
+
+</details>
+
+<details>
+<summary><strong>📄 Meeting Log: 2025-10-13</strong></summary>
+
+---
+
+## Ji Hyuk Kang
+
+- ✅ Yesterday:
+- 🔧 Today:
+- ⚠️ Blockers: none
+
+## Chang A Kim
+
+- ✅ Yesterday:
+- 🔧 Today:
+- ⚠️ Blockers: none
+
+## HyeonSeob Kim
+
+- ✅ Yesterday:
+- 🔧 Today:
+- ⚠️ Blockers: none
+
+## Seungwoo BAEK
+
+- ✅ Yesterday:
+- 🔧 Today:
+- ⚠️ Blockers: none
+
+## Hyunjin Lee
+
+- ✅ Yesterday:
+- 🔧 Today:
+- ⚠️ Blockers: none
+
+---
+
+</details>
+
+<details>
+<summary><strong>📄 Meeting Log: 2025-10-12</strong></summary>
+
+---
+
+## Ji Hyuk Kang
+
+- ✅ Yesterday:
+- 🔧 Today:
+- ⚠️ Blockers: none
+
+## Chang A Kim
+
+- ✅ Yesterday:
+- 🔧 Today:
+- ⚠️ Blockers: none
+
+## HyeonSeob Kim
+
+- ✅ Yesterday:
+- 🔧 Today:
+- ⚠️ Blockers: none
+
+## Seungwoo BAEK
+
+- ✅ Yesterday:
+- 🔧 Today:
+- ⚠️ Blockers: none
+
+## Hyunjin Lee
+
+- ✅ Yesterday:
+- 🔧 Today:
+- ⚠️ Blockers: none
+
+---
+
+</details>
+
+<details>
+<summary><strong>📄 Meeting Log: 2025-10-11</strong></summary>
+
+---
+
+## Ji Hyuk Kang
+
+- ✅ Yesterday:
+- 🔧 Today:
+- ⚠️ Blockers: none
+
+## Chang A Kim
+
+- ✅ Yesterday:
+- 🔧 Today:
+- ⚠️ Blockers: none
+
+## HyeonSeob Kim
+
+- ✅ Yesterday:
+- 🔧 Today:
+- ⚠️ Blockers: none
+
+## Seungwoo BAEK
+
+- ✅ Yesterday:
+- 🔧 Today:
+- ⚠️ Blockers: none
+
+## Hyunjin Lee
+
+- ✅ Yesterday:
+- 🔧 Today:
+- ⚠️ Blockers: none
+
+---
+
+</details>
+
+<details>
 <summary><strong>📄 Meeting Log: 2025-10-10</strong></summary>
 
 ---
