@@ -331,7 +331,7 @@
 
 ## HyeonSeob Kim
 
-- ✅ Yesterday: User Login and token generation code refactoring: stick to clean code principle. Apply another clean code logic to user login code: DRY, clear comments. Fix test to isolate middleware per test and set testing mode. Add user soft delete functionality with delete_at field. Add unit tests for user deletion functionality
+- ✅ Yesterday: Add user soft delete functionality with delete_at field. Add unit tests for user deletion functionality.
 - 🔧 Today: Add integration tests for user deletion and re-registration logic
 - ⚠️ Blockers: none
 
@@ -370,8 +370,8 @@
 
 ## HyeonSeob Kim
 
-- ✅ Yesterday: none
-- 🔧 Today: User Login and token generation code refactoring: stick to clean code principle. Apply another clean code logic to user login code: DRY, clear comments. Fix test to isolate middleware per test and set testing mode. Add user soft delete functionality with delete_at field. Add unit tests for user deletion functionality
+- ✅ Yesterday: Fix test to isolate middleware per test and set testing mode. 
+- 🔧 Today: Add user soft delete functionality with delete_at field. Add unit tests for user deletion functionality.
 - ⚠️ Blockers: none
 
 ## Seungwoo BAEK
@@ -409,8 +409,8 @@
 
 ## HyeonSeob Kim
 
-- ✅ Yesterday: none
-- 🔧 Today: none
+- ✅ Yesterday: Apply another clean code logic to user login code: DRY, clear comments. 
+- 🔧 Today: Fix test to isolate middleware per test and set testing mode. 
 - ⚠️ Blockers: none
 
 ## Seungwoo BAEK
@@ -448,8 +448,8 @@
 
 ## HyeonSeob Kim
 
-- ✅ Yesterday: none
-- 🔧 Today: none
+- ✅ Yesterday: User Login and token generation code refactoring: stick to clean code principle. 
+- 🔧 Today: Apply another clean code logic to user login code: DRY, clear comments. 
 - ⚠️ Blockers: none
 
 ## Seungwoo BAEK
@@ -488,7 +488,7 @@
 ## HyeonSeob Kim
 
 - ✅ Yesterday: Brainstorm and list feature candidates for iter2
-- 🔧 Today:
+- 🔧 Today: User Login and token generation code refactoring: stick to clean code principle. 
 - ⚠️ Blockers: none
 
 ## Seungwoo BAEK
