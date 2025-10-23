@@ -1,6 +1,279 @@
 # Meeting Logs
 
 <details>
+<summary><strong>📄 Meeting Log: 2025-10-26</strong></summary>
+
+---
+
+## Ji Hyuk Kang
+
+- ✅ Yesterday:
+- 🔧 Today:
+- ⚠️ Blockers:
+
+## Chang A Kim
+
+- ✅ Yesterday:
+- 🔧 Today:
+- ⚠️ Blockers:
+
+## HyeonSeob Kim
+
+- ✅ Yesterday:
+- 🔧 Today:
+- ⚠️ Blockers:
+
+## Seungwoo BAEK
+
+- ✅ Yesterday:
+- 🔧 Today:
+- ⚠️ Blockers:
+
+## Hyunjin Lee
+
+- ✅ Yesterday:
+- 🔧 Today:
+- ⚠️ Blockers:
+
+---
+
+</details>
+
+<details>
+<summary><strong>📄 Meeting Log: 2025-10-25</strong></summary>
+
+---
+
+## Ji Hyuk Kang
+
+- ✅ Yesterday:
+- 🔧 Today:
+- ⚠️ Blockers:
+
+## Chang A Kim
+
+- ✅ Yesterday:
+- 🔧 Today:
+- ⚠️ Blockers:
+
+## HyeonSeob Kim
+
+- ✅ Yesterday:
+- 🔧 Today:
+- ⚠️ Blockers:
+
+## Seungwoo BAEK
+
+- ✅ Yesterday:
+- 🔧 Today:
+- ⚠️ Blockers:
+
+## Hyunjin Lee
+
+- ✅ Yesterday:
+- 🔧 Today:
+- ⚠️ Blockers:
+
+---
+
+</details>
+
+<details>
+<summary><strong>📄 Meeting Log: 2025-10-24</strong></summary>
+
+---
+
+## Ji Hyuk Kang
+
+- ✅ Yesterday:
+- 🔧 Today:
+- ⚠️ Blockers:
+
+## Chang A Kim
+
+- ✅ Yesterday:
+- 🔧 Today:
+- ⚠️ Blockers:
+
+## HyeonSeob Kim
+
+- ✅ Yesterday:
+- 🔧 Today:
+- ⚠️ Blockers:
+
+## Seungwoo BAEK
+
+- ✅ Yesterday: fix UI bugs and secure information xml file(that shows user id, email address, etc)
+- 🔧 Today: Make connection between AR detection and user-collected-chakra data api
+- ⚠️ Blockers:
+
+## Hyunjin Lee
+
+- ✅ Yesterday:
+- 🔧 Today:
+- ⚠️ Blockers:
+
+---
+
+</details>
+
+<details>
+<summary><strong>📄 Meeting Log: 2025-10-23</strong></summary>
+
+---
+
+## Ji Hyuk Kang
+
+- ✅ Yesterday:
+- 🔧 Today:
+- ⚠️ Blockers:
+
+## Chang A Kim
+
+- ✅ Yesterday:
+- 🔧 Today:
+- ⚠️ Blockers:
+
+## HyeonSeob Kim
+
+- ✅ Yesterday:
+- 🔧 Today:
+- ⚠️ Blockers:
+
+## Seungwoo BAEK
+
+- ✅ Yesterday: find and decide what api functions should be added
+- 🔧 Today: fix UI bugs and secure information xml file(that shows user id, email address, etc)
+- ⚠️ Blockers:
+
+## Hyunjin Lee
+
+- ✅ Yesterday:
+- 🔧 Today:
+- ⚠️ Blockers:
+
+---
+
+</details>
+
+<details>
+<summary><strong>📄 Meeting Log: 2025-10-22</strong></summary>
+
+---
+
+## Ji Hyuk Kang
+
+- ✅ Yesterday:
+- 🔧 Today:
+- ⚠️ Blockers:
+
+## Chang A Kim
+
+- ✅ Yesterday:
+- 🔧 Today:
+- ⚠️ Blockers:
+
+## HyeonSeob Kim
+
+- ✅ Yesterday:
+- 🔧 Today:
+- ⚠️ Blockers:
+
+## Seungwoo BAEK
+
+- ✅ Yesterday: none
+- 🔧 Today: find and decide what api functions should be added
+- ⚠️ Blockers:
+
+## Hyunjin Lee
+
+- ✅ Yesterday:
+- 🔧 Today:
+- ⚠️ Blockers:
+
+---
+
+</details>
+
+<details>
+<summary><strong>📄 Meeting Log: 2025-10-21</strong></summary>
+
+---
+
+## Ji Hyuk Kang
+
+- ✅ Yesterday:
+- 🔧 Today:
+- ⚠️ Blockers:
+
+## Chang A Kim
+
+- ✅ Yesterday:
+- 🔧 Today:
+- ⚠️ Blockers:
+
+## HyeonSeob Kim
+
+- ✅ Yesterday:
+- 🔧 Today:
+- ⚠️ Blockers:
+
+## Seungwoo BAEK
+
+- ✅ Yesterday: find the UI bugs and decide how to fix
+- 🔧 Today: none
+- ⚠️ Blockers:
+
+## Hyunjin Lee
+
+- ✅ Yesterday:
+- 🔧 Today:
+- ⚠️ Blockers:
+
+---
+
+</details>
+
+<details>
+<summary><strong>📄 Meeting Log: 2025-10-20</strong></summary>
+
+---
+
+## Ji Hyuk Kang
+
+- ✅ Yesterday:
+- 🔧 Today:
+- ⚠️ Blockers:
+
+## Chang A Kim
+
+- ✅ Yesterday:
+- 🔧 Today:
+- ⚠️ Blockers:
+
+## HyeonSeob Kim
+
+- ✅ Yesterday:
+- 🔧 Today:
+- ⚠️ Blockers:
+
+## Seungwoo BAEK
+
+- ✅ Yesterday: make discussions through every teammate for Fortuna ver2.0, update documents
+- 🔧 Today: find the UI bugs and decide how to fix
+- ⚠️ Blockers:
+
+## Hyunjin Lee
+
+- ✅ Yesterday:
+- 🔧 Today:
+- ⚠️ Blockers:
+
+---
+
+</details>
+
+<details>
 <summary><strong>📄 Meeting Log: 2025-10-19</strong></summary>
 
 ---
