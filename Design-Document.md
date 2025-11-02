@@ -27,6 +27,7 @@
 | Rev 1.1 | 2025-10-03 | Draft                    |
 | Rev 1.2 | 2025-10-05 | Added Testing Plan       |
 | Rev 2.0 | 2025-10-19 | Modify the Concepts      |
+| Rev 3.0 | 2025-11-02 | Concretize               |
 
 # 2. System Design
 
