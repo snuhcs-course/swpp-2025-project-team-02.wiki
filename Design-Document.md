@@ -256,7 +256,8 @@ This diagram shows the complete database schema centered around the `fortuna_use
 - **Environment**: Real Android device/emulator
 
 3. End-to-End Manual Tests (`/src/androidTest/aaa_e2e/`)
-**Framework**: Espresso + ARCore testing. Since AR view and Anchoring, Rendering tasks is meaningful only in real camera preview and detecting real objects, Perform Manual Test performed in person for directly covering AR Rendering logic. In fact, extracted AR logic is automatically tested by ARRendererTest.kt and ARRendererLogicTest.kt
+**Framework**: Espresso + ARCore testing. 
+Since AR view and Anchoring, Rendering tasks is meaningful only in real camera preview and detecting real objects, Perform Manual Test performed in person for directly covering AR Rendering logic. In fact, extracted AR logic is automatically tested by ARRendererTest.kt and ARRendererLogicTest.kt
 - **Purpose**: Test complete user workflows
 - **Scope**: Full app scenarios, AR functionality
 - **Priority**: Runs first alphabetically
