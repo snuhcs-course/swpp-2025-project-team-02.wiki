@@ -167,7 +167,7 @@ Main screen displaying today's fortune analysis and deficient energy information
 ![Take Photo Screen](https://github.com/user-attachments/assets/d7126987-5a47-4f11-88e0-da103eeef664)
 
 
-AR camera interface with real-time object detection. When an appropriate object matching the user's deficient Chakra is detected, a 3D Chakra object (e.g., "물 원소" - water Chakra) appears as an AR overlay on the detected object. Users can interact with the 3D Chakra to collect it, triggering an automatic screenshot capture of the collection moment.
+AR camera interface with real-time object detection. When an appropriate object matching the user's deficient Chakra is detected, a 3D Chakra object (e.g., "물 원소" - water Chakra) appears as an AR overlay on the detected object. Users can interact with the 3D Chakra to collect it, and when user successes the mission, user obtains that element. User can view gained elements so far in his profile.
 
 ### 7.4 Main Screen - Chakra Collection Progress
 
