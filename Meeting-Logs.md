@@ -1,39 +1,298 @@
 # Meeting Logs
 
 <details>
+<summary><strong>📄 Meeting Log: 2025-11-02</strong></summary>
+
+---
+
+## Ji Hyuk Kang
+
+- ✅ Yesterday: PoC on BGM playing in Andriod application
+- 🔧 Today: Iter 3 wrap-up
+- ⚠️ Blockers: none
+
+## Chang A Kim
+
+- ✅ Yesterday: Debugging UI, glitches
+- 🔧 Today: UI integration
+- ⚠️ Blockers: none
+
+## HyeonSeob Kim
+
+- ✅ Yesterday: Make instrumented test for Notification, Setting, Profile features
+- 🔧 Today: Improve test coverage from existing instrumented tests
+- ⚠️ Blockers: none
+
+## Seungwoo BAEK
+
+- ✅ Yesterday: Debugging UI
+- 🔧 Today: Fortune explanation view enhancement
+- ⚠️ Blockers: none
+
+## Hyunjin Lee
+
+- ✅ Yesterday: Documents revision
+- 🔧 Today: Iter 3 wrap-up
+- ⚠️ Blockers: testing conflict
+
+---
+
+<details>
+<summary><strong>📄 Meeting Log: 2025-11-01</strong></summary>
+
+---
+
+## Ji Hyuk Kang
+
+- ✅ Yesterday: PoC on BGM playing in Andriod application
+- 🔧 Today: PoC on BGM playing in Andriod application
+- ⚠️ Blockers: none
+
+## Chang A Kim
+
+- ✅ Yesterday: Server fortune API modification
+- 🔧 Today: Debugging UI, glitches
+- ⚠️ Blockers: none
+
+## HyeonSeob Kim
+
+- ✅ Yesterday: Discuss with pm to improve test coverage on AR, VLM features
+- 🔧 Today: Make instrumented test for Notification, Setting, Profile features
+- ⚠️ Blockers: none
+
+## Seungwoo BAEK
+
+- ✅ Yesterday: Navigation bar modification
+- 🔧 Today: Debugging UI
+- ⚠️ Blockers: none
+
+## Hyunjin Lee
+
+- ✅ Yesterday: Documents revision
+- 🔧 Today: Documents revision
+- ⚠️ Blockers: none 
+
+---
+
+<details>
+<summary><strong>📄 Meeting Log: 2025-10-31</strong></summary>
+
+---
+
+## Ji Hyuk Kang
+
+- ✅ Yesterday: AR game joyful ideation
+- 🔧 Today: PoC on BGM playing in Andriod application
+- ⚠️ Blockers: none
+
+## Chang A Kim
+
+- ✅ Yesterday: Main UI & navigation improvement
+- 🔧 Today: Server fortune API modification
+- ⚠️ Blockers: none
+
+## HyeonSeob Kim
+
+- ✅ Yesterday: Rehearse and do midterm presentation as presenter
+- 🔧 Today: Discuss with pm to improve test coverage on AR, VLM features
+- ⚠️ Blockers: none
+
+## Seungwoo BAEK
+
+- ✅ Yesterday: Main UI & navigation improvement
+- 🔧 Today: Navigation bar modification
+- ⚠️ Blockers: none
+
+## Hyunjin Lee
+
+- ✅ Yesterday: Integration test organize
+- 🔧 Today: Documents revision
+- ⚠️ Blockers: none
+
+---
+
+<details>
+<summary><strong>📄 Meeting Log: 2025-10-30</strong></summary>
+
+---
+
+## Ji Hyuk Kang
+
+- ✅ Yesterday: SmolVLM fine-tuning for element detection
+- 🔧 Today: AR game joyful ideation
+- ⚠️ Blockers: none
+
+## Chang A Kim
+
+- ✅ Yesterday: Main UI & navigation improvement
+- 🔧 Today: Main UI & navigation improvement
+- ⚠️ Blockers: none
+
+## HyeonSeob Kim
+
+- ✅ Yesterday: Prepare midterm presentation with teammate’s feedback
+- 🔧 Today: Rehearse and do midterm presentation as presenter
+- ⚠️ Blockers: none
+
+## Seungwoo BAEK
+
+- ✅ Yesterday: AR universe design
+- 🔧 Today: Main UI & navigation improvement
+- ⚠️ Blockers: none
+
+## Hyunjin Lee
+
+- ✅ Yesterday: AR Integration test
+- 🔧 Today: Integration test organize
+- ⚠️ Blockers: none
+
+---
+
+<details>
+<summary><strong>📄 Meeting Log: 2025-10-29</strong></summary>
+
+---
+
+## Ji Hyuk Kang
+
+- ✅ Yesterday: SmolVLM fine-tuning for element detection
+- 🔧 Today: SmolVLM fine-tuning for element detection
+- ⚠️ Blockers: none
+
+## Chang A Kim
+
+- ✅ Yesterday: Coloring 3D assets
+- 🔧 Today: Main UI & navigation improvement
+- ⚠️ Blockers: none
+
+## HyeonSeob Kim
+
+- ✅ Yesterday: make more integration test for fragment and activity classes
+- 🔧 Today: Prepare midterm presentation with teammate’s feedback
+- ⚠️ Blockers: none
+
+## Seungwoo BAEK
+
+- ✅ Yesterday: AR game hotfix(collected elements definition clarify)
+- 🔧 Today: AR universe design
+- ⚠️ Blockers: none
+
+## Hyunjin Lee
+
+- ✅ Yesterday: AR Integration test
+- 🔧 Today: AR Integration test
+- ⚠️ Blockers: none
+
+---
+
+<details>
+<summary><strong>📄 Meeting Log: 2025-10-28</strong></summary>
+
+---
+
+## Ji Hyuk Kang
+
+- ✅ Yesterday: SmolVLM fine-tuning for element detection
+- 🔧 Today: SmolVLM fine-tuning for element detection
+- ⚠️ Blockers: none
+
+## Chang A Kim
+
+- ✅ Yesterday: Coloring 3D assets
+- 🔧 Today: Coloring 3D assets
+- ⚠️ Blockers: none
+
+## HyeonSeob Kim
+
+- ✅ Yesterday: make integration test for some fragment classes
+- 🔧 Today: make more integration test for fragment and activity classes
+- ⚠️ Blockers: none
+
+## Seungwoo BAEK
+
+- ✅ Yesterday: 3D AR assets enhancement
+- 🔧 Today: AR game hotfix(collected elements definition clarify)
+- ⚠️ Blockers: none
+
+## Hyunjin Lee
+
+- ✅ Yesterday: AR game stabilize
+- 🔧 Today: AR Integration test
+- ⚠️ Blockers: none
+
+---
+
+<details>
+<summary><strong>📄 Meeting Log: 2025-10-27</strong></summary>
+
+---
+
+## Ji Hyuk Kang
+
+- ✅ Yesterday: SmolVLM AR view discription generation
+- 🔧 Today: VLM finetuning environment setting, labelling
+- ⚠️ Blockers: none
+
+## Chang A Kim
+
+- ✅ Yesterday: AR game UI enhancement
+- 🔧 Today: Coloring 3D assets
+- ⚠️ Blockers: none
+
+## HyeonSeob Kim
+
+- ✅ Yesterday: finalize and submit midterm presentation PPT
+- 🔧 Today: make integration test for some fragment classes
+- ⚠️ Blockers: none
+
+## Seungwoo BAEK
+
+- ✅ Yesterday: 3D AR assets integration
+- 🔧 Today:3D AR assets enhancement
+- ⚠️ Blockers: none
+
+## Hyunjin Lee
+
+- ✅ Yesterday: AR camera mode debugging
+- 🔧 Today: AR game stabilize
+- ⚠️ Blockers: none
+
+---
+
+<details>
 <summary><strong>📄 Meeting Log: 2025-10-26</strong></summary>
 
 ---
 
 ## Ji Hyuk Kang
 
-- ✅ Yesterday:
-- 🔧 Today:
-- ⚠️ Blockers:
+- ✅ Yesterday: SmolVLM latency improvement
+- 🔧 Today: SmolVLM AR view discription generation
+- ⚠️ Blockers: none
 
 ## Chang A Kim
 
-- ✅ Yesterday:
-- 🔧 Today:
-- ⚠️ Blockers:
+- ✅ Yesterday: AR game UI enhancement
+- 🔧 Today: AR game UI enhancement
+- ⚠️ Blockers: none
 
 ## HyeonSeob Kim
 
-- ✅ Yesterday:
-- 🔧 Today:
-- ⚠️ Blockers:
+- ✅ Yesterday: make a final draft of midterm presentation PPT
+- 🔧 Today: finalize and submit midterm presentation PPT
+- ⚠️ Blockers: none
 
 ## Seungwoo BAEK
 
-- ✅ Yesterday:
-- 🔧 Today:
-- ⚠️ Blockers:
+- ✅ Yesterday: 3D AR assets design
+- 🔧 Today: 3D AR assets integration
+- ⚠️ Blockers: none
 
 ## Hyunjin Lee
 
-- ✅ Yesterday:
-- 🔧 Today:
-- ⚠️ Blockers:
+- ✅ Yesterday: Prepare mid-term presentation
+- 🔧 Today: AR camera mode debugging
+- ⚠️ Blockers: none
 
 ---
 
@@ -46,33 +305,33 @@
 
 ## Ji Hyuk Kang
 
-- ✅ Yesterday:
-- 🔧 Today:
-- ⚠️ Blockers:
+- ✅ Yesterday: SmolVLM GPU optimization
+- 🔧 Today: SmolVLM latency improvement
+- ⚠️ Blockers: none
 
 ## Chang A Kim
 
-- ✅ Yesterday:
-- 🔧 Today:
-- ⚠️ Blockers:
+- ✅ Yesterday: AR game API connection
+- 🔧 Today: AR game UI enhancement
+- ⚠️ Blockers: none
 
 ## HyeonSeob Kim
 
-- ✅ Yesterday:
-- 🔧 Today:
-- ⚠️ Blockers:
+- ✅ Yesterday: make unit test for various helper classes
+- 🔧 Today: make a final draft of midterm presentation PPT
+- ⚠️ Blockers: none
 
 ## Seungwoo BAEK
 
-- ✅ Yesterday:
-- 🔧 Today:
-- ⚠️ Blockers:
+- ✅ Yesterday: fix UI bugs and secure information xml file(that shows user id, email address, etc)
+- 🔧 Today: 3D AR assets design
+- ⚠️ Blockers: none
 
 ## Hyunjin Lee
 
-- ✅ Yesterday:
-- 🔧 Today:
-- ⚠️ Blockers:
+- ✅ Yesterday: Prepare mid-term presentation
+- 🔧 Today: Prepare mid-term presentation
+- ⚠️ Blockers: none
 
 ---
 
@@ -85,33 +344,33 @@
 
 ## Ji Hyuk Kang
 
-- ✅ Yesterday:
-- 🔧 Today:
-- ⚠️ Blockers:
+- ✅ Yesterday: SmolVLM integration
+- 🔧 Today: SmolVLM GPU optimization
+- ⚠️ Blockers: none
 
 ## Chang A Kim
 
-- ✅ Yesterday:
-- 🔧 Today:
-- ⚠️ Blockers:
+- ✅ Yesterday: Collect elements API development
+- 🔧 Today: AR game API connection
+- ⚠️ Blockers: none
 
 ## HyeonSeob Kim
 
-- ✅ Yesterday:
-- 🔧 Today:
-- ⚠️ Blockers:
+- ✅ Yesterday: make several unit tests for plain likely kotlin class
+- 🔧 Today: make unit test for various helper classes
+- ⚠️ Blockers: none
 
 ## Seungwoo BAEK
 
 - ✅ Yesterday: fix UI bugs and secure information xml file(that shows user id, email address, etc)
 - 🔧 Today: Make connection between AR detection and user-collected-chakra data api
-- ⚠️ Blockers:
+- ⚠️ Blockers: none
 
 ## Hyunjin Lee
 
-- ✅ Yesterday:
-- 🔧 Today:
-- ⚠️ Blockers:
+- ✅ Yesterday: none
+- 🔧 Today: Prepare mid-term presentation
+- ⚠️ Blockers: none
 
 ---
 
@@ -124,33 +383,33 @@
 
 ## Ji Hyuk Kang
 
-- ✅ Yesterday:
-- 🔧 Today:
-- ⚠️ Blockers:
+- ✅ Yesterday: PoC on SmolVLM android integration
+- 🔧 Today: SmolVLM integration
+- ⚠️ Blockers: none
 
 ## Chang A Kim
 
-- ✅ Yesterday:
-- 🔧 Today:
-- ⚠️ Blockers:
+- ✅ Yesterday: Collect elements API development
+- 🔧 Today: Collect elements API development
+- ⚠️ Blockers: none
 
 ## HyeonSeob Kim
 
-- ✅ Yesterday:
-- 🔧 Today:
-- ⚠️ Blockers:
+- ✅ Yesterday: make test for ui bugs hot fix
+- 🔧 Today: make several unit tests for plain likely kotlin class
+- ⚠️ Blockers: none
 
 ## Seungwoo BAEK
 
 - ✅ Yesterday: find and decide what api functions should be added
 - 🔧 Today: fix UI bugs and secure information xml file(that shows user id, email address, etc)
-- ⚠️ Blockers:
+- ⚠️ Blockers: none
 
 ## Hyunjin Lee
 
-- ✅ Yesterday:
-- 🔧 Today:
-- ⚠️ Blockers:
+- ✅ Yesterday: Integration test setting
+- 🔧 Today: none
+- ⚠️ Blockers: none
 
 ---
 
@@ -163,33 +422,33 @@
 
 ## Ji Hyuk Kang
 
-- ✅ Yesterday:
-- 🔧 Today:
-- ⚠️ Blockers:
+- ✅ Yesterday: PoC on SmolVLM android integration
+- 🔧 Today: PoC on SmolVLM android integration
+- ⚠️ Blockers: none
 
 ## Chang A Kim
 
-- ✅ Yesterday:
-- 🔧 Today:
-- ⚠️ Blockers:
+- ✅ Yesterday: Fortune view schema update
+- 🔧 Today: Collect elements API development
+- ⚠️ Blockers: none
 
 ## HyeonSeob Kim
 
-- ✅ Yesterday:
-- 🔧 Today:
-- ⚠️ Blockers:
+- ✅ Yesterday: analyze our android code base and design testing plans
+- 🔧 Today: make test for ui bugs hot fix
+- ⚠️ Blockers: none
 
 ## Seungwoo BAEK
 
 - ✅ Yesterday: none
 - 🔧 Today: find and decide what api functions should be added
-- ⚠️ Blockers:
+- ⚠️ Blockers: none
 
 ## Hyunjin Lee
 
-- ✅ Yesterday:
-- 🔧 Today:
-- ⚠️ Blockers:
+- ✅ Yesterday: Test planning
+- 🔧 Today: Integration test setting
+- ⚠️ Blockers: none 
 
 ---
 
@@ -202,33 +461,33 @@
 
 ## Ji Hyuk Kang
 
-- ✅ Yesterday:
-- 🔧 Today:
-- ⚠️ Blockers:
+- ✅ Yesterday: Research on on-device VLM
+- 🔧 Today: PoC on SmolVLM android integration
+- ⚠️ Blockers: none
 
 ## Chang A Kim
 
-- ✅ Yesterday:
-- 🔧 Today:
-- ⚠️ Blockers:
+- ✅ Yesterday: UI/UX revision
+- 🔧 Today: Fortune view schema update
+- ⚠️ Blockers: none
 
 ## HyeonSeob Kim
 
-- ✅ Yesterday:
-- 🔧 Today:
-- ⚠️ Blockers:
+- ✅ Yesterday: make plans for iter3 and discuss r&r in iter3 with pm
+- 🔧 Today: analyze our android code base and design testing plans
+- ⚠️ Blockers: none
 
 ## Seungwoo BAEK
 
 - ✅ Yesterday: find the UI bugs and decide how to fix
 - 🔧 Today: none
-- ⚠️ Blockers:
+- ⚠️ Blockers: none
 
 ## Hyunjin Lee
 
-- ✅ Yesterday:
-- 🔧 Today:
-- ⚠️ Blockers:
+- ✅ Yesterday: Iteration 3 planning
+- 🔧 Today: Test planning
+- ⚠️ Blockers: none
 
 ---
 
@@ -241,33 +500,33 @@
 
 ## Ji Hyuk Kang
 
-- ✅ Yesterday:
-- 🔧 Today:
-- ⚠️ Blockers:
+- ✅ Yesterday: added batch-implementation for saju generation
+- 🔧 Today: Research on on-device VLM
+- ⚠️ Blockers: none
 
 ## Chang A Kim
 
-- ✅ Yesterday:
-- 🔧 Today:
-- ⚠️ Blockers:
+- ✅ Yesterday: discuss about new concept, re-develop Android UI/UX in home view and profile view
+- 🔧 Today: UI/UX revision
+- ⚠️ Blockers: none
 
 ## HyeonSeob Kim
 
-- ✅ Yesterday:
-- 🔧 Today:
-- ⚠️ Blockers:
+- ✅ Yesterday: Make new fragment and xml to keep previous compatibility
+- 🔧 Today: make plans for iter3 and discuss r&r in iter3 with pm
+- ⚠️ Blockers: none 
 
 ## Seungwoo BAEK
 
 - ✅ Yesterday: make discussions through every teammate for Fortuna ver2.0, update documents
 - 🔧 Today: find the UI bugs and decide how to fix
-- ⚠️ Blockers:
+- ⚠️ Blockers: none 
 
 ## Hyunjin Lee
 
-- ✅ Yesterday:
-- 🔧 Today:
-- ⚠️ Blockers:
+- ✅ Yesterday: add object detection and AR anchor feature
+- 🔧 Today: Iteration 3 planning
+- ⚠️ Blockers: none
 
 ---
 
