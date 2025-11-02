@@ -10,8 +10,8 @@
     - [2.1.1 High-Level Architecture](#211-high-level-architecture)
 
   - [2.2 Class Diagrams and Data Models](#22-class-diagrams-and-data-models)
-    - [2.2.1 Android Class Diagram](#221-db-model)
-    - [2.2.2 Backend Class Diagram](#222-db-model)
+    - [2.2.1 Android Class Diagram](#221-android-class-diagram)
+    - [2.2.2 Backend Class Diagram](#222-backend-class-diagram)
     - [2.2.3 DB Model](#223-db-model)
 
 - [3. Testing Plan](#3-testing-plan)
@@ -34,7 +34,7 @@
 
 ### 2.1.1 High-Level Architecture
 
-![High-Level Architecture](./design-document/high_level_system_arch.svg)
+![High-Level Architecture](./design-document/high_arch.svg)
 
 Our project follows a client-server architecture with an Android client, Django REST backend, and external services. The Android client is built using Kotlin with **Google AR Core** for AR interactions and **Retrofit** for HTTP communication. The backend uses Django REST Framework with Python, handling fortune calculation, Saju analysis, and AI-powered content generation via OpenAI API. PostgreSQL (AWS RDS) serves as the main database, AWS S3 for image storage, and Redis for session management. Authentication is managed through Google OAuth2 with JWT tokens.
 
@@ -44,9 +44,13 @@ Our project follows a client-server architecture with an Android client, Django 
 
 ### 2.2.1 Android Class Diagram
 
-The following class diagram depicts the comprehensive Android architecture organized into distinct functional layers following MVVM (Model-View-ViewModel) pattern and clean architecture principles. The architecture is structured into multiple specialized components:
+The following class di
+![high_arch](https://github.com/user-attachments/assets/a60b722d-c3e7-4c63-8a91-e0aee097f28f)
+agram depicts the comprehensive Android architecture organized into distinct functional layers following MVVM (Model-View-ViewModel) pattern and clean architecture principles. The architecture is structured into multiple specialized components:
 
-**Activities** (Application entry points)
+**Activities** (Applica
+<img width="1796" height="931" alt="Untitled Diagram drawio" src="https://github.com/user-attachments/assets/7bbc7cf3-7abd-45a0-b33a-91eb6c2ac3ee" />
+tion entry points)
 - `MainActivity`: Primary entry point hosting main UI fragments, manages Google Sign-In client, coordinates session handling, and controls fragment navigation
 - `AuthContainerActivity`: Dedicated authentication flow container managing signin and profile input fragments
 - `IntroActivity`: Onboarding screen for first-time users
