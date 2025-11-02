@@ -15,8 +15,9 @@
     - [2.2.3 DB Model](#223-db-model)
 
 - [3. Testing Plan](#3-testing-plan)
-  - [3.1 Unit Testing & Integration Testing](#31-unit-testing--integration-testing)
-  - [3.2 Acceptance Testing](#32-acceptance-testing)
+  - [3.1 Client Unit Testing & Integration Testing](#31-unit-testing--integration-testing)
+  - [3.2 Server Testing]
+  - [3.3 Acceptance Testing](#32-acceptance-testing)
 
 # 1. Document Revision History
 
