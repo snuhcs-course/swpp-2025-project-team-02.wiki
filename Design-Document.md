@@ -48,21 +48,22 @@ The following class diagram depicts the comprehensive Android architecture organ
 **Activities** (Application entry points)
 - `MainActivity`: Primary entry point hosting main UI fragments, manages Google Sign-In client, coordinates session handling, and controls fragment navigation
 - `AuthContainerActivity`: Dedicated authentication flow container managing signin and profile input fragments
-- `IntroActivity`: Onboarding screen for first-time users
+- `IntroActivity`: Onboarding screen for first-time users with IntroPagerAdapter
+- `VLMTestActivity`: Testing interface for SmolVLM vision-language model integration
 
 **Auth Fragments** (Authentication and user management)
-- `SigninFragment`: Handles Google OAuth sign-in flow
+- `SignInFragment`: Handles Google OAuth sign-in flow with enhanced error handling
 - `ProfileInputFragment`: Collects user profile and Saju birth data after authentication
-- `TodayFortuneFragment`: Displays current day's fortune analysis
-- `ProfileFragment`: Shows user profile information
-- `DetailAnalysisFragment`: Presents detailed Saju analysis
-- `ProfileEditFragment`: Enables profile modification
-- `SettingFragment`: Application settings and preferences
+- `ProfileFragment`: Shows user profile information with edit capabilities
+- `ProfileEditFragment`: Enables profile modification through dedicated interface
+- `ProfileEditDialogFragment`: Modal dialog for quick profile editing
 
 **Main UI Fragments** (Core functionality)
 - `HomeFragment`: Main dashboard with fortune cards and Chakra collection progress (uses FortuneViewModel, HomePageAdapter)
-- `CameraFragment`: Standard photo capture interface
-- `ARFragment`: AR camera experience with real-time object detection and 3D Chakra rendering (manages ARRenderer, ARSession)
+- `ARFragment`: AR camera experience with real-time object detection, 3D Chakra rendering, and VLM integration (manages ARRenderer, ARSessionManager)
+- `TodayFortuneFragment`: Displays current day's fortune analysis with detailed Saju information
+- `DetailAnalysisFragment`: Presents comprehensive Saju analysis with interactive elements
+- `SettingsFragment`: Application settings and preferences management
 
 **ViewModels** (State management and business logic)
 - `FortuneViewModel`: Manages fortune data, Chakra collection state, loading states, error handling, and coordinates API calls for fortune retrieval
@@ -83,19 +84,29 @@ The following class diagram depicts the comprehensive Android architecture organ
 
 **UI Components** (Reusable views)
 - `FortuneCardView`: Custom view displaying fortune card with animations
-- `SajuPillarView`: Renders individual Saju pillar (Four Pillars of Destiny)
-- `TodaySajuPillarView`: Today's specific Saju pillar display
-- `HomePageAdapter`: ViewPager adapter for home screen
+- `SajuPaljaView`: Renders individual Saju pillar (Four Pillars of Destiny)
+- `TodaySajuPaljaView`: Today's specific Saju pillar display
+- `HomePageAdapter`: ViewPager adapter for home screen navigation
+- `HomeViewPagerAdapter`: Enhanced ViewPager adapter for home fragments
+- `HomePagerAdapter`: Fragment state adapter for home page sections
+- `IntroPagerAdapter`: ViewPager adapter for intro/onboarding screens
 - `CustomToast`: Custom toast notification design for consistent UX
 
 **AR & Rendering** (Augmented Reality)
 - `ARRenderer`: Main AR rendering coordinator managing object detection and 3D overlays
-- `ARFragment`: AR session lifecycle management
+- `ARSessionManager`: Manages ARCore session state and lifecycle
+- `ARRenderingLogic`: Core rendering logic for AR elements and objects
+- `ARCoreSessionLifecycle`: Manages ARCore session lifecycle events
 - `PointCloudRender`: Renders environmental point clouds
 - `LabelRender`: Displays labels for detected objects
+- `ObjectRender`: Renders 3D objects in AR space
 - `TextTextureCache`: Caches text textures for performance
 - `YuvToRgbConverter`: Converts camera YUV frames to RGB
-- `ARCoreSessionLifecycleHelper`: Manages ARCore session lifecycle events
+
+**Vision-Language Model (VLM)** (AI-powered image analysis)
+- `SmolVLMManager`: Manages SmolVLM vision-language model integration with llama.cpp
+- `VLMTestActivity`: Testing interface for VLM capabilities and performance evaluation
+- `LLamaAndroid`: Android wrapper for llama.cpp native library
 
 **ML Classification** (Object detection and mapping)
 - `ObjectDetector`: Abstract interface for object detection
@@ -103,6 +114,14 @@ The following class diagram depicts the comprehensive Android architecture organ
 - `DetectedObjectResult`: Contains detection results (label, confidence, coordinates)
 - `ElementMapper`: Maps detected objects to Chakra elements (earth, fire, metal, water, wood)
 - `ImageUtils`: Utility functions for image processing
+- `VertexUtils`: Utility functions for 3D vertex calculations
+- `Constants`: Shared constants for classification system
+
+**Utility Components** (Helper classes and managers)
+- `PendingCollectionManager`: Manages pending element collections in SharedPreferences for session persistence
+- `CustomToast`: Enhanced toast notifications with consistent styling
+- Various Helper Classes: Camera permissions, display rotation, tracking state, snackbar helpers, and full-screen utilities
+
 
 The diagram shows clear separation of concerns with dotted lines indicating dependencies through ViewModels, maintaining loose coupling between UI and data layers. The architecture supports testability, maintainability, and scalability through well-defined boundaries between presentation, domain, and data layers.
 
