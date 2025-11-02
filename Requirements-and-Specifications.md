@@ -156,24 +156,25 @@ As a registered user, I want to check the energy I need for today and receive mi
 
 Initial login screen with Google social login option and onboarding flow (4 steps) for collecting user's birth date, time, gender, and nickname.
 
-### 7.2 Main Screen - Daily Fortune Display
+### 7.2 Main Screen - Detailed Anaysis
 
 ![Main Screen - No Photos](./requirements-and-specifications/FortuneView.jpeg)
 
+Main screen displaying detailed analysis about today's elements and user's elements. Which is a reason of the today's fortune and lacking elements.
+
+### 7.3 Main Screen - Daily Fortune Display
+
+![Main Screen - After Login](./requirements-and-specifications/Homeview.jpeg)
+
 Main screen displaying today's fortune analysis and deficient energy information. Shows current date/time, fortune balance score, and the specific Chakras the user needs to collect. Includes a camera button to start AR Chakra collection missions.
 
-### 7.3 AR Chakra Collection Screen
+### 7.4 AR Chakra Collection Screen
 
 ![Take Photo Screen](https://github.com/user-attachments/assets/d7126987-5a47-4f11-88e0-da103eeef664)
 
 
 AR camera interface with real-time object detection. When an appropriate object matching the user's deficient Chakra is detected, a 3D Chakra object (e.g., "물 원소" - water Chakra) appears as an AR overlay on the detected object. Users can interact with the 3D Chakra to collect it, and when user successes the mission, user obtains that element. User can view gained elements so far in his profile.
 
-### 7.4 Main Screen - Chakra Collection Progress
-
-![Main Screen - After Login](./requirements-and-specifications/Homeview.jpeg)
-
-Main screen displaying Chakra collection progress with visual indicators showing which Chakras have been collected (e.g., 1/5 elements collected). Shows thumbnail previews of screenshot moments when each Chakra was collected. Displays remaining deficient Chakras that still need to be collected and prompts users to continue their missions.
 
 ### 7.5 Profile Screen
 
