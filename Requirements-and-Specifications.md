@@ -20,6 +20,7 @@
 | Rev 1.0 | 2025-09-25 | Initial version |
 | Rev 1.1 | 2025-10-01 | Draft           |
 | Rev 2.0 | 2025-10-19 | Concept Modified|
+| Rev 3.0 | 2025-11-02 | Concretize |
 
 ## 2. Project Abstract
 
