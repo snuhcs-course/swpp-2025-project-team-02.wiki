@@ -36,7 +36,7 @@
 - ⚠️ Blockers: testing conflict
 
 ---
-
+</details>
 <details>
 <summary><strong>📄 Meeting Log: 2025-11-01</strong></summary>
 
@@ -73,7 +73,7 @@
 - ⚠️ Blockers: none 
 
 ---
-
+</details>
 <details>
 <summary><strong>📄 Meeting Log: 2025-10-31</strong></summary>
 
@@ -110,7 +110,7 @@
 - ⚠️ Blockers: none
 
 ---
-
+</details>
 <details>
 <summary><strong>📄 Meeting Log: 2025-10-30</strong></summary>
 
@@ -147,7 +147,7 @@
 - ⚠️ Blockers: none
 
 ---
-
+</details>
 <details>
 <summary><strong>📄 Meeting Log: 2025-10-29</strong></summary>
 
@@ -184,7 +184,7 @@
 - ⚠️ Blockers: none
 
 ---
-
+</details>
 <details>
 <summary><strong>📄 Meeting Log: 2025-10-28</strong></summary>
 
@@ -221,7 +221,7 @@
 - ⚠️ Blockers: none
 
 ---
-
+</details>
 <details>
 <summary><strong>📄 Meeting Log: 2025-10-27</strong></summary>
 
@@ -258,7 +258,7 @@
 - ⚠️ Blockers: none
 
 ---
-
+</details>
 <details>
 <summary><strong>📄 Meeting Log: 2025-10-26</strong></summary>
 
