@@ -204,17 +204,59 @@ This diagram shows the complete database schema centered around the `fortuna_use
 
 ### Framework & Tools
 
-- **Frontend (Android)**: JUnit, Espresso, Mockito, MockK, Fragment Testing, Navigation Testing
+- **JUnit 4** - Test runner and assertions
+- **Robolectric** - Android unit testing without emulator
+- **AndroidX Test** - Android testing utilities
+- **Espresso** - UI testing framework
+- **MockK** - Kotlin-first mocking (unit + Android tests)
+- **Mockito** - Traditional Java mocking
+- **MockWebServer** - HTTP client testing
+- **Coroutines Test** - Async testing utilities
+- **Navigation Testing** - Fragment navigation testing
+- **Fragment Testing** - Fragment lifecycle testing
+- **Architecture Testing** - LiveData/ViewModel testing
 
 ### Coverage Goals
 
 - **Frontend**: 80%+ overall, excluding external VLM module(~600MB)
 
+
 ### Frontend Testing Strategy
 
-- **ViewModel**: FortuneViewModel state management, LiveData updates, error handling
-- **Views**: Fragment lifecycle, navigation, API response rendering
-- **Integration**: Retrofit API calls, authentication flow, camera-to-upload pipeline
+1. Unit Tests (`/src/test/`)
+**Framework**: Robolectric + MockK + JUnit 4
+- **Purpose**: Test individual components in isolation
+- **Scope**: ViewModels, utility classes, business logic
+- **Mocking**: MockK for Kotlin-friendly mocking
+- **Environment**: JVM-based (no emulator required)
+
+2. Integration Tests (`/src/androidTest/`)
+**Framework**: AndroidX Test + Espresso + MockK Android
+- **Purpose**: Test component interactions and Android-specific behavior
+- **Scope**: Activities, Fragments, UI interactions, Object Detection, VLM Mangament
+- **Environment**: Real Android device/emulator
+
+3. End-to-End Manual Tests (`/src/androidTest/aaa_e2e/`)
+**Framework**: Espresso + ARCore testing. Since AR view and Anchoring, Rendering tasks is meaningful only in real camera preview and detecting real objects, Perform Manual Test performed in person for directly covering AR Rendering logic. In fact, extracted AR logic is automatically tested by ARRendererTest.kt and ARRendererLogicTest.kt
+- **Purpose**: Test complete user workflows
+- **Scope**: Full app scenarios, AR functionality
+- **Priority**: Runs first alphabetically
+- **Code**: `ARRendererE2ECoverageTest.kt`
+
+### Testing Result
+```bash
+./gradlew clean
+./gradlew :app:testDebugUnitTest :app:connectedDebugAndroidTest :app:jacocoFullReport
+open app/build/reports/index.html
+```
+
+- **Unit Test Coverage**: `jacocoTestReport`
+- **Android Test Coverage**: `jacocoAndroidTestReport`
+- **Combined Coverage**: `jacocoFullReport`
+- **Output**: HTML, XML reports in `/build/reports/`
+
+- Achieved 80% coverage
+<img width="1187" height="400" alt="image" src="https://github.com/user-attachments/assets/ce09d3e4-f697-48da-899c-bcc0528ac71e" />
 
 ---
 
