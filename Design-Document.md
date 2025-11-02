@@ -16,8 +16,8 @@
 
 - [3. Testing Plan](#3-testing-plan)
   - [3.1 Client Unit Testing & Integration Testing](#31-unit-testing--integration-testing)
-  - [3.2 Server Testing]
-  - [3.3 Acceptance Testing](#32-acceptance-testing)
+  - [3.2 Server Testing] (#32-unit-testing--integration-testing)
+  - [3.3 Acceptance Testing](#33-acceptance-testing)
 
 # 1. Document Revision History
 
@@ -200,23 +200,15 @@ This diagram shows the complete database schema centered around the `fortuna_use
 
 # 3. Testing Plan
 
-## 3.1 Unit & Integration Testing
+## 3.1 Client Unit & Integration Testing
 
 ### Framework & Tools
 
-- **Backend (Django)**: Django TestCase, pytest, coverage.py
-- **Frontend (Android)**: JUnit, Espresso, Mockito
+- **Frontend (Android)**: JUnit, Espresso, Mockito, MockK, Fragment Testing, Navigation Testing
 
 ### Coverage Goals
 
-- **Backend**: 80%+ overall (Model: 90%, Service: 85%, View: 75%)
-- **Frontend**: 70%+ overall (ViewModel: 80%, UI: 60%)
-
-### Backend Testing Strategy
-
-- **Models**: User model, FortuneResult, ChakraImage CRUD and validation
-- **Services**: FortuneService AI integration, Saju calculations, ImageService
-- **Views/API**: Authentication endpoints, fortune generation, photo upload
+- **Frontend**: 80%+ overall, excluding external VLM module(~600MB)
 
 ### Frontend Testing Strategy
 
@@ -226,7 +218,31 @@ This diagram shows the complete database schema centered around the `fortuna_use
 
 ---
 
-## 3.2 Acceptance Testing
+## 3.2 Server Testing
+
+### Framework & Tools
+- **Backend (Django)**: Django TestCase, pytest, unittest.mock, DRF Test Client, coverage.py
+
+
+### Coverage Goals
+- **Backend**: 80%+ overall (Model: 90%, Service: 85%, View: 75%)
+
+### Backend Testing Strategy
+
+CI/CD testing triggered by Github Pull Request(python-tests.yml)
+- **Models**: User model, FortuneResult, ChakraImage CRUD and validation
+- **Services**: FortuneService AI integration, Saju calculations, ImageService
+- **Views/API**: Authentication endpoints, fortune generation, photo upload. Eliminate external dependency with mocking Google OAuth 2.0
+- **Test Rules**: AAA pattern, Scenario-based, Reusing Helper Methods
+
+### Testing Result
+- Achieved 87% coverage
+![class_index_page-0001](https://github.com/user-attachments/assets/47d988e9-b2b4-4f29-a475-308a5006538c)
+
+
+---
+
+## 3.3 Acceptance Testing
 
 ### User Stories
 
