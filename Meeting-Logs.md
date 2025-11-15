@@ -1,6 +1,514 @@
 # Meeting Logs
 
 <details>
+<summary><strong>📄 Meeting Log: 2025-11-16</strong></summary>
+
+---
+
+## Ji Hyuk Kang
+
+- ✅ Yesterday: 
+- 🔧 Today: 
+- ⚠️ Blockers: none
+
+## Chang A Kim
+
+- ✅ Yesterday: 
+- 🔧 Today: 
+- ⚠️ Blockers: none
+
+## HyeonSeob Kim
+
+- ✅ Yesterday: 
+- 🔧 Today: 
+- ⚠️ Blockers: none
+
+## Seungwoo BAEK
+
+- ✅ Yesterday: 
+- 🔧 Today: 
+- ⚠️ Blockers: none
+
+## Hyunjin Lee
+
+- ✅ Yesterday: 
+- 🔧 Today: 
+- ⚠️ Blockers: none
+
+---
+</details>
+<details>
+<summary><strong>📄 Meeting Log: 2025-11-15</strong></summary>
+
+---
+
+## Ji Hyuk Kang
+
+- ✅ Yesterday: 
+- 🔧 Today: 
+- ⚠️ Blockers: none
+
+## Chang A Kim
+
+- ✅ Yesterday: 
+- 🔧 Today: 
+- ⚠️ Blockers: none
+
+## HyeonSeob Kim
+
+- ✅ Yesterday: 
+- 🔧 Today: 
+- ⚠️ Blockers: none
+
+## Seungwoo BAEK
+
+- ✅ Yesterday: 
+- 🔧 Today: 
+- ⚠️ Blockers: none
+
+## Hyunjin Lee
+
+- ✅ Yesterday: 
+- 🔧 Today: 
+- ⚠️ Blockers: none
+
+---
+</details>
+<details>
+<summary><strong>📄 Meeting Log: 2025-11-14</strong></summary>
+
+---
+
+## Ji Hyuk Kang
+
+- ✅ Yesterday: 
+- 🔧 Today: 
+- ⚠️ Blockers: none
+
+## Chang A Kim
+
+- ✅ Yesterday: 
+- 🔧 Today: 
+- ⚠️ Blockers: none
+
+## HyeonSeob Kim
+
+- ✅ Yesterday: 
+- 🔧 Today: 
+- ⚠️ Blockers: none
+
+## Seungwoo BAEK
+
+- ✅ Yesterday: 
+- 🔧 Today: 
+- ⚠️ Blockers: none
+
+## Hyunjin Lee
+
+- ✅ Yesterday: 
+- 🔧 Today: 
+- ⚠️ Blockers: none
+
+---
+</details><details>
+<summary><strong>📄 Meeting Log: 2025-11-13</strong></summary>
+
+---
+
+## Ji Hyuk Kang
+
+- ✅ Yesterday: 
+- 🔧 Today: 
+- ⚠️ Blockers: none
+
+## Chang A Kim
+
+- ✅ Yesterday: 
+- 🔧 Today: 
+- ⚠️ Blockers: none
+
+## HyeonSeob Kim
+
+- ✅ Yesterday: 
+- 🔧 Today: 
+- ⚠️ Blockers: none
+
+## Seungwoo BAEK
+
+- ✅ Yesterday: 
+- 🔧 Today: 
+- ⚠️ Blockers: none
+
+## Hyunjin Lee
+
+- ✅ Yesterday: 
+- 🔧 Today: 
+- ⚠️ Blockers: none
+
+---
+</details><details>
+<summary><strong>📄 Meeting Log: 2025-11-12</strong></summary>
+
+---
+
+## Ji Hyuk Kang
+
+- ✅ Yesterday: 
+- 🔧 Today: 
+- ⚠️ Blockers: none
+
+## Chang A Kim
+
+- ✅ Yesterday: 
+- 🔧 Today: 
+- ⚠️ Blockers: none
+
+## HyeonSeob Kim
+
+- ✅ Yesterday: 
+- 🔧 Today: 
+- ⚠️ Blockers: none
+
+## Seungwoo BAEK
+
+- ✅ Yesterday: 
+- 🔧 Today: 
+- ⚠️ Blockers: none
+
+## Hyunjin Lee
+
+- ✅ Yesterday: 
+- 🔧 Today: 
+- ⚠️ Blockers: none
+
+---
+</details><details>
+<summary><strong>📄 Meeting Log: 2025-11-11</strong></summary>
+
+---
+
+## Ji Hyuk Kang
+
+- ✅ Yesterday: 
+- 🔧 Today: 
+- ⚠️ Blockers: none
+
+## Chang A Kim
+
+- ✅ Yesterday: 
+- 🔧 Today: 
+- ⚠️ Blockers: none
+
+## HyeonSeob Kim
+
+- ✅ Yesterday: 
+- 🔧 Today: 
+- ⚠️ Blockers: none
+
+## Seungwoo BAEK
+
+- ✅ Yesterday: 
+- 🔧 Today: 
+- ⚠️ Blockers: none
+
+## Hyunjin Lee
+
+- ✅ Yesterday: 
+- 🔧 Today: 
+- ⚠️ Blockers: none
+
+---
+</details><details>
+<summary><strong>📄 Meeting Log: 2025-11-10</strong></summary>
+
+---
+
+## Ji Hyuk Kang
+
+- ✅ Yesterday: 
+- 🔧 Today: 
+- ⚠️ Blockers: none
+
+## Chang A Kim
+
+- ✅ Yesterday: 
+- 🔧 Today: 
+- ⚠️ Blockers: none
+
+## HyeonSeob Kim
+
+- ✅ Yesterday: 
+- 🔧 Today: 
+- ⚠️ Blockers: none
+
+## Seungwoo BAEK
+
+- ✅ Yesterday: 
+- 🔧 Today: 
+- ⚠️ Blockers: none
+
+## Hyunjin Lee
+
+- ✅ Yesterday: 
+- 🔧 Today: 
+- ⚠️ Blockers: none
+
+---
+</details><details>
+<summary><strong>📄 Meeting Log: 2025-11-09</strong></summary>
+
+---
+
+## Ji Hyuk Kang
+
+- ✅ Yesterday: 
+- 🔧 Today: 
+- ⚠️ Blockers: none
+
+## Chang A Kim
+
+- ✅ Yesterday: 
+- 🔧 Today: 
+- ⚠️ Blockers: none
+
+## HyeonSeob Kim
+
+- ✅ Yesterday: 
+- 🔧 Today: 
+- ⚠️ Blockers: none
+
+## Seungwoo BAEK
+
+- ✅ Yesterday: 
+- 🔧 Today: 
+- ⚠️ Blockers: none
+
+## Hyunjin Lee
+
+- ✅ Yesterday: 
+- 🔧 Today: 
+- ⚠️ Blockers: none
+
+---
+</details><details>
+<summary><strong>📄 Meeting Log: 2025-11-08</strong></summary>
+
+---
+
+## Ji Hyuk Kang
+
+- ✅ Yesterday: 
+- 🔧 Today: 
+- ⚠️ Blockers: none
+
+## Chang A Kim
+
+- ✅ Yesterday: 
+- 🔧 Today: 
+- ⚠️ Blockers: none
+
+## HyeonSeob Kim
+
+- ✅ Yesterday: 
+- 🔧 Today: 
+- ⚠️ Blockers: none
+
+## Seungwoo BAEK
+
+- ✅ Yesterday: 
+- 🔧 Today: 
+- ⚠️ Blockers: none
+
+## Hyunjin Lee
+
+- ✅ Yesterday: 
+- 🔧 Today: 
+- ⚠️ Blockers: none
+
+---
+</details><details>
+<summary><strong>📄 Meeting Log: 2025-11-07</strong></summary>
+
+---
+
+## Ji Hyuk Kang
+
+- ✅ Yesterday: 
+- 🔧 Today: 
+- ⚠️ Blockers: none
+
+## Chang A Kim
+
+- ✅ Yesterday: 
+- 🔧 Today: 
+- ⚠️ Blockers: none
+
+## HyeonSeob Kim
+
+- ✅ Yesterday: 
+- 🔧 Today: 
+- ⚠️ Blockers: none
+
+## Seungwoo BAEK
+
+- ✅ Yesterday: 
+- 🔧 Today: 
+- ⚠️ Blockers: none
+
+## Hyunjin Lee
+
+- ✅ Yesterday: 
+- 🔧 Today: 
+- ⚠️ Blockers: none
+
+---
+</details><details>
+<summary><strong>📄 Meeting Log: 2025-11-06</strong></summary>
+
+---
+
+## Ji Hyuk Kang
+
+- ✅ Yesterday: 
+- 🔧 Today: 
+- ⚠️ Blockers: none
+
+## Chang A Kim
+
+- ✅ Yesterday: 
+- 🔧 Today: 
+- ⚠️ Blockers: none
+
+## HyeonSeob Kim
+
+- ✅ Yesterday: 
+- 🔧 Today: 
+- ⚠️ Blockers: none
+
+## Seungwoo BAEK
+
+- ✅ Yesterday: 
+- 🔧 Today: 
+- ⚠️ Blockers: none
+
+## Hyunjin Lee
+
+- ✅ Yesterday: 
+- 🔧 Today: 
+- ⚠️ Blockers: none
+
+---
+</details><details>
+<summary><strong>📄 Meeting Log: 2025-11-05</strong></summary>
+
+---
+
+## Ji Hyuk Kang
+
+- ✅ Yesterday: 
+- 🔧 Today: 
+- ⚠️ Blockers: none
+
+## Chang A Kim
+
+- ✅ Yesterday: 
+- 🔧 Today: 
+- ⚠️ Blockers: none
+
+## HyeonSeob Kim
+
+- ✅ Yesterday: 
+- 🔧 Today: 
+- ⚠️ Blockers: none
+
+## Seungwoo BAEK
+
+- ✅ Yesterday: 
+- 🔧 Today: 
+- ⚠️ Blockers: none
+
+## Hyunjin Lee
+
+- ✅ Yesterday: 
+- 🔧 Today: 
+- ⚠️ Blockers: none
+
+---
+</details><details>
+<summary><strong>📄 Meeting Log: 2025-11-04</strong></summary>
+
+---
+
+## Ji Hyuk Kang
+
+- ✅ Yesterday: 
+- 🔧 Today: 
+- ⚠️ Blockers: none
+
+## Chang A Kim
+
+- ✅ Yesterday: 
+- 🔧 Today: 
+- ⚠️ Blockers: none
+
+## HyeonSeob Kim
+
+- ✅ Yesterday: 
+- 🔧 Today: 
+- ⚠️ Blockers: none
+
+## Seungwoo BAEK
+
+- ✅ Yesterday: 
+- 🔧 Today: 
+- ⚠️ Blockers: none
+
+## Hyunjin Lee
+
+- ✅ Yesterday: 
+- 🔧 Today: 
+- ⚠️ Blockers: none
+
+---
+</details>
+<details>
+<summary><strong>📄 Meeting Log: 2025-11-03</strong></summary>
+
+---
+
+## Ji Hyuk Kang
+
+- ✅ Yesterday: 
+- 🔧 Today: 
+- ⚠️ Blockers: none
+
+## Chang A Kim
+
+- ✅ Yesterday: 
+- 🔧 Today: 
+- ⚠️ Blockers: none
+
+## HyeonSeob Kim
+
+- ✅ Yesterday: 
+- 🔧 Today: 
+- ⚠️ Blockers: none
+
+## Seungwoo BAEK
+
+- ✅ Yesterday: 
+- 🔧 Today: 
+- ⚠️ Blockers: none
+
+## Hyunjin Lee
+
+- ✅ Yesterday: 
+- 🔧 Today: 
+- ⚠️ Blockers: none
+
+---
+</details>
+<details>
 <summary><strong>📄 Meeting Log: 2025-11-02</strong></summary>
 
 ---
