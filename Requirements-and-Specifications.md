@@ -21,6 +21,7 @@
 | Rev 1.1 | 2025-10-01 | Draft           |
 | Rev 2.0 | 2025-10-19 | Concept Modified|
 | Rev 3.0 | 2025-11-02 | Concretize |
+| Rev 4.0 | 2025-11-16 | Added Usability Feature  |
 
 ## 2. Project Abstract
 
