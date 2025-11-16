@@ -8,7 +8,7 @@
 ## Hyunjin Lee
 
 - ✅ Yesterday: Bounding box view fix
-- 🔧 Today: Dont show status bar for our app & Random animation for 3D objects
+- 🔧 Today: Don't show status bar for our app & Random animation for 3D objects
 - ⚠️ Blockers: none
 
 ## Chang A Kim
@@ -310,7 +310,7 @@
 
 ## Chang A Kim
 
-- ✅ Yesterday: Change game collection logic (1 per click)
+- ✅ Yesterday: Change game collection logic
 - 🔧 Today: Supplement collection API (multiple items)
 - ⚠️ Blockers: none
 
@@ -323,7 +323,7 @@
 ## SeungWoo Baek
 
 - ✅ Yesterday: UI overhaul (Profile view)
-- 🔧 Today: fortuna_android: UI overhaul (3) - Calendar
+- 🔧 Today: fortuna_android: UI overhaul  - Calendar
 - ⚠️ Blockers: none
 
 ## HyeonSeob Kim
@@ -348,7 +348,7 @@
 ## Chang A Kim
 
 - ✅ Yesterday: Modify Saju gen & connect BE
-- 🔧 Today: Change game collection logic (1 per click)
+- 🔧 Today: Change game collection logic
 - ⚠️ Blockers: none
 
 ## Ji Hyuk Kang
@@ -360,7 +360,7 @@
 ## SeungWoo Baek
 
 - ✅ Yesterday: UI overhaul (Navigation)
-- 🔧 Today: fortuna_android: UI overhaul (2) - Profile view
+- 🔧 Today: fortuna_android: UI overhaul - Profile view
 - ⚠️ Blockers: none
 
 ## HyeonSeob Kim
@@ -397,7 +397,7 @@
 ## SeungWoo Baek
 
 - ✅ Yesterday: Develop collection log modal
-- 🔧 Today: fortuna_android: UI overhaul (1) - Navigation
+- 🔧 Today: fortuna_android: UI overhaul - Navigation
 - ⚠️ Blockers: none
 
 ## HyeonSeob Kim
@@ -496,7 +496,6 @@
 ## Chang A Kim
 
 - ✅ Yesterday: UI integration
-- 
 - 🔧 Today: Main UI update
 - ⚠️ Blockers: none
 
