@@ -5,34 +5,34 @@
 
 ---
 
-## Ji Hyuk Kang
+## Hyunjin Lee
 
-- ✅ Yesterday: 
-- 🔧 Today: 
+- ✅ Yesterday: Bounding box view fix
+- 🔧 Today: Dont show status bar for our app & Random animation for 3D objects
 - ⚠️ Blockers: none
 
 ## Chang A Kim
 
-- ✅ Yesterday: 
-- 🔧 Today: 
+- ✅ Yesterday: Add tutorial button & connect full tutorial flow
+- 🔧 Today: Final tutorial flow review & bug fixes
+- ⚠️ Blockers: none
+
+## Ji Hyuk Kang
+
+- ✅ Yesterday: Write analysis report & Prepare Gradio demo
+- 🔧 Today: PoC for Chinese Saju interpreter TTS (gpt-realtime)
+- ⚠️ Blockers: none
+
+## SeungWoo Baek
+
+- ✅ Yesterday: Cross-component UI bug fixes
+- 🔧 Today: Review navigator/button issues (from PM) & final fixes
 - ⚠️ Blockers: none
 
 ## HyeonSeob Kim
 
-- ✅ Yesterday: 
-- 🔧 Today: 
-- ⚠️ Blockers: none
-
-## Seungwoo BAEK
-
-- ✅ Yesterday: 
-- 🔧 Today: 
-- ⚠️ Blockers: none
-
-## Hyunjin Lee
-
-- ✅ Yesterday: 
-- 🔧 Today: 
+- ✅ Yesterday: Update docs & Finalize schedule
+- 🔧 Today: Conduct Iteration 4 review session & wrap-up iter4
 - ⚠️ Blockers: none
 
 ---
@@ -42,34 +42,34 @@
 
 ---
 
-## Ji Hyuk Kang
+## Hyunjin Lee
 
-- ✅ Yesterday: 
-- 🔧 Today: 
+- ✅ Yesterday: VLM scan state stucking bug fix
+- 🔧 Today: Bounding box view fix
 - ⚠️ Blockers: none
 
 ## Chang A Kim
 
-- ✅ Yesterday: 
-- 🔧 Today: 
+- ✅ Yesterday: Develop Game tutorial (Explanation on game entry)
+- 🔧 Today: Add tutorial button & connect full tutorial flow
+- ⚠️ Blockers: none
+
+## Ji Hyuk Kang
+
+- ✅ Yesterday: Bounding box integration
+- 🔧 Today: Write analysis report & Prepare Gradio demo
+- ⚠️ Blockers: none
+
+## SeungWoo Baek
+
+- ✅ Yesterday: Final UI polishing
+- 🔧 Today: Cross-component UI bug fixes (reflecting PM feedback)
 - ⚠️ Blockers: none
 
 ## HyeonSeob Kim
 
-- ✅ Yesterday: 
-- 🔧 Today: 
-- ⚠️ Blockers: none
-
-## Seungwoo BAEK
-
-- ✅ Yesterday: 
-- 🔧 Today: 
-- ⚠️ Blockers: none
-
-## Hyunjin Lee
-
-- ✅ Yesterday: 
-- 🔧 Today: 
+- ✅ Yesterday: Allocate last backlog & Prepare iter4 submission
+- 🔧 Today: Update requirements and specification document, Finalize excel schedule sheet
 - ⚠️ Blockers: none
 
 ---
@@ -79,394 +79,405 @@
 
 ---
 
-## Ji Hyuk Kang
+## Hyunjin Lee
 
-- ✅ Yesterday: 
-- 🔧 Today: 
+- ✅ Yesterday: Voice & music bug fix
+- 🔧 Today: VLM scan state stucking bug fix
 - ⚠️ Blockers: none
 
 ## Chang A Kim
 
-- ✅ Yesterday: 
-- 🔧 Today: 
+- ✅ Yesterday: Develop App tutorial (Main screen explanation)
+- 🔧 Today: Develop Game tutorial (Explanation on game entry)
+- ⚠️ Blockers: none
+
+## Ji Hyuk Kang
+
+- ✅ Yesterday: Load VLM to memory & Test OpenCL acceleration
+- 🔧 Today: Bounding box integration
+- ⚠️ Blockers: Coordinate mismatch
+
+## SeungWoo Baek
+
+- ✅ Yesterday: Change center game button color to purple
+- 🔧 Today: Final UI polishing
 - ⚠️ Blockers: none
 
 ## HyeonSeob Kim
 
-- ✅ Yesterday: 
-- 🔧 Today: 
-- ⚠️ Blockers: none
-
-## Seungwoo BAEK
-
-- ✅ Yesterday: 
-- 🔧 Today: 
-- ⚠️ Blockers: none
-
-## Hyunjin Lee
-
-- ✅ Yesterday: 
-- 🔧 Today: 
+- ✅ Yesterday: Prepare weekly presentation
+- 🔧 Today: After presentation, allocate last backlog (TTS voice, navigator issues, Toast issue, etc)
+- Prepare iter4 submission
 - ⚠️ Blockers: none
 
 ---
-</details><details>
+</details>
+<details>
 <summary><strong>📄 Meeting Log: 2025-11-13</strong></summary>
 
 ---
 
-## Ji Hyuk Kang
+## Hyunjin Lee
 
-- ✅ Yesterday: 
-- 🔧 Today: 
-- ⚠️ Blockers: none
+- ✅ Yesterday: Can find all types of element characters (logic)
+- 🔧 Today: Voice & music bug fix
+- ⚠️ Blockers: merge conflict
 
 ## Chang A Kim
 
-- ✅ Yesterday: 
-- 🔧 Today: 
+- ✅ Yesterday: Fix grand fortune null bug
+- 🔧 Today: Develop App tutorial (Main screen explanation)
+- ⚠️ Blockers: none
+
+## Ji Hyuk Kang
+
+- ✅ Yesterday: Quantize VLM
+- 🔧 Today: Load quantized VLM to memory & Test OpenCL acceleration
+- ⚠️ Blockers: none
+
+## SeungWoo Baek
+
+- ✅ Yesterday: Fix main navigator alignment issues
+- 🔧 Today: Change center game button color to purple
 - ⚠️ Blockers: none
 
 ## HyeonSeob Kim
 
-- ✅ Yesterday: 
-- 🔧 Today: 
-- ⚠️ Blockers: none
-
-## Seungwoo BAEK
-
-- ✅ Yesterday: 
-- 🔧 Today: 
-- ⚠️ Blockers: none
-
-## Hyunjin Lee
-
-- ✅ Yesterday: 
-- 🔧 Today: 
+- ✅ Yesterday: Organize Object detection and labeling pipeline flowchart
+- 🔧 Today: Prepare weekly presentation
 - ⚠️ Blockers: none
 
 ---
-</details><details>
+</details>
+<details>
 <summary><strong>📄 Meeting Log: 2025-11-12</strong></summary>
 
 ---
 
-## Ji Hyuk Kang
+## Hyunjin Lee
 
-- ✅ Yesterday: 
-- 🔧 Today: 
+- ✅ Yesterday: Vibrate when capturing
+- 🔧 Today: Can find all types of element characters (logic implementation)
 - ⚠️ Blockers: none
 
 ## Chang A Kim
 
-- ✅ Yesterday: 
-- 🔧 Today: 
+- ✅ Yesterday: Modify BE to recalculate daily/grand fortune
+- 🔧 Today: Fix grand fortune null bug
+- ⚠️ Blockers: none
+
+## Ji Hyuk Kang
+
+- ✅ Yesterday: Check evaluation errors & Change training method
+- 🔧 Today: Confirm performance improvement & Quantize VLM
+- ⚠️ Blockers: none
+
+## SeungWoo Baek
+
+- ✅ Yesterday: Implement Guidebook UI
+- 🔧 Today: Fix main navigator alignment and shifting issues
 - ⚠️ Blockers: none
 
 ## HyeonSeob Kim
 
-- ✅ Yesterday: 
-- 🔧 Today: 
-- ⚠️ Blockers: none
-
-## Seungwoo BAEK
-
-- ✅ Yesterday: 
-- 🔧 Today: 
-- ⚠️ Blockers: none
-
-## Hyunjin Lee
-
-- ✅ Yesterday: 
-- 🔧 Today: 
+- ✅ Yesterday: List ideas for AR game interaction
+- 🔧 Today: Organize Object detection and labeling pipeline using flow chart (from jihyuk)
 - ⚠️ Blockers: none
 
 ---
-</details><details>
+</details>
+<details>
 <summary><strong>📄 Meeting Log: 2025-11-11</strong></summary>
 
 ---
 
-## Ji Hyuk Kang
+## Hyunjin Lee
 
-- ✅ Yesterday: 
-- 🔧 Today: 
+- ✅ Yesterday: Sound effect after capturing
+- 🔧 Today: Vibrate when capturing
 - ⚠️ Blockers: none
 
 ## Chang A Kim
 
-- ✅ Yesterday: 
-- 🔧 Today: 
+- ✅ Yesterday: Profile update & Add confirmation modal
+- 🔧 Today: Modify BE to recalculate daily/grand fortune on Saju property update
+- ⚠️ Blockers: BE logic error
+
+## Ji Hyuk Kang
+
+- ✅ Yesterday: Start training on L40s & monitoring
+- 🔧 Today: Check evaluation errors & Change training method (teacher forcing -> generation)
+- ⚠️ Blockers: Low evaluation score
+
+## SeungWoo Baek
+
+- ✅ Yesterday: Re-establish Guidebook (design and content)
+- 🔧 Today: Implement Guidebook UI
 - ⚠️ Blockers: none
 
 ## HyeonSeob Kim
 
-- ✅ Yesterday: 
-- 🔧 Today: 
-- ⚠️ Blockers: none
-
-## Seungwoo BAEK
-
-- ✅ Yesterday: 
-- 🔧 Today: 
-- ⚠️ Blockers: none
-
-## Hyunjin Lee
-
-- ✅ Yesterday: 
-- 🔧 Today: 
+- ✅ Yesterday: Design UI flow for Saju Explanation page
+- 🔧 Today: List ideas to improve user interaction when they play AR game
 - ⚠️ Blockers: none
 
 ---
-</details><details>
+</details>
+<details>
 <summary><strong>📄 Meeting Log: 2025-11-10</strong></summary>
 
 ---
 
-## Ji Hyuk Kang
+## Hyunjin Lee
 
-- ✅ Yesterday: 
-- 🔧 Today: 
+- ✅ Yesterday: AR stabilization & bug bash
+- 🔧 Today: Sound effect after capturing
 - ⚠️ Blockers: none
 
 ## Chang A Kim
 
-- ✅ Yesterday: 
-- 🔧 Today: 
+- ✅ Yesterday: Add API to get monthly collection logs
+- 🔧 Today: Profile update & Add confirmation modal
+- ⚠️ Blockers: none
+
+## Ji Hyuk Kang
+
+- ✅ Yesterday: L40s 16GB memory optimization
+- 🔧 Today: Start training on L40s & monitoring
+- ⚠️ Blockers: none
+
+## SeungWoo Baek
+
+- ✅ Yesterday: Apply 'Go charge' button design and animation
+- 🔧 Today: Re-establish Guidebook (design and content)
 - ⚠️ Blockers: none
 
 ## HyeonSeob Kim
 
-- ✅ Yesterday: 
-- 🔧 Today: 
-- ⚠️ Blockers: none
-
-## Seungwoo BAEK
-
-- ✅ Yesterday: 
-- 🔧 Today: 
-- ⚠️ Blockers: none
-
-## Hyunjin Lee
-
-- ✅ Yesterday: 
-- 🔧 Today: 
+- ✅ Yesterday: Redesign gamification user experience
+- 🔧 Today: Design UI flow for Saju Explanation page (Improve readability)
 - ⚠️ Blockers: none
 
 ---
-</details><details>
+</details>
+<details>
 <summary><strong>📄 Meeting Log: 2025-11-09</strong></summary>
 
 ---
 
-## Ji Hyuk Kang
+## Hyunjin Lee
 
-- ✅ Yesterday: 
-- 🔧 Today: 
+- ✅ Yesterday: Feedback when no elements detected
+- 🔧 Today: AR stabilization & bug bash (for 11/3~11/9 tasks)
 - ⚠️ Blockers: none
 
 ## Chang A Kim
 
-- ✅ Yesterday: 
-- 🔧 Today: 
+- ✅ Yesterday: Supplement collection API (multiple items)
+- 🔧 Today: Add API to get monthly collection logs
+- ⚠️ Blockers: none
+
+## Ji Hyuk Kang
+
+- ✅ Yesterday: L40s server setup
+- 🔧 Today: L40s 16GB memory optimization
+- ⚠️ Blockers: Hardware constraints
+
+## SeungWoo Baek
+
+- ✅ Yesterday: UI overhaul (Calendar)
+- 🔧 Today: Apply 'Go charge today's energy' button design and animation
 - ⚠️ Blockers: none
 
 ## HyeonSeob Kim
 
-- ✅ Yesterday: 
-- 🔧 Today: 
-- ⚠️ Blockers: none
-
-## Seungwoo BAEK
-
-- ✅ Yesterday: 
-- 🔧 Today: 
-- ⚠️ Blockers: none
-
-## Hyunjin Lee
-
-- ✅ Yesterday: 
-- 🔧 Today: 
+- ✅ Yesterday: Make requirements and spec for HE feedback
+- 🔧 Today: Redesign gamification user experience (sound, AR interaction, vibration features)
 - ⚠️ Blockers: none
 
 ---
-</details><details>
+</details>
+<details>
 <summary><strong>📄 Meeting Log: 2025-11-08</strong></summary>
 
 ---
 
-## Ji Hyuk Kang
+## Hyunjin Lee
 
-- ✅ Yesterday: 
-- 🔧 Today: 
+- ✅ Yesterday: AR game quest clear condition fix
+- 🔧 Today: Feedback when no elements detected
 - ⚠️ Blockers: none
 
 ## Chang A Kim
 
-- ✅ Yesterday: 
-- 🔧 Today: 
+- ✅ Yesterday: Change game collection logic (1 per click)
+- 🔧 Today: Supplement collection API (multiple items)
+- ⚠️ Blockers: none
+
+## Ji Hyuk Kang
+
+- ✅ Yesterday: MPU attempt (fail) -> Colab attempt
+- 🔧 Today: Colab test (slow performance) -> L40s server setup
+- ⚠️ Blockers: Colab performance bottleneck
+
+## SeungWoo Baek
+
+- ✅ Yesterday: UI overhaul (Profile view)
+- 🔧 Today: fortuna_android: UI overhaul (3) - Calendar
 - ⚠️ Blockers: none
 
 ## HyeonSeob Kim
 
-- ✅ Yesterday: 
-- 🔧 Today: 
-- ⚠️ Blockers: none
-
-## Seungwoo BAEK
-
-- ✅ Yesterday: 
-- 🔧 Today: 
-- ⚠️ Blockers: none
-
-## Hyunjin Lee
-
-- ✅ Yesterday: 
-- 🔧 Today: 
+- ✅ Yesterday: List up & break down HE feedback
+- 🔧 Today: Make requirements and spec for HE feedback (second half of iter 4)
 - ⚠️ Blockers: none
 
 ---
-</details><details>
+</details>Opening in object stream
+<details>
 <summary><strong>📄 Meeting Log: 2025-11-07</strong></summary>
 
 ---
 
-## Ji Hyuk Kang
+## Hyunjin Lee
 
-- ✅ Yesterday: 
-- 🔧 Today: 
+- ✅ Yesterday: ARFragment glitch fix
+- 🔧 Today: AR game quest clear condition fix
 - ⚠️ Blockers: none
 
 ## Chang A Kim
 
-- ✅ Yesterday: 
-- 🔧 Today: 
+- ✅ Yesterday: Modify Saju gen & connect BE
+- 🔧 Today: Change game collection logic (1 per click)
+- ⚠️ Blockers: none
+
+## Ji Hyuk Kang
+
+- ✅ Yesterday: Pytorch debugging
+- 🔧 Today: MPU attempt (fail) -> Colab attempt
+- ⚠️ Blockers: MPU library conflict
+
+## SeungWoo Baek
+
+- ✅ Yesterday: UI overhaul (Navigation)
+- 🔧 Today: fortuna_android: UI overhaul (2) - Profile view
 - ⚠️ Blockers: none
 
 ## HyeonSeob Kim
 
-- ✅ Yesterday: 
-- 🔧 Today: 
-- ⚠️ Blockers: none
-
-## Seungwoo BAEK
-
-- ✅ Yesterday: 
-- 🔧 Today: 
-- ⚠️ Blockers: none
-
-## Hyunjin Lee
-
-- ✅ Yesterday: 
-- 🔧 Today: 
+- ✅ Yesterday: Supervise Heuristic Evaluation event
+- 🔧 Today: List up whole feedback from HE and break down it to 8 large sections
 - ⚠️ Blockers: none
 
 ---
-</details><details>
+</details>
+<details>
 <summary><strong>📄 Meeting Log: 2025-11-06</strong></summary>
 
 ---
 
-## Ji Hyuk Kang
+## Hyunjin Lee
 
-- ✅ Yesterday: 
-- 🔧 Today: 
+- ✅ Yesterday: Character crying voices after detecting
+- 🔧 Today: ARFragment glitch fix
 - ⚠️ Blockers: none
 
 ## Chang A Kim
 
-- ✅ Yesterday: 
-- 🔧 Today: 
+- ✅ Yesterday: Add 'Collected elements' & 'Score' UI
+- 🔧 Today: Modify Saju gen to show Saju comments below today's fortune & connect BE
+- ⚠️ Blockers: none
+
+## Ji Hyuk Kang
+
+- ✅ Yesterday: Design training pipeline (LoRA) & integrate w&b
+- 🔧 Today: Pytorch debugging (intensive)
+- ⚠️ Blockers: CUDA memory issues
+
+## SeungWoo Baek
+
+- ✅ Yesterday: Develop collection log modal
+- 🔧 Today: fortuna_android: UI overhaul (1) - Navigation
 - ⚠️ Blockers: none
 
 ## HyeonSeob Kim
 
-- ✅ Yesterday: 
-- 🔧 Today: 
-- ⚠️ Blockers: none
-
-## Seungwoo BAEK
-
-- ✅ Yesterday: 
-- 🔧 Today: 
-- ⚠️ Blockers: none
-
-## Hyunjin Lee
-
-- ✅ Yesterday: 
-- 🔧 Today: 
+- ✅ Yesterday: Prepare for Heuristic Evaluation
+- 🔧 Today: Finalize app which is presented at 'Heuristic Evaluation' & Supervise HE event
 - ⚠️ Blockers: none
 
 ---
-</details><details>
+</details>
+<details>
 <summary><strong>📄 Meeting Log: 2025-11-05</strong></summary>
 
 ---
 
-## Ji Hyuk Kang
+## Hyunjin Lee
 
-- ✅ Yesterday: 
-- 🔧 Today: 
+- ✅ Yesterday: AR background music implementation
+- 🔧 Today: Character crying voices after detecting
 - ⚠️ Blockers: none
 
 ## Chang A Kim
 
-- ✅ Yesterday: 
-- 🔧 Today: 
+- ✅ Yesterday: Apply design for main game entry button
+- 🔧 Today: Add 'Collected elements today' UI & 'Added score' UI
+- ⚠️ Blockers: none
+
+## Ji Hyuk Kang
+
+- ✅ Yesterday: Create instruction tuning dataset based on COCO
+- 🔧 Today: Design training pipeline (LoRA) & integrate w&b
+- ⚠️ Blockers: none
+
+## SeungWoo Baek
+
+- ✅ Yesterday: fortuna_api: Implement API
+- 🔧 Today: fortuna_android: Develop collection log modal based on API
 - ⚠️ Blockers: none
 
 ## HyeonSeob Kim
 
-- ✅ Yesterday: 
-- 🔧 Today: 
-- ⚠️ Blockers: none
-
-## Seungwoo BAEK
-
-- ✅ Yesterday: 
-- 🔧 Today: 
-- ⚠️ Blockers: none
-
-## Hyunjin Lee
-
-- ✅ Yesterday: 
-- 🔧 Today: 
+- ✅ Yesterday: Analyze painpoint and Redesign mainflow UI
+- 🔧 Today: Continue main flow UI redesign & Prepare for Heuristic Evaluation
 - ⚠️ Blockers: none
 
 ---
-</details><details>
+</details>
+<details>
 <summary><strong>📄 Meeting Log: 2025-11-04</strong></summary>
 
 ---
 
-## Ji Hyuk Kang
+## Hyunjin Lee
 
-- ✅ Yesterday: 
-- 🔧 Today: 
+- ✅ Yesterday: AR character bouncing animation implementation
+- 🔧 Today: AR background music implementation
 - ⚠️ Blockers: none
 
 ## Chang A Kim
 
-- ✅ Yesterday: 
-- 🔧 Today: 
+- ✅ Yesterday: Main UI update
+- 🔧 Today: Apply design for main game entry button
 - ⚠️ Blockers: none
+
+## Ji Hyuk Kang
+
+- ✅ Yesterday: VLM optimization planning & Dataset search
+- 🔧 Today: Create instruction tuning dataset based on COCO
+- ⚠️ Blockers: none
+
+## SeungWoo Baek
+
+- ✅ Yesterday: fortuna_api: Design API
+- 🔧 Today: fortuna_api: Implement API
+- ⚠️ Blockers: API spec conflict
 
 ## HyeonSeob Kim
 
-- ✅ Yesterday: Set goal of Iteration 4. Make overall plan for iter 4 and break down workload
-- 🔧 Today: 
-- ⚠️ Blockers: none
-
-## Seungwoo BAEK
-
-- ✅ Yesterday: 
-- 🔧 Today: 
-- ⚠️ Blockers: none
-
-## Hyunjin Lee
-
-- ✅ Yesterday: 
-- 🔧 Today: 
+- ✅ Yesterday: Lead iteration 4 kickoff & allocate workloads
+- 🔧 Today: Analyze painpoint of previous UI and Redesign whole mainflow UI
 - ⚠️ Blockers: none
 
 ---
@@ -476,34 +487,35 @@
 
 ---
 
-## Ji Hyuk Kang
+## Hyunjin Lee
 
 - ✅ Yesterday: Iter 3 wrap-up
-- 🔧 Today: 
+- 🔧 Today: AR character bouncing animation implementation
 - ⚠️ Blockers: none
 
 ## Chang A Kim
 
 - ✅ Yesterday: UI integration
-- 🔧 Today: 
+- 
+- 🔧 Today: Main UI update
+- ⚠️ Blockers: none
+
+## Ji Hyuk Kang
+
+- ✅ Yesterday: Iter 3 wrap-up
+- 🔧 Today: VLM optimization planning & Dataset search
+- ⚠️ Blockers: none
+
+## SeungWoo Baek
+
+- ✅ Yesterday: Fortune explanation view enhancement
+- 🔧 Today: fortuna_api: Design API for fetching collection date/count by element
 - ⚠️ Blockers: none
 
 ## HyeonSeob Kim
 
 - ✅ Yesterday: Improve test coverage from existing instrumented tests
-- 🔧 Today: Set goal of Iteration 4. Make overall plan for iter 4 and break down workload
-- ⚠️ Blockers: none
-
-## Seungwoo BAEK
-
-- ✅ Yesterday: Fortune explanation view enhancement
-- 🔧 Today: 
-- ⚠️ Blockers: none
-
-## Hyunjin Lee
-
-- ✅ Yesterday: Iter 3 wrap-up
-- 🔧 Today: 
+- 🔧 Today: Lead iteration 4 kickoff: set main goal of iter4 as 'improve usability' & allocate workloads
 - ⚠️ Blockers: none
 
 ---
