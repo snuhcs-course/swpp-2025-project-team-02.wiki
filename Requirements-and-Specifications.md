@@ -226,34 +226,41 @@ As a registered user, I want to view and edit my profile information including b
 
 ## 7. User Interface Requirements
 
-### 7.1 First Access Screen
+### 7.1 First Access Screen: Sign Up Page
 
 ![First Access Screen](./requirements-and-specifications/ProfileEditingView.jpeg)
 
 Initial login screen with Google social login option and onboarding flow (4 steps) for collecting user's birth date, time, gender, and nickname.
 
-### 7.2 Main Screen - Detailed Anaysis
+### 7.2 Main Screen 1 - Home Tab (Today's Fortune)
 
-![Main Screen - No Photos](./requirements-and-specifications/FortuneView.jpeg)
+![main-tab-1](https://github.com/user-attachments/assets/7d9cbcf0-51ab-42ef-90ac-97ed992cf563)
 
-Main screen displaying detailed analysis about today's elements and user's elements. Which is a reason of the today's fortune and lacking elements.
+Main screen displaying detailed analysis about today's fortune and user's expected behavior for 개운. This page provides a reason of the today's fortune and lacking elements.
+Also, use can experience informative 'Game Tutorial' for AR Game.
 
-### 7.3 Main Screen - Daily Fortune Display
+### 7.3 Main Screen 2 - Guide Tab (Saju Explanation)
 
-![Main Screen - After Login](./requirements-and-specifications/Homeview.jpeg)
+![main-tab-2](https://github.com/user-attachments/assets/1aed80c2-5d24-4c91-9b0c-c6baf6416728)
+
+This tab gives concise explanation about Saju. Even an user who is not familiar with Saju Concept can understand what is 'saju' and 'today's fortune' and why they have to actively '개운 AR Game'
 
 Main screen displaying today's fortune analysis and deficient energy information. Shows current date/time, fortune balance score, and the specific Chakras the user needs to collect. Includes a camera button to start AR Chakra collection missions.
 
-### 7.4 AR Chakra Collection Screen
+### 7.4 Main Screen 3: AR Game Tab (Chakra Collection Game) 
 
-![Take Photo Screen](https://github.com/user-attachments/assets/d7126987-5a47-4f11-88e0-da103eeef664)
-
+![main-tab-3](https://github.com/user-attachments/assets/b830a069-65cb-4276-91e5-2e2233ac0120)
 
 AR camera interface with real-time object detection. When an appropriate object matching the user's deficient Chakra is detected, a 3D Chakra object (e.g., "물 원소" - water Chakra) appears as an AR overlay on the detected object. Users can interact with the 3D Chakra to collect it, and when user successes the mission, user obtains that element. User can view gained elements so far in his profile.
 
+### 7.4 Main Screen 4: History Tab (Monthly Chakra Collection History) 
 
-### 7.5 Profile Screen
+![main-tab-4](https://github.com/user-attachments/assets/5d2d727c-ca1b-488e-9ab5-9bd1b71f89ec)
 
-![Profile Screen](./requirements-and-specifications/ProfileView.jpeg)
+User can get information about their Chakra Collection History by month. This view uses calender UI to give more visualized experience about their collection history. User also can get information by 'Monthly Summarization Table' below calender.
 
-User profile showing nickname, birth information (Saju details), and accumulated Chakra collection statistics (목·화·토·금·수). Displays historical data of collected Chakras over time, achievement badges for mission completion, and settings options including notification preferences and AR camera permissions.
+### 7.5 Main Screen 5: Profile Tab
+
+![main-tab-5](https://github.com/user-attachments/assets/8040bf1b-e8d2-4b07-9197-2188a988f735)
+
+User profile showing nickname, birth information (Saju details), and accumulated Chakra collection statistics (목·화·토·금·수). Displays historical data of collected Chakras over time, achievement badges for mission completion, and settings options.
