@@ -361,7 +361,15 @@ Since AR view and Anchoring, Rendering tasks is meaningful only in real camera p
 - **Code**: `ARRendererE2ECoverageTest.kt`
 
 4. VLM Tests
-**Framework**
+**Framework**: External validation via web dashboard and performance reports
+- **Purpose**: To test the on-device VLM (Object Detection & Labeling), which is difficult to cover with traditional unit or integration tests on Android Studio.
+- **Scope**: Verification is split into two main areas:
+  - **Correctness Testing**: Verifies the correct operation, detection, and labeling logic.
+    - **Tool**: Independent web-based correctness test site.
+    - **Report**: http://147.46.78.61:8002/
+  - **Performance Testing**: Verifies the effectiveness, efficiency, and resource usage of the on-device model.
+    - **Tool**: Weights & Biases (Wandb) test reports.
+    - **Report**: https://api.wandb.ai/links/bspx/y8gmfs90
 
 ### Testing Result
 ```bash
