@@ -340,20 +340,20 @@ This diagram shows the complete database schema centered around the `fortuna_use
 ### Frontend Testing Strategy
 
 1. Unit Tests (`/src/test/`)
-**Framework**: Robolectric + MockK + JUnit 4
+- **Framework**: Robolectric + MockK + JUnit 4
 - **Purpose**: Test individual components in isolation
 - **Scope**: ViewModels, utility classes, business logic
 - **Mocking**: MockK for Kotlin-friendly mocking
 - **Environment**: JVM-based (no emulator required)
 
 2. Integration Tests (`/src/androidTest/`)
-**Framework**: AndroidX Test + Espresso + MockK Android
+- **Framework**: AndroidX Test + Espresso + MockK Android
 - **Purpose**: Test component interactions and Android-specific behavior
 - **Scope**: Activities, Fragments, UI interactions, Object Detection, VLM Mangament
 - **Environment**: Real Android device/emulator
 
 3. End-to-End Manual Tests (`/src/androidTest/aaa_e2e/`)
-**Framework**: Espresso + ARCore testing. 
+- **Framework**: Espresso + ARCore testing. 
 Since AR view and Anchoring, Rendering tasks is meaningful only in real camera preview and detecting real objects, Perform Manual Test performed in person for directly covering AR Rendering logic. In fact, extracted AR logic is automatically tested by ARRendererTest.kt and ARRendererLogicTest.kt
 - **Purpose**: Test complete user workflows
 - **Scope**: Full app scenarios, AR functionality
@@ -361,7 +361,7 @@ Since AR view and Anchoring, Rendering tasks is meaningful only in real camera p
 - **Code**: `ARRendererE2ECoverageTest.kt`
 
 4. VLM Tests
-**Framework**: External validation via web dashboard and performance reports
+- **Framework**: External validation via web dashboard and performance reports
 - **Purpose**: To test the on-device VLM (Object Detection & Labeling), which is difficult to cover with traditional unit or integration tests on Android Studio.
 - **Scope**: Verification is split into two main areas:
   - **Correctness Testing**: Verifies the correct operation, detection, and labeling logic.
