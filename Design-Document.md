@@ -126,7 +126,8 @@ The following class diagram depicts the comprehensive Android architecture organ
 
 The diagram shows clear separation of concerns with dotted lines indicating dependencies through ViewModels, maintaining loose coupling between UI and data layers. The architecture supports testability, maintainability, and scalability through well-defined boundaries between presentation, domain, and data layers.
 
-![fe_code_diagram](./design-document/fe_code_diagram.png)
+<img width="2021" height="1721" alt="android_class_diagram" src="https://github.com/user-attachments/assets/f73e8600-7a21-4433-9d3c-d50a93b7ddfc" />
+
 
 ### 2.2.2 Backend Class Diagram
 
