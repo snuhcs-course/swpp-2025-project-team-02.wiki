@@ -220,90 +220,97 @@ The architecture supports testability, maintainability, and scalability through 
 
 ### 2.2.2 Backend Class Diagram
 
-The following class diagram illustrates the backend architecture built with Django REST Framework, organized into distinct layers following clean architecture principles. The architecture is structured into four main layers:
+The following class diagram illustrates the backend architecture built with Django REST Framework, organized into distinct layers following clean architecture principles. The architecture is structured into five main layers:
 
-**Models Layer** (Data/Database entities)
-- `User`: Custom user model extending Django's AbstractUser with additional fields for Saju data (birth dates, time units, Ganji characters, profile information, soft delete support with deleted_at field)
-- `ChakraImage`: Stores uploaded photos with metadata (chakra type, GPS coordinates, device information, timestamps)
-- `FortuneResult`: Stores generated fortune predictions (Gapja codes, fortune data in JSONB format, fortune scores, status tracking)
-- `FortunaServiceConfiguration`: Configuration settings for fortune generation services
-- `FortunaServiceUserAssignment`: Maps users to specific fortune service configurations
+**Models Layer** (Data/Database Entities)
+- **User** (user/models.py): Custom user model extending `AbstractUser` with email as identifier, Google OAuth fields, profile (nickname, gender), Saju fields (birth data, Four Pillars), and `deleted_at` for soft delete support. Key methods handle Saju calculation and soft deletion.
+- **ChakraImage** (core/models.py): Stores uploaded photos with metadata (user FK, chakra_type, date, timestamp) and extracted EXIF data (GPS, device). Indexed for efficient queries.
+- **FortuneResult** (core/models.py): Caches generated fortune predictions to avoid repeated AI calls. Includes user FK, date, Gapja info, JSON fields for `fortune_data` (AI content) and `fortune_score` (entropy-based), and a `status` field. Has a unique constraint on `['user', 'for_date']`.
+- **Custom Managers** (user/managers.py): Includes `ActiveUserManager` (filters out soft-deleted users) and `UserManager` (handles user creation, including Google OAuth).
 
-**Serializers Layer** (Data transformation)
-- `UserSerializer`, `UserProfileSerializer`: Handle user data serialization for API responses
-- `ChakraImageSerializer`: Manages photo upload data transformation
-- `FortuneResultSerializer`: Converts fortune prediction data between JSON and model instances
-- Additional serializers for authentication and profile management
+**Serializers Layer** (Data Transformation)
+- **Authentication Serializers**: `GoogleLoginSerializer` (handles Google OAuth ID token validation) and `UserProfileUpdateSerializer` (manages profile updates and Saju recalculation).
+- **Core Serializers** (core/serializers.py): A comprehensive set of serializers for Saju (Stem, Branch, Ganji), Fortune (FortuneScore, AIResponse, FortuneResult), Image (ChakraImage, PresignedURL), and various API Response models.
 
-**Services Layer** (Business logic)
-- `FortunaService`: Core orchestration service coordinating all fortune-related operations
-- `SajuCalculatorService`: Implements traditional Four Pillars of Destiny calculations (yearly, monthly, daily, hourly Ganji)
-- `FortuneCalculator`: Generates personalized fortune predictions using Saju data and AI
-- `ImageService`: Handles photo uploads, metadata extraction, and S3 storage integration
-- `DaewoonService`: Calculates and manages Daewoon (大運, major life cycles) for long-term fortune analysis
-- `TestFortuneOfflineService`: Provides offline testing capabilities for development
+**Services Layer** (Business Logic)
+- **FortuneService** (core/services/fortune.py): Core orchestration service. Manages fortune generation (with OpenAI structured output), calculates fortune balance (entropy score across 16 elements including Daewoon), and integrates other services.
+- **ImageService** (core/services/image.py): Handles all photo upload and storage operations. Generates S3 presigned URLs for direct client uploads, extracts EXIF data, and saves image records.
+- **DaewoonCalculator** (core/services/daewoon.py): Calculates Daewoon (大運, major life cycles) including direction, starting age, and current GanJi pillar based on user's Saju.
 
-**Views Layer** (API endpoints)
-- `UserViewSet`: RESTful endpoints for user management (registration, profile updates, soft delete)
-- `ChakraImageViewSet`: Endpoints for photo upload and retrieval
-- `FortuneResultViewSet`: Endpoints for fortune generation and history
-- Authentication views handling Google OAuth2 flow and JWT token management
+**Views Layer** (API Endpoints)
+- **Authentication Views** (user/views.py): `GoogleAuthView` (POST for login/signup, issues JWT), `CustomTokenRefreshView`, `CustomTokenVerifyView`, and `LogoutView`.
+- **User Management Views** (user/views.py): `UserProfileView` (GET/PATCH for profile retrieval/updates, triggers Saju recalculation) and `UserDeletionView` (DELETE for soft deletion).
+- **Core Business Views** (core/views.py):
+  - `ChakraImageViewSet`: RESTful endpoints for image management, including S3 presigned URL generation (`@action presigned_url`) and various history/progress endpoints (collection_status, today_progress, monthly_history, etc.).
+  - `FortuneViewSet`: Handles fortune generation via `@action today` (GET), which retrieves from the `FortuneResult` cache or generates a new one via `FortuneService`.
 
-The diagram shows clear separation of concerns with dependency flow from Views → Serializers → Services → Models, ensuring maintainability and testability. Services encapsulate complex business logic, models define data structure, serializers manage API contracts, and views handle HTTP request/response cycles.
+#### Key Architectural Patterns
 
-![be_code_diagram](./design-document/be_code_diagram.png)
+1.  **Layered Architecture**: Clear separation between Models, Serializers, Services, and Views with unidirectional dependency flow (Views → Serializers → Services → Models).
+2.  **Service Layer Pattern**: Business logic encapsulated in dedicated services (FortuneService, ImageService, DaewoonCalculator) ensuring separation of concerns.
+3.  **Soft Delete Pattern**: Users are soft-deleted via `deleted_at` timestamp with custom managers filtering deleted records.
+4.  **Database Caching Pattern**: `FortuneResult` model acts as a cache to avoid repeated expensive AI API calls.
+5.  **Domain-Driven Design**: Traditional Korean fortune concepts (Saju, GanJi, Five Elements, Daewoon) modeled as domain value objects.
+6.  **AI Integration**: OpenAI with structured output (Pydantic models) for consistent, type-safe AI fortune generation.
+7.  **Direct-to-Cloud Upload**: S3 presigned URLs enable direct client uploads, reducing server load.
+8.  **Permission Abstraction**: `DevelopmentOrAuthenticated` permission class allows flexible auth behavior across environments.
+9.  **Entropy-Based Scoring**: Fortune balance calculated using entropy scoring (0-100) across 16 elements from user's Saju, current date's Saju, and Daewoon.
+
+<img width="482" height="605" alt="backend_class_diagram" src="https://github.com/user-attachments/assets/5955ba5a-8bd0-47a8-b0ff-7a09403de6be" />
 
 ### 2.2.3 DB Model
 
 #### Complete Database Schema
 
-This diagram shows the complete database schema centered around the `fortuna_users` table with its relationships to authentication groups and core service tables. The database design follows Django's authentication framework while extending it with custom fields for Fortuna's specific requirements.
+This diagram shows the complete database schema centered around the `fortuna_users` table with its relationships to Django authentication tables and core service tables. The database design follows Django's authentication framework while extending it with custom fields for Fortuna's Korean traditional fortune-telling (Saju) requirements.
 
 **fortuna_users** (Main user table)
-- **Authentication fields**: password (varchar128), username (varchar150), google_id (varchar100), email (varchar254)
-- **User information**: first_name, last_name (varchar150), nickname (varchar20), gender (varchar1), profile_image (varchar500)
-- **Status flags**: is_superuser, is_staff, is_active, is_profile_complete (all boolean)
-- **Timestamps**: date_joined, created_at, updated_at, last_login, deleted_at (timestamp with time zone) - supports soft delete functionality
-- **Saju calculation data**:
-  - birth_date_lunar, birth_date_solar (date) - stores both lunar and solar calendar birthdates
-  - birth_time_units (varchar10) - time of birth in traditional units
-  - daily_ganji, hourly_ganji, monthly_ganji, yearly_ganji (varchar2) - Four Pillars of Destiny characters
-  - solar_or_lunar (varchar10) - indicates which calendar system was used
+- **Authentication & Identity Fields**: id (bigint, PK), password (varchar128), username (varchar150, unique), email (varchar254, unique), google_id (varchar100, unique, nullable)
+- **User Profile Information**: first_name (varchar150), last_name (varchar150), nickname (varchar20, unique, nullable), profile_image (varchar500, nullable), gender (varchar1, nullable)
+- **Status Flags**: is_superuser (boolean), is_staff (boolean), is_active (boolean), is_profile_complete (boolean)
+- **Saju (Four Pillars) Calculation Data**:
+  - birth_date_solar (date, nullable) - Solar calendar birth date (used for Saju calculations)
+  - birth_date_lunar (date, nullable) - Lunar calendar birth date (converted from/to solar)
+  - solar_or_lunar (varchar10, nullable) - Calendar type user selected ('solar' or 'lunar')
+  - birth_time_units (varchar10, nullable) - Traditional Korean time units (십이시)
+- **Calculated Four Pillars (사주팔자)**: yearly_ganji (varchar2), monthly_ganji (varchar2), daily_ganji (varchar2), hourly_ganji (varchar2) - all nullable
+- **Timestamps**: date_joined, created_at, updated_at, last_login (all timestamp with time zone), deleted_at (timestamp with time zone, nullable) - supports soft delete
+
+**core_chakraimage** (Photo uploads with Five Elements metadata)
 - **Primary key**: id (bigint)
+- **Foreign Key**: user_id (bigint, FK to fortuna_users)
+- **Image Data**: image (varchar100, nullable), chakra_type (varchar50) - 'wood', 'fire', 'earth', 'metal', 'water'
+- **EXIF Metadata**: date (date), timestamp (timestamp w/ time zone), latitude (double precision, nullable), longitude (double precision, nullable), device_make (varchar100, nullable), device_model (varchar100, nullable)
+- **Timestamps**: created_at (timestamp w/ time zone, auto)
+
+**core_fortuneresult** (Generated fortune predictions cache)
+- **Primary key**: id (bigint)
+- **Foreign Key**: user_id (bigint, FK to fortuna_users)
+- **Date**: for_date (date) - Unique with user_id
+- **Gapja (60-year cycle) Information**: gapja_code (integer), gapja_name (varchar10), gapja_element (varchar5)
+- **Fortune Content (JSONB)**:
+  - fortune_data (jsonb) - AI-generated content (summary, balance_description, guidance)
+  - fortune_score (jsonb, nullable) - Entropy-based balance score and element distribution
+- **Status Tracking**: status (varchar20) - 'pending', 'processing', 'completed'
+- **Timestamps**: created_at, updated_at (timestamp w/ time zone, auto)
 
 **auth_group** (Django authentication groups)
-- name (varchar150) - group name
-- id (integer) - primary key
+- **Primary key**: id (integer)
+- **Fields**: name (varchar150) - Group name
 
-**fortuna_users_groups** (Many-to-many junction table)
-- user_id (bigint) - foreign key to fortuna_users
-- group_id (integer) - foreign key to auth_group
-- id (bigint) - primary key
+**auth_permission** (Django permissions)
+- **Primary key**: id (integer)
+- **Fields**: name (varchar255), content_type_id (integer, FK), codename (varchar100)
 
-**core_chakraimage** (Photo uploads with AR/metadata)
-- image (varchar100) - image file path
-- chakra_type (varchar50) - detected Chakra type (earth, fire, metal, water, wood)
-- timestamp (timestamp with time zone) - when photo was taken
-- latitude, longitude (double precision) - GPS coordinates
-- device_make, device_model (varchar100) - device information
-- created_at (timestamp with time zone) - record creation time
-- user_id (bigint) - foreign key to fortuna_users
-- date (date) - date of photo capture
-- id (bigint) - primary key
+**fortuna_users_groups** (User-Group junction table)
+- **Primary key**: id (bigint)
+- **Foreign Keys**: user_id (bigint, FK to fortuna_users), group_id (integer, FK to auth_group)
 
-**core_fortuneresult** (Generated fortune predictions)
-- for_date (date) - date for which fortune is calculated
-- gapja_code (integer) - Gapja calendar code
-- gapja_name (varchar10) - Gapja name in Korean
-- gapja_element (varchar5) - associated element
-- fortune_data (jsonb) - detailed fortune content in JSON format
-- fortune_score (jsonb) - fortune scores by category in JSON format
-- status (varchar20) - processing status (pending, completed, failed)
-- created_at, updated_at (timestamp with time zone) - record timestamps
-- user_id (bigint) - foreign key to fortuna_users
-- id (bigint) - primary key
+**fortuna_users_user_permissions** (User-Permission junction table)
+- **Primary key**: id (bigint)
+- **Foreign Keys**: user_id (bigint, FK to fortuna_users), permission_id (integer, FK to auth_permission)
 
-![erd_fortuna_users](./design-document/erd_fortuna_users.png)
+<img width="491" height="522" alt="db_simplified_erd" src="https://github.com/user-attachments/assets/b91b4baf-a2cb-4b2e-8880-49696ce9fc7a" />
 
 ---
 
