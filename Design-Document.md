@@ -47,84 +47,173 @@ Our project follows a client-server architecture with an Android client, Django 
 The following class diagram depicts the comprehensive Android architecture organized into distinct functional layers following MVVM (Model-View-ViewModel) pattern and clean architecture principles. The architecture is structured into multiple specialized components:
 
 **Activities** (Application entry points)
-- `MainActivity`: Primary entry point hosting main UI fragments, manages Google Sign-In client, coordinates session handling, and controls fragment navigation
-- `AuthContainerActivity`: Dedicated authentication flow container managing signin and profile input fragments
-- `IntroActivity`: Onboarding screen for first-time users with IntroPagerAdapter
-- `VLMTestActivity`: Testing interface for SmolVLM vision-language model integration
 
-**Auth Fragments** (Authentication and user management)
-- `SignInFragment`: Handles Google OAuth sign-in flow with enhanced error handling
-- `ProfileInputFragment`: Collects user profile and Saju birth data after authentication
-- `ProfileFragment`: Shows user profile information with edit capabilities
-- `ProfileEditFragment`: Enables profile modification through dedicated interface
-- `ProfileEditDialogFragment`: Modal dialog for quick profile editing
+- `MainActivity`: Primary entry point hosting main UI fragments via bottom navigation, manages token validation, Google Sign-In client, ARCore session lifecycle, permission requests, and logout functionality
+- `AuthContainerActivity`: Dedicated authentication flow container managing `SignInFragment` and `ProfileInputFragment` navigation
+- `IntroActivity`: Onboarding screen for first-time users displaying intro pages via `ViewPager2` with dot indicators using `IntroPagerAdapter`
+- `VLMTestActivity`: Testing interface for SmolVLM vision-language model with real-time camera image analysis and JSON classification output
+
+**Auth & Onboarding Fragments** (Authentication and user management)
+
+- `SignInFragment`: Handles Google OAuth sign-in flow with token exchange, backend verification, and profile status checking
+- `ProfileInputFragment`: Collects user Saju birth data (date, time, gender, solar/lunar calendar type) after authentication
+- `TutorialOverlayFragment`: Pokemon-style dialogue tutorial overlay with spotlight effect explaining app mechanics and AR element collection
 
 **Main UI Fragments** (Core functionality)
-- `HomeFragment`: Main dashboard with fortune cards and Chakra collection progress (uses FortuneViewModel, HomePageAdapter)
-- `ARFragment`: AR camera experience with real-time object detection, 3D Chakra rendering, and VLM integration (manages ARRenderer, ARSessionManager)
-- `TodayFortuneFragment`: Displays current day's fortune analysis with detailed Saju information
-- `DetailAnalysisFragment`: Presents comprehensive Saju analysis with interactive elements
+
+- `HomeFragment`: Displays today's fortune loading and rendering via `FortuneCardView` (uses `FortuneViewModel`)
+- `TodayFortuneFragment`: Complete daily fortune display with Saju paljas (Four Pillars), animated fortune cards with TTS integration, and tutorial triggers
+- `DetailAnalysisFragment`: Comprehensive Saju analysis view showing user's Four Pillars breakdown with elemental readings
+- `SajuGuideFragment`: Educational guide about the Saju system using `ViewPager2` with dot indicators
 - `SettingsFragment`: Application settings and preferences management
 
+**AR & Collection Fragments** (Augmented Reality gameplay)
+
+- `ARFragment`: Core AR camera experience with real-time object detection pipeline, 3D Chakra/element rendering, VLM-powered classification, element collection logic, and UI overlays with bounding boxes
+- `AtomFragment`: Calendar view displaying monthly element collection progress with completion tracking and day-by-day visualization
+
+**User Profile Fragments**
+
+- `ProfileFragment`: User profile display with edit, logout, and account deletion functionality
+- `ProfileEditFragment`: Full-form profile modification (birth date, gender, calendar type, time units)
+- `ProfileEditDialogFragment`: Modal dialog for quick profile editing operations
+
+**Dialog Fragments**
+
+- `ElementHistoryDialogFragment`: Dialog displaying element-specific collection history with `ElementHistoryAdapter`
+
 **ViewModels** (State management and business logic)
-- `FortuneViewModel`: Manages fortune data, Chakra collection state, loading states, error handling, and coordinates API calls for fortune retrieval
+
+- `FortuneViewModel`: Manages fortune data fetching, loading states, error handling using `LiveData` and coroutines; shared across `HomeFragment` and `TodayFortuneFragment`
 
 **API Layer** (Network communication)
-- `RetrofitClient`: Singleton instance managing HTTP client configuration
-- `ApiService`: Defines RESTful API endpoints (login, profile operations, fortune retrieval, image upload, etc.)
-- `AuthInterceptor`: Intercepts requests to inject authentication tokens and handle token refresh
+
+- `RetrofitClient`: Singleton managing Retrofit HTTP client with `HttpLoggingInterceptor` and `AuthInterceptor` configuration
+- `ApiService`: Defines RESTful API endpoints for authentication, profile operations, fortune retrieval, element collection, image upload, and history queries
+- `AuthInterceptor`: Intercepts requests to inject JWT Bearer tokens and handles 401 responses with automatic token refresh via `SharedPreferences`
 
 **Services** (Background operations)
-- `FortunaFirebaseMessagingService`: Handles push notifications for daily fortune updates
-- `S3UploadService`: Manages asynchronous photo uploads to AWS S3
-- `NotificationManager`: Creates and displays local notifications
+
+- `FortunaFirebaseMessagingService`: Handles incoming FCM push notifications, creates notification channels, and displays system notifications
+- `S3UploadService`: Manages asynchronous photo uploads to AWS S3 via presigned URLs with retry logic and multi-format support (JPEG, PNG, WebP)
+- `NotificationManager` (Custom): Manages FCM token generation, topic subscriptions, scheduled local notifications via `AlarmManager`, and `NotificationReceiver` BroadcastReceiver
 
 **Data Models** (Response and request DTOs)
-- Response Models: `LoginResponse`, `UserProfile`, `FortuneResponse`, `FortuneData`, `TodayFortuneResponse`, `UploadResponse`, `ChakraReading`, `ElementPillar`, `FortuneScore`
-- Request Models: `LoginRequest`
 
-**UI Components** (Reusable views)
-- `FortuneCardView`: Custom view displaying fortune card with animations
-- `SajuPaljaView`: Renders individual Saju pillar (Four Pillars of Destiny)
-- `TodaySajuPaljaView`: Today's specific Saju pillar display
-- `HomePageAdapter`: ViewPager adapter for home screen navigation
-- `HomeViewPagerAdapter`: Enhanced ViewPager adapter for home fragments
+**Authentication Models:**
+- `LoginRequest`, `LoginResponse`, `RefreshTokenRequest`, `RefreshTokenResponse`, `LogoutRequest`, `LogoutResponse`
+
+**User Models:**
+- `UserProfile`, `UpdateProfileRequest`, `UpdateProfileResponse`, `User`
+
+**Fortune Models:**
+- `TodayFortuneData`, `FortuneResponse`, `FortuneData`, `ChakraReading`, `DailyGuidance`, `ElementPillar`, `FortuneScore`
+
+**Element Collection Models:**
+- `CollectElementRequest`, `CollectElementResponse`, `CollectionStatus`, `CollectionStatusResponse`
+
+**History Models:**
+- `MonthlyHistoryResponse`, `MonthlyHistoryData`, `ElementHistoryResponse`, `ElementHistoryData`, `DayData`
+
+**Upload Models:**
+- `UploadUrlData`, `UploadResponse`, `ImageResponse`, `ImageData`
+
+**UI Components** (Reusable views and adapters)
+
+**Custom Views:**
+- `FortuneCardView`: Custom `CardView` displaying daily fortune with TTS playback (Android native or OpenAI Realtime), element balance visualization, chakra readings, and toggleable detail mode
+- `SajuPaljaView`: Renders Four Pillars of Destiny in 2x2 grid with hanja characters and element-specific colors
+- `TodaySajuPaljaView`: Extended saju view with 2x4 table for daily fortune pillars (대운/세운/월운/일운)
+- `SimpleMascotView`: Animated mascot character display for UI engagement
+- `BoundingBoxOverlayView`: Draws 2D bounding boxes over detected objects in AR view
+- `SpotlightOverlayView`: Circular spotlight effect for tutorial highlighting specific UI elements
+- `CustomToast`: Custom toast notification design with styling for error/success messages
+
+**Adapters:**
+- `IntroPagerAdapter`: `ViewPager2` adapter for 5 intro tutorial pages with animations
 - `HomePagerAdapter`: Fragment state adapter for home page sections
-- `IntroPagerAdapter`: ViewPager adapter for intro/onboarding screens
-- `CustomToast`: Custom toast notification design for consistent UX
+- `HomeViewPagerAdapter`: Alternative ViewPager adapter for home fragments
+- `CalendarAdapter`: `GridLayout` adapter for monthly calendar display with element collection progress dots and completion checkmarks
+- `ElementHistoryAdapter`: `RecyclerView` adapter for element-specific collection history
+
+**Text-to-Speech (TTS) System**
+
+- `TtsAdapter`: Abstract interface for TTS implementations enabling provider swapping
+- `AndroidTtsAdapter`: Native Android `TextToSpeech` wrapper with customizable pitch/speed and Korean language support
+- `OpenAiRealtimeTtsAdapter`: OpenAI Realtime API integration for high-quality TTS streaming
+- `FortuneTtsManager`: Manages TTS playback state, view glow effects, single-active-text enforcement, and completion callbacks
 
 **AR & Rendering** (Augmented Reality)
-- `ARRenderer`: Main AR rendering coordinator managing object detection and 3D overlays
-- `ARSessionManager`: Manages ARCore session state and lifecycle
-- `ARRenderingLogic`: Core rendering logic for AR elements and objects
-- `ARCoreSessionLifecycle`: Manages ARCore session lifecycle events
-- `PointCloudRender`: Renders environmental point clouds
-- `LabelRender`: Displays labels for detected objects
-- `ObjectRender`: Renders 3D objects in AR space
-- `TextTextureCache`: Caches text textures for performance
-- `YuvToRgbConverter`: Converts camera YUV frames to RGB
 
-**Vision-Language Model (VLM)** (AI-powered image analysis)
-- `SmolVLMManager`: Manages SmolVLM vision-language model integration with llama.cpp
+**Session Management:**
+- `ARSessionManager`: Interface abstraction for ARCore session lifecycle, permission handling, and session configuration
+- `ARCoreSessionLifecycle`: Implementation handling ARCore session exceptions and configuration
+
+**Core Rendering:**
+- `ARRenderer`: Main AR rendering coordinator implementing `SampleRender.Renderer`; manages object detection pipeline, anchor rendering, 3D animations, labeled AR objects, and VLM classification callbacks
+- `ARRenderingLogic`: Encapsulates AR rendering logic including pose transformations and animation state machines
+- `ObjectRender`: Renders 3D colored spheres with element-specific models/textures; implements jumping/rotating animations with distance-based scaling
+- `PointCloudRender`: Renders environmental ARCore point clouds
+- `LabelRender`: Text label rendering for element names above detected objects
+- `TextTextureCache`: Caches rendered text as OpenGL textures for performance optimization
+- `YuvToRgbConverter`: Converts ARCore camera frames from YUV420 to RGB for ML model input
+
+**Sample Render Library (Google AR):**
+- `SampleRender`: OpenGL ES 3.0 rendering engine managing shaders, meshes, textures, and frame rendering
+- `Shader`: GLSL shader compilation and uniform management
+- `Mesh`: 3D mesh vertex/index buffer management
+- `Texture`: Texture loading and OpenGL texture object management
+- `Framebuffer`: Off-screen rendering framebuffer
+- `GpuBuffer`: GPU buffer abstraction
+- `VertexBuffer`: Vertex buffer management
+- `IndexBuffer`: Index buffer management
+- `BackgroundRenderer`: Renders camera background in AR scenes
+- `GLError`: OpenGL error checking utility
+
+**AR Helpers:**
+- `DisplayRotationHelper`: Handles device rotation and display matrix transformations
+- `CameraPermissionHelper`: Camera permission request and checking
+- `FullScreenHelper`: Fullscreen mode management
+- `TrackingStateHelper`: ARCore tracking state handling
+- `SnackbarHelper`: Snackbar UI feedback helper
+
+**Vision-Language Model (VLM) Integration**
+
+- `SmolVLMManager`: Singleton managing SmolVLM2 vision-language model via `llama.cpp`; handles model/mmproj loading from assets, image downscaling (64px target), streaming inference, and text generation using `Kotlin Flow`
 - `VLMTestActivity`: Testing interface for VLM capabilities and performance evaluation
-- `LLamaAndroid`: Android wrapper for llama.cpp native library
+- `LLamaAndroid`: Android wrapper for `llama.cpp` native library providing JNI bindings
 
-**ML Classification** (Object detection and mapping)
-- `ObjectDetector`: Abstract interface for object detection
-- `MLKitObjectDetector`: Implementation using Google ML Kit for real-time object detection
-- `DetectedObjectResult`: Contains detection results (label, confidence, coordinates)
-- `ElementMapper`: Maps detected objects to Chakra elements (earth, fire, metal, water, wood)
-- `ImageUtils`: Utility functions for image processing
-- `VertexUtils`: Utility functions for 3D vertex calculations
-- `Constants`: Shared constants for classification system
+**ML Classification** (Object detection and element mapping)
+
+**Detection Pipeline:**
+- `ObjectDetector`: Abstract base class for object detection implementing YUV→RGB conversion utility
+- `MLKitObjectDetector`: Fast bounding box detection using ML Kit's custom TFLite model (`model_metadata.tflite`); filters by object size constraints
+- `VLMObjectDetector`: Hybrid detector combining ML Kit boxes with asynchronous VLM classification for element mapping (fire/water/metal/wood/land→Earth)
+- `DetectedObjectResult`: Data class containing detection results (label, confidence, centerCoordinate, bounding box dimensions)
+
+**Element Mapping:**
+- `ElementMapper`: Maps detected labels to Chinese Five Elements (Fire, Metal, Earth, Wood, Water) with color codes, Korean names (불/금/흙/나무/물), hanja characters, and fuzzy matching for `class.txt` labels
+
+**Utilities:**
+- `ImageUtils` (classification): Image preprocessing utilities for ML model input
+- `VertexUtils`: Coordinate transformation utilities for bounding box rotation
 
 **Utility Components** (Helper classes and managers)
-- `PendingCollectionManager`: Manages pending element collections in SharedPreferences for session persistence
-- `CustomToast`: Enhanced toast notifications with consistent styling
-- Various Helper Classes: Camera permissions, display rotation, tracking state, snackbar helpers, and full-screen utilities
 
+- `PendingCollectionManager`: Manages pending element collections in `SharedPreferences` for session persistence; ensures collection data survives AR session closure
+- `CustomToast`: Enhanced toast notifications with consistent styling for error/success feedback
+- `ImageUtils` (common): Image manipulation utilities including rotation, scaling, and format conversion
 
-The diagram shows clear separation of concerns with dotted lines indicating dependencies through ViewModels, maintaining loose coupling between UI and data layers. The architecture supports testability, maintainability, and scalability through well-defined boundaries between presentation, domain, and data layers.
+---
+The diagram shows clear separation of concerns with dependencies flowing through ViewModels and service layers, maintaining loose coupling between UI and data layers. The architecture demonstrates:
+
+1.  **AR Pipeline Integration:** `ARFragment` → `ARRenderer` → (`MLKitObjectDetector` + `VLMObjectDetector`) → `ElementMapper` → `ObjectRender` → `SampleRender`
+2.  **Fortune Display Flow:** `FortuneViewModel` → `FortuneCardView` (with `FortuneTtsManager`) → `TodaySajuPaljaView`
+3.  **Authentication Chain:** `SignInFragment` → `RetrofitClient` (with `AuthInterceptor`) → `MainActivity`
+4.  **Collection System:** `ARFragment` (detects elements) → `PendingCollectionManager` → `S3UploadService` → `Api.collectElement()`
+5.  **Notification Pipeline:** `FortunaFirebaseMessagingService` → `NotificationManager` → `NotificationReceiver` (`AlarmManager`)
+
+The architecture supports testability, maintainability, and scalability through well-defined boundaries between presentation, domain, and data layers, with 76 total source files (61 Kotlin, 15 Java) organized across 11 main packages.
 
 <img width="2021" height="1721" alt="android_class_diagram" src="https://github.com/user-attachments/assets/f73e8600-7a21-4433-9d3c-d50a93b7ddfc" />
 
