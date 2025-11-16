@@ -28,13 +28,13 @@
 | Rev 1.2 | 2025-10-05 | Added Testing Plan       |
 | Rev 2.0 | 2025-10-19 | Modify the Concepts      |
 | Rev 3.0 | 2025-11-02 | Concretize               |
+| Rev 4.0 | 2025-11-16 | Added Usability Feature  |![alt](url)
 
 # 2. System Design
 
 ## 2.1 System Architecture
 
 ### 2.1.1 High-Level Architecture
-
 ![High-Level Architecture](https://github.com/user-attachments/assets/40b15757-ade2-4a77-966b-6df9bf90e6b1)
 Our project follows a client-server architecture with an Android client, Django REST backend, and external services. The Android client is built using Kotlin with **Google AR Core** for AR interactions and **Retrofit** for HTTP communication. The backend uses Django REST Framework with Python, handling fortune calculation, Saju analysis, and AI-powered content generation via OpenAI API. PostgreSQL (AWS RDS) serves as the main database, AWS S3 for image storage, and Redis for session management. Authentication is managed through Google OAuth2 with JWT tokens.
 
@@ -299,6 +299,8 @@ CI/CD testing triggered by Github Pull Request(python-tests.yml)
 
 ### Testing Result
 - Achieved 87% coverage
+<img width="1354" height="3194" alt="Django code coverage" src="https://github.com/user-attachments/assets/db59f5f9-d6b0-42ca-b135-42f235c56e28" />
+
 ![class_index_page-0001](https://github.com/user-attachments/assets/47d988e9-b2b4-4f29-a475-308a5006538c)
 
 
