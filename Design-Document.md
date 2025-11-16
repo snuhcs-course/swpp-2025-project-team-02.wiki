@@ -263,6 +263,9 @@ Since AR view and Anchoring, Rendering tasks is meaningful only in real camera p
 - **Priority**: Runs first alphabetically
 - **Code**: `ARRendererE2ECoverageTest.kt`
 
+4. VLM Tests
+**Framework**
+
 ### Testing Result
 ```bash
 ./gradlew clean
@@ -298,11 +301,8 @@ CI/CD testing triggered by Github Pull Request(python-tests.yml)
 - **Test Rules**: AAA pattern, Scenario-based, Reusing Helper Methods
 
 ### Testing Result
-- Achieved 87% coverage
+- Achieved 89% coverage (improved from previous 87%)
 <img width="1354" height="3194" alt="Django code coverage" src="https://github.com/user-attachments/assets/db59f5f9-d6b0-42ca-b135-42f235c56e28" />
-
-![class_index_page-0001](https://github.com/user-attachments/assets/47d988e9-b2b4-4f29-a475-308a5006538c)
-
 
 ---
 
