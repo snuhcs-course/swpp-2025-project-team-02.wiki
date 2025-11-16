@@ -8,6 +8,7 @@
   - [2.1 System Architecture](#21-system-architecture)
 
     - [2.1.1 High-Level Architecture](#211-high-level-architecture)
+    - [2.1.2 Object Detection and AR Pipeline](#212-object-detection-and-ar-pipeline)
 
   - [2.2 Class Diagrams and Data Models](#22-class-diagrams-and-data-models)
     - [2.2.1 Android Class Diagram](#221-android-class-diagram)
@@ -37,6 +38,38 @@
 ### 2.1.1 High-Level Architecture
 ![High-Level Architecture](https://github.com/user-attachments/assets/40b15757-ade2-4a77-966b-6df9bf90e6b1)
 Our project follows a client-server architecture with an Android client, Django REST backend, and external services. The Android client is built using Kotlin with **Google AR Core** for AR interactions and **Retrofit** for HTTP communication. The backend uses Django REST Framework with Python, handling fortune calculation, Saju analysis, and AI-powered content generation via OpenAI API. PostgreSQL (AWS RDS) serves as the main database, AWS S3 for image storage, and Redis for session management. Authentication is managed through Google OAuth2 with JWT tokens.
+
+### 2.1.2 Object Detection and AR Pipeline
+
+Our application integrates a sophisticated on-device Vision-Language Model (VLM) with an AR rendering pipeline to create an interactive experience. This process is divided into two main stages: (1) the preparation and deployment of the VLM onto the Android device, and (2) the real-time pipeline that uses this model to detect objects and render 3D assets in AR.
+
+<img width="1612" height="865" alt="vlm_ar_pipeline_1" src="https://github.com/user-attachments/assets/fcb64f18-35d3-4fc9-bccd-e42407b02034" />
+<img width="1150" height="853" alt="vlm_ar_pipeline_2" src="https://github.com/user-attachments/assets/9f631883-d193-4ff3-bb99-5d370660413a" />
+
+
+#### 1. On-Device VLM Preparation and Deployment
+
+To run the VLM efficiently on-device, a specific fine-tuning and compilation process is used, as illustrated in the "Inside Your phone" diagram.
+
+**Model Fine-Tuning:**
+* **Baseline Model:** We start with a baseline VLM (`8mxVLM-2-500M-Video-Instruct-S6UF`) sourced from Hugging Face.
+* **Custom Dataset:** A self-made instruction-tuning dataset is constructed using the COCO dataset and GPT-4o to generate relevant labels and instructions.
+* **Tuning:** The baseline model is fine-tuned using PyTorch with LoRA (Low-Rank Adaptation). This process, tracked via Weights & Biases (W&B), creates our specialized, instruction-aware VLM.
+
+**On-Device Deployment:**
+* **Core Model:** The fine-tuned model is based on **Llama.cpp**, a high-performance C++ implementation.
+* **Compilation:** The **Android NDK** (Native Development Kit) compiles the C++ code into a native shared library (`libllama.so`) optimized for the **ARM64** architecture.
+* **JNI Bridge:** A **Java Native Interface (JNI)** wrapper (`LlamaAndroid.kt`) is created to bridge the gap, allowing the native library to be called from Kotlin/Java code.
+* **Acceleration:** **OpenCL** is utilized to provide optional GPU acceleration, ensuring the VLM runs efficiently on the device.
+
+#### 2. Runtime Detection and AR Rendering
+
+Once the VLM is loaded, the "Inside Your phone 2" diagram illustrates the real-time operational flow that combines ML, VLM, and AR.
+
+1.  **2D Object Detection (ML Kit):** A lightweight **ML Kit** model continuously scans the camera view. It identifies objects and provides their 2D coordinates or bounding box on the screen.
+2.  **VLM Classification (Fine-tuned VLM):** The 2D coordinates are fed to our fine-tuned on-device VLM. The VLM "understands" the detected object and classifies it with a specific "Saju Label" (e.g., "It's water").
+3.  **3D Spatial Anchoring (ARCore):** **ARCore** takes the 2D bounding box from ML Kit and performs a hit-test against the real-world geometry. This provides the 3D spatial coordinates (World Position, e.g., `(1.2, 0.0, -0.8)`) for the detected object.
+4.  **3D Model Rendering (OpenGL):** With both the *what* (Saju Label from VLM) and the *where* (3D position from ARCore), **OpenGL** renders the corresponding 3D character directly into the AR scene at the correct location.
 
 ---
 
