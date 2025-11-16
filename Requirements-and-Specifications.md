@@ -60,17 +60,17 @@ Fortuna, while rooted in traditional Saju principles, provides personalized, dat
 #### 5.1.1 New User Social Account Sign-up
 
 **User Story**
-As an unregistered user, I want to link my social network service account, enter my birth date and time, pick my sex, and enter my nickname, so that my signup is completed.
+As an unregistered user, I want to link my social network service account, enter my birth date and time, pick my sex, and select calendar type (solar/lunar), so that my signup is completed.
 
 **User Acceptance Criteria 1**
 
 `Scenario` Successful New Sign-up
-`Given` an unregistered user is on the app’s launch screen.
+`Given` an unregistered user is on the app's launch screen.
 `When` they tap a social login button, successfully authenticate with the social account, and are redirected to the additional information screen.
-And they enter a valid birth date and time, select a sex, and enter an nickname.
-And they tap the ‘Complete Sign-up’ button.
-`Then` the user’s app account should be created and linked to their social account.
-And they should be logged into the app and navigated to the main screen.
+`And` they enter a valid birth date and time, select a sex, and choose calendar type (solar/lunar).
+`And` they tap the 'Complete Sign-up' button.
+`Then` the user's app account should be created and linked to their social account.
+`And` they should be logged into the app and navigated to the main screen.
 
 #### 5.1.2 Existing User Social Login and Auto-Login
 
@@ -82,7 +82,7 @@ As a registered user, I want to authenticate against my social network service a
 `Scenario` Successful Login with a Linked Social Account
 `Given` a registered user with a linked social account is logged out.
 `When` they tap the corresponding social login button on the login screen.
-And they successfully authenticate with the social network service.
+`And` they successfully authenticate with the social network service.
 `Then` they should be logged into the app and navigated to the main screen.
 
 **User Acceptance Criteria 2**
@@ -91,52 +91,124 @@ And they successfully authenticate with the social network service.
 `Given` a user has previously logged in and has not explicitly logged out.
 `When` they completely close and then reopen the app.
 `Then` they should be automatically logged in without any login procedures.
-And they should be taken directly to the app’s main screen.
+`And` they should be taken directly to the app's main screen.
 
 **User Acceptance Criteria 3**
 
 `Scenario` Auto-Login Fails After Explicit Logout
 `Given` a user had previously logged in.
-`When` they explicitly tap the ‘Logout’ button within the app.
-And they subsequently close and reopen the app.
+`When` they explicitly tap the 'Logout' button within the app.
+`And` they subsequently close and reopen the app.
 `Then` they should not be automatically logged in.
-And they should be presented with the login screen.
+`And` they should be presented with the login screen.
 
-#### 5.1.3 View Daily Fortune and Participate in Chakra Collection Missions
+#### 5.1.3 View Daily Fortune and Participate in Element Collection Missions
 
 **User Story**
-As a registered user, I want to check today's deficient energy and collect Chakras to replenish that energy.
+As a registered user, I want to check today's deficient energy based on my Saju (Four Pillars of Destiny) and collect Five Elements (Fire, Water, Wood, Metal, Earth) to replenish that energy.
 
 **User Acceptance Criteria 1**
 
-`Scenario` User receives appropriate mission when accessing camera based on fortune information
-`Given` a user is viewing their surroundings through the camera lens.
-`When` an appropriate object is detected by the system.
-`Then` a Chakra object matching the detected object's attributes should be displayed on the screen, and the collected Chakra should be saved to the user's collection.
+`Scenario` User receives appropriate mission when accessing AR camera based on fortune information
+`Given` a user is viewing their surroundings through the AR camera lens.
+`When` an appropriate real-world object is detected by the ML Kit object detection system.
+`And` the VLM (Vision-Language Model) classifies the object into one of the Five Elements.
+`Then` a 3D element sphere matching the detected object's attributes should be rendered on the screen.
+`And` when the user collects the element, it should be saved to the user's daily collection with an uploaded photo.
 
-#### 5.1.4 Snapshot Management of Chakra Collection Moments
+**User Acceptance Criteria 2**
+
+`Scenario` User views daily fortune with Saju analysis
+`Given` a logged-in user navigates to the fortune screen.
+`When` the daily fortune data is loaded.
+`Then` the user should see their Four Pillars (사주팔자) displayed with element colors.
+`And` they should see deficient elements and daily guidance.
+`And` they should be able to listen to the fortune via Text-to-Speech (Android native or OpenAI Realtime).
+
+#### 5.1.4 Element Collection Image Management
 
 **User Story**
-As a user who has collected all deficient energies, I want to review the moments when I replenished my lacking energies from the past.
+As a user who has collected elements, I want to review my collection history and the photos captured during element collection.
 
 **User Acceptance Criteria 1**
 
-`Scenario` Screenshots are saved for moments when user collected Chakras
-`Given` a user has collected Chakras through AR interaction.
-`When` the Chakra collection occurs.
-`Then` a screenshot of that moment should be captured and should be accessible for later viewing.
+`Scenario` Photos are uploaded when user collects elements
+`Given` a user has collected an element through AR interaction.
+`When` the element collection occurs.
+`Then` a photo of that moment should be captured and uploaded to S3 via presigned URL.
+`And` the collection record should be saved with the photo reference.
+
+**User Acceptance Criteria 2**
+
+`Scenario` User views monthly collection history
+`Given` a user navigates to the calendar/atom view.
+`When` the monthly history is loaded.
+`Then` the user should see a calendar with daily collection progress indicators.
+`And` they should be able to view element-specific collection history with dates.
+`And` completion status should be displayed for days when all five elements were collected.
 
 #### 5.1.5 Daily Mission Creation Notifications
 
 **User Story**
-As a registered user, I want to check the energy I need for today and receive missions that help me replenish that energy.
+As a registered user, I want to check the energy I need for today and receive notifications that remind me to collect my daily elements.
 
 **User Acceptance Criteria 1**
 
 `Scenario` Daily fortune balance score is calculated and missions are generated when date changes
 `Given` a new day has started for the user.
 `When` the system calculates the user's daily fortune balance score based on their Saju.
-`Then` appropriate missions should be generated to help the user collect the deficient Chakras, and the user should be notified of these missions.
+`Then` appropriate element collection missions should be generated based on deficient elements.
+`And` the user should be notified of these missions via FCM push notification or local notification.
+
+**User Acceptance Criteria 2**
+
+`Scenario` User receives scheduled daily notifications
+`Given` a user has the app installed with notification permissions granted.
+`When` the scheduled notification time arrives (configured via AlarmManager).
+`Then` a notification should be displayed reminding the user to check their daily fortune and collect elements.
+
+#### 5.1.6 First-Time User Tutorial
+
+**User Story**
+As a new user, I want to understand how to use the app through an interactive tutorial, so that I can effectively collect elements and understand the Saju system.
+
+**User Acceptance Criteria 1**
+
+`Scenario` User completes onboarding introduction
+`Given` a user launches the app for the first time.
+`When` they view the intro screens.
+`Then` they should see a series of tutorial pages explaining the app concept via ViewPager2.
+`And` they should be able to swipe through the pages and proceed to login.
+
+**User Acceptance Criteria 2**
+
+`Scenario` User receives in-app tutorial overlay
+`Given` a user navigates to the AR element collection feature.
+`When` they access the AR camera for the first time or request tutorial replay.
+`Then` a Pokemon-style dialogue tutorial overlay should appear with spotlight effects.
+`And` the tutorial should explain element detection, collection mechanics, and mission objectives.
+
+#### 5.1.7 User Profile Management
+
+**User Story**
+As a registered user, I want to view and edit my profile information including birth data, so that I can keep my Saju calculations accurate.
+
+**User Acceptance Criteria 1**
+
+`Scenario` User views their profile
+`Given` a logged-in user navigates to the profile screen.
+`When` the profile data is loaded.
+`Then` they should see their birth date, time, sex, and calendar type.
+`And` they should have options to edit profile, logout, or delete account.
+
+**User Acceptance Criteria 2**
+
+`Scenario` User edits their profile
+`Given` a user is on the profile screen.
+`When` they tap the edit button and modify their birth information.
+`And` they save the changes.
+`Then` the updated information should be sent to the backend.
+`And` their daily fortune calculations should reflect the new birth data.
 
 ## 6. Non-functional Requirements
 
@@ -146,8 +218,7 @@ As a registered user, I want to check the energy I need for today and receive mi
 | 2   | Real-time Object Detection    | AR & AI Processing               | Object detection in AR camera view must operate in real-time with detection latency under 500ms. The system should accurately identify objects that match the user's deficient Chakra attributes and trigger appropriate 3D Chakra object rendering immediately upon detection.                                                                                                   |
 | 3   | Security & Privacy            | Authentication & Data Protection | Implement secure social login with OAuth 2.0, encrypt all user data including screenshots and personal information (birth date, time) using AES-256. All API communications must use HTTPS. Personal Saju data and collected Chakra screenshots should be stored securely with access controls and regular security audits.                                                        |
 | 4   | AR Performance                | Augmented Reality                | AR interface must maintain 30 FPS performance on target devices with minimal latency. 3D Chakra objects should render and display within 200ms of object detection. AR overlays and interactive 3D Chakras should respond within 100ms to user interactions to provide smooth gamified experience. Screenshot capture must complete within 1 second.                               |
-| 5   | Push Notification Reliability | User Engagement                  | Daily mission notifications must be delivered with 95% reliability when new missions are generated each day. The system should handle different time zones and provide fallback mechanisms for failed notifications to ensure consistent user engagement.                                                                                                                          |
-| 6   | On-device VLM Performance | VLM optimization                  | VLM should capture element-representing objects precisely(over 90%).   when new missions are generated each day. The system should handle different time zones and provide fallback mechanisms for failed notifications to ensure consistent user engagement.                                                                                                                          |
+| 5   | On-device VLM Performance | VLM optimization                  | VLM should capture element-representing objects precisely(over 90%).   when new missions are generated each day. The system should handle different time zones and provide fallback mechanisms for failed notifications to ensure consistent user engagement.                                                                                                                          |
 
 ## 7. User Interface Requirements
 
