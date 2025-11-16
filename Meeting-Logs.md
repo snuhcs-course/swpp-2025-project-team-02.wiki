@@ -453,7 +453,7 @@
 
 ## HyeonSeob Kim
 
-- ✅ Yesterday: 
+- ✅ Yesterday: Set goal of Iteration 4. Make overall plan for iter 4 and break down workload
 - 🔧 Today: 
 - ⚠️ Blockers: none
 
@@ -478,31 +478,31 @@
 
 ## Ji Hyuk Kang
 
-- ✅ Yesterday: 
+- ✅ Yesterday: Iter 3 wrap-up
 - 🔧 Today: 
 - ⚠️ Blockers: none
 
 ## Chang A Kim
 
-- ✅ Yesterday: 
+- ✅ Yesterday: UI integration
 - 🔧 Today: 
 - ⚠️ Blockers: none
 
 ## HyeonSeob Kim
 
-- ✅ Yesterday: 
-- 🔧 Today: 
+- ✅ Yesterday: Improve test coverage from existing instrumented tests
+- 🔧 Today: Set goal of Iteration 4. Make overall plan for iter 4 and break down workload
 - ⚠️ Blockers: none
 
 ## Seungwoo BAEK
 
-- ✅ Yesterday: 
+- ✅ Yesterday: Fortune explanation view enhancement
 - 🔧 Today: 
 - ⚠️ Blockers: none
 
 ## Hyunjin Lee
 
-- ✅ Yesterday: 
+- ✅ Yesterday: Iter 3 wrap-up
 - 🔧 Today: 
 - ⚠️ Blockers: none
 
