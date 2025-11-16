@@ -333,7 +333,7 @@
 - ⚠️ Blockers: none
 
 ---
-</details>Opening in object stream
+</details>
 <details>
 <summary><strong>📄 Meeting Log: 2025-11-07</strong></summary>
 
