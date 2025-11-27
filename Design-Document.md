@@ -15,10 +15,14 @@
     - [2.2.2 Backend Class Diagram](#222-backend-class-diagram)
     - [2.2.3 DB Model](#223-db-model)
 
-- [3. Testing Plan](#3-testing-plan)
-  - [3.1 Client Unit & Integration Testing](#31-client-unit-&-integration-testing)
-  - [3.2 Server Testing](#32-server-testing)
-  - [3.3 Acceptance Testing](#33-acceptance-testing)
+- [3. Technical Specification](#3-technical-specification)
+  - [3.1 On-device VLM](#31-on-device-vlm)
+  - [3.2 Google ARCore](#32-google-arcore)
+
+- [4. Testing Plan](#4-testing-plan)
+  - [4.1 Client Unit & Integration Testing](#41-client-unit-&-integration-testing)
+  - [4.2 Server Testing](#42-server-testing)
+  - [4.3 Acceptance Testing](#43-acceptance-testing)
 
 # 1. Document Revision History
 
@@ -617,12 +621,18 @@ erDiagram
     fortuna_users ||--o{ core_chakraimage : "uploads"
     fortuna_users ||--o{ core_fortuneresult : "receives"
 ```
+---
+# 3. Technical Specification
+
+## 3.1 On-device VLM
+
+## 3.1 Google ARCore
 
 ---
 
-# 3. Testing Plan
+# 4. Testing Plan
 
-## 3.1 Client Unit & Integration Testing
+## 4.1 Client Unit & Integration Testing
 
 ### Framework & Tools
 
@@ -704,7 +714,7 @@ open app/build/reports/index.html
 
 ---
 
-## 3.2 Server Testing
+## 4.2 Server Testing
 
 ### Framework & Tools
 - **pytest 8.0.0+** with pytest-django and pytest-cov
@@ -770,7 +780,7 @@ poetry run coverage html
 
 ---
 
-## 3.3 Acceptance Testing
+## 4.3 Acceptance Testing
 
 ### User Stories
 
