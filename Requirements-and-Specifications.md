@@ -22,6 +22,7 @@
 | Rev 2.0 | 2025-10-19 | Concept Modified|
 | Rev 3.0 | 2025-11-02 | Concretize |
 | Rev 4.0 | 2025-11-16 | Added Usability Feature  |
+| Rev 5.0 | 2025-11-27 | Updated NFRs and user stories to match current implementation |
 
 ## 2. Project Abstract
 
@@ -111,19 +112,22 @@ As a registered user, I want to check today's deficient energy based on my Saju 
 
 `Scenario` User receives appropriate mission when accessing AR camera based on fortune information
 `Given` a user is viewing their surroundings through the AR camera lens.
-`When` an appropriate real-world object is detected by the ML Kit object detection system.
-`And` the VLM (Vision-Language Model) classifies the object into one of the Five Elements.
-`Then` a 3D element sphere matching the detected object's attributes should be rendered on the screen.
-`And` when the user collects the element, it should be saved to the user's daily collection with an uploaded photo.
+`When` they press and hold the scan button (0.3s-3s for size selection).
+`And` the `VLMObjectDetector` crops the center circle (configurable 30%-100%) and sends it to `SmolVLMManager`.
+`And` the VLM classifies the object into one of the Five Elements (fire, water, wood, metal, earth).
+`Then` a 3D element sphere with the correct texture and animations (jumping/rotating) should be rendered via `ObjectRender`.
+`And` when the user taps the sphere to collect it, a photo should be captured and uploaded to S3 via presigned URL.
+`And` the collection should be recorded via the `/api/chakra/collect/` endpoint.
 
 **User Acceptance Criteria 2**
 
 `Scenario` User views daily fortune with Saju analysis
-`Given` a logged-in user navigates to the fortune screen.
-`When` the daily fortune data is loaded.
-`Then` the user should see their Four Pillars (사주팔자) displayed with element colors.
-`And` they should see deficient elements and daily guidance.
-`And` they should be able to listen to the fortune via Text-to-Speech (Android native or OpenAI Realtime).
+`Given` a logged-in user navigates to the fortune screen (Home tab or TodayFortuneFragment).
+`When` the `FortuneViewModel` loads fortune data from `/api/fortune/today/`.
+`Then` the user should see their Four Pillars (사주팔자) displayed via `SajuPaljaView` or `TodaySajuPaljaView` with element colors.
+`And` they should see fortune score (entropy-based 0-100), deficient elements, and daily guidance.
+`And` the AI-generated fortune image should be displayed via `FortuneCardView`.
+`And` they should be able to listen to the fortune via `FortuneTtsManager` (Android native or OpenAI Realtime).
 
 #### 5.1.4 Element Collection Image Management
 
@@ -133,19 +137,22 @@ As a user who has collected elements, I want to review my collection history and
 **User Acceptance Criteria 1**
 
 `Scenario` Photos are uploaded when user collects elements
-`Given` a user has collected an element through AR interaction.
+`Given` a user has collected an element through AR interaction (tapping sphere).
 `When` the element collection occurs.
-`Then` a photo of that moment should be captured and uploaded to S3 via presigned URL.
-`And` the collection record should be saved with the photo reference.
+`Then` `S3UploadService` should request a presigned URL via `/api/chakra/upload-url/`.
+`And` the photo should be uploaded directly to S3/MinIO with multi-format support (JPEG, PNG, WebP).
+`And` `PendingCollectionManager` should persist the collection in SharedPreferences until upload succeeds.
+`And` the collection record should be saved via `/api/chakra/collect/` with the photo reference.
 
 **User Acceptance Criteria 2**
 
 `Scenario` User views monthly collection history
-`Given` a user navigates to the calendar/atom view.
-`When` the monthly history is loaded.
-`Then` the user should see a calendar with daily collection progress indicators.
-`And` they should be able to view element-specific collection history with dates.
-`And` completion status should be displayed for days when all five elements were collected.
+`Given` a user navigates to the Atom tab (`AtomFragment`).
+`When` the monthly history is loaded via `/api/chakra/monthly-history/`.
+`Then` the user should see a calendar grid via `CalendarAdapter` with daily collection progress indicators (checkmarks, element dots).
+`And` they should be able to view element-specific collection history via `ElementHistoryDialogFragment` with `ElementHistoryAdapter`.
+`And` monthly summarization table should display completion statistics.
+`And` daily completion status should be displayed when all needed elements were collected.
 
 #### 5.1.5 Daily Mission Creation Notifications
 
@@ -155,17 +162,19 @@ As a registered user, I want to check the energy I need for today and receive no
 **User Acceptance Criteria 1**
 
 `Scenario` Daily fortune balance score is calculated and missions are generated when date changes
-`Given` a new day has started for the user.
-`When` the system calculates the user's daily fortune balance score based on their Saju.
-`Then` appropriate element collection missions should be generated based on deficient elements.
-`And` the user should be notified of these missions via FCM push notification or local notification.
+`Given` a new day has started (batch job runs at 10 PM via `generate_daily_fortunes` command).
+`When` `FortuneService.calculate_fortune_balance()` computes entropy score across 16 elements (user Saju + date Saju + Daewoon).
+`Then` `FortuneResult` should be created with status='pending', then async generation via ThreadPoolExecutor updates to 'completed'.
+`And` the needed element for collection should be available via `/api/chakra/needed-element/`.
+`And` users can be notified via FCM push notification.
 
 **User Acceptance Criteria 2**
 
 `Scenario` User receives scheduled daily notifications
 `Given` a user has the app installed with notification permissions granted.
-`When` the scheduled notification time arrives (configured via AlarmManager).
-`Then` a notification should be displayed reminding the user to check their daily fortune and collect elements.
+`When` the scheduled notification time arrives (configured via AlarmManager with `NotificationReceiver`).
+`Then` `FortunaFirebaseMessagingService` should create notification channel and display reminder.
+`And` tapping the notification should navigate to the fortune screen.
 
 #### 5.1.6 First-Time User Tutorial
 
@@ -175,18 +184,20 @@ As a new user, I want to understand how to use the app through an interactive tu
 **User Acceptance Criteria 1**
 
 `Scenario` User completes onboarding introduction
-`Given` a user launches the app for the first time.
+`Given` a user launches the app for the first time via `IntroActivity`.
 `When` they view the intro screens.
-`Then` they should see a series of tutorial pages explaining the app concept via ViewPager2.
-`And` they should be able to swipe through the pages and proceed to login.
+`Then` they should see a series of tutorial pages (5 pages) explaining the app concept via ViewPager2 with `IntroPagerAdapter`.
+`And` dot indicators should show progress through the pages.
+`And` they should be able to swipe through the pages and proceed to login via `AuthContainerActivity`.
 
 **User Acceptance Criteria 2**
 
 `Scenario` User receives in-app tutorial overlay
-`Given` a user navigates to the AR element collection feature.
-`When` they access the AR camera for the first time or request tutorial replay.
-`Then` a Pokemon-style dialogue tutorial overlay should appear with spotlight effects.
-`And` the tutorial should explain element detection, collection mechanics, and mission objectives.
+`Given` a user navigates to the AR element collection feature via `ARFragment`.
+`When` they access the AR camera for the first time or request tutorial replay from `TodayFortuneFragment`.
+`Then` `TutorialOverlayFragment` should appear with Pokemon-style dialogue overlay.
+`And` `SpotlightOverlayView` should highlight specific UI elements.
+`And` the tutorial should explain press-and-hold scan, element detection, sphere collection mechanics, and daily mission objectives.
 
 #### 5.1.7 User Profile Management
 
@@ -196,32 +207,38 @@ As a registered user, I want to view and edit my profile information including b
 **User Acceptance Criteria 1**
 
 `Scenario` User views their profile
-`Given` a logged-in user navigates to the profile screen.
-`When` the profile data is loaded.
-`Then` they should see their birth date, time, sex, and calendar type.
-`And` they should have options to edit profile, logout, or delete account.
+`Given` a logged-in user navigates to the Profile tab (`ProfileFragment`).
+`When` the profile data is loaded via `/api/user/profile/` GET.
+`Then` they should see their nickname, birth date (solar/lunar), time (십이시), gender, and Four Pillars (간지).
+`And` accumulated Chakra collection statistics (목·화·토·금·수) should be displayed.
+`And` they should have options to edit profile, logout, or delete account (soft delete).
 
 **User Acceptance Criteria 2**
 
 `Scenario` User edits their profile
 `Given` a user is on the profile screen.
-`When` they tap the edit button and modify their birth information.
-`And` they save the changes.
-`Then` the updated information should be sent to the backend.
+`When` they tap the edit button and open `ProfileEditFragment` or `ProfileEditDialogFragment`.
+`And` they modify their birth information (date, calendar type, time units, gender).
+`And` they save the changes via `/api/user/profile/` PATCH.
+`Then` `UserProfileUpdateSerializer` should validate the input (nickname 2-20 chars, uniqueness).
+`And` `set_birth_date_and_calculate_saju()` should recalculate Four Pillars with calendar conversion.
+`And` existing `FortuneResult` entries should be invalidated on Saju changes.
 `And` their daily fortune calculations should reflect the new birth data.
 
 ## 6. Non-functional Requirements
 
 |     | Requirement                   | Domain                           | Description                                                                                                                                                                                                                                                                                                                                                                        |
 | --- | ----------------------------- | -------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 1 | Daily Fortune Calculation | AI Processing | Daily fortune and deficient energy analysis must be calculated at the start of each day based on the user's Saju (Four Pillars of Destiny). The system should complete fortune balance score calculations and mission generation within 3 seconds to ensure users can immediately access their daily guidance without delay. |
-| 2 | Real-time Object Detection | AR & AI Processing | Object detection in AR camera view must operate in real-time with ML Kit bounding box detection latency under 500ms. The system should accurately identify objects and trigger appropriate 3D element sphere rendering immediately upon detection. VLM-based element classification may run asynchronously but should complete within 2 seconds. |
-| 3 | Security & Privacy | Authentication & Data Protection | Implement secure social login with Google OAuth 2.0, encrypt all user data including uploaded photos and personal information (birth date, time) using AES-256. All API communications must use HTTPS with JWT Bearer token authentication and automatic token refresh. Personal Saju data and collected element photos stored in S3 should be secured with presigned URLs and access controls. |
-| 4 | AR Performance | Augmented Reality | AR interface must maintain 30 FPS performance on target devices with minimal latency. 3D element spheres should render and display within 200ms of object detection with smooth jumping/rotating animations. AR overlays including bounding boxes and labels should respond within 100ms to camera movement. Element collection photo upload to S3 must complete within 3 seconds including presigned URL generation. |
-| 5 | On-device VLM Performance | VLM Optimization | SmolVLM vision-language model running on-device via llama.cpp should classify detected objects into Five Elements (Fire, Water, Wood, Metal, Earth) with over 90% accuracy. Model inference should complete within 2 seconds per object with image downscaling to 64px for optimization. The system should handle model loading from assets efficiently and provide streaming inference results via Kotlin Flow. |
-| 6 | Push Notification Reliability | User Engagement | Daily fortune notification delivery rate must exceed 95% when new missions are generated each day. The system should handle FCM token management, topic subscriptions, and scheduled local notifications via AlarmManager. Fallback mechanisms should be provided for failed notifications to ensure consistent user engagement. |
-| 7 | Text-to-Speech Quality | Audio Processing | TTS playback should start within 1 second of user interaction. The system should support both Android native TTS (Korean language with customizable pitch/speed) and OpenAI Realtime API integration for high-quality streaming. Single-active-text enforcement should prevent audio overlap. |
-| 8 | Data Persistence | Offline Support | Pending element collections must be persisted in SharedPreferences to survive AR session closure or app termination. The system should automatically retry failed S3 uploads with multi-format support (JPEG, PNG, WebP) and ensure collection data consistency. |
+| 1 | Daily Fortune Calculation | AI Processing | Daily fortune and deficient energy analysis must be calculated based on the user's Saju (Four Pillars of Destiny). The system uses ThreadPoolExecutor (max 5 workers) for async generation with status tracking ('pending'→'processing'→'completed'). Fortune balance uses entropy scoring (0-100) across 16 elements including Daewoon. Batch pre-generation via `generate_daily_fortunes` management command scheduled at 10 PM. |
+| 2 | Real-time Object Detection | AR & AI Processing | Object detection uses a Factory Pattern (`ConfigurableDetectorFactory`) allowing runtime switching between ML Kit (fast bounding box) and VLM (element classification). VLM-based classification runs asynchronously with immediate bounding box display and callback-based label updates. Press-and-hold scan with configurable crop ratio (30%-100%). |
+| 3 | Security & Privacy | Authentication & Data Protection | Implement secure social login with Google OAuth 2.0 via `google.oauth2.id_token` verification. JWT tokens (SimpleJWT) with 1-hour access and 180-day refresh lifetime, automatic token refresh via AuthInterceptor on 401 responses. Soft delete for user accounts with re-registration support. S3/MinIO presigned URLs (5-minute expiration) for secure direct uploads. |
+| 4 | AR Performance | Augmented Reality | AR interface uses Composite Design Pattern for layered rendering (background → point cloud → objects). 3D element spheres render with jumping (0.05m height) and rotating (90°/s) animations. Distance-based scaling (reference 1.5m, min scale 0.08) ensures readability. OpenGL ES 3.0 with custom vertex/fragment shaders for textured element models. |
+| 5 | On-device VLM Performance | VLM Optimization | SmolVLM2 (`smolvlm_element_descriptive_q8.gguf` 436.8MB + mmproj 108.8MB, Q8 quantization) running via llama.cpp with JNI bindings. Image downscaling to 64px (16x speedup vs 256px). Kotlin Flow for streaming token generation. Multi-strategy element mapping: direct VLM match → class.txt lookup → fuzzy matching → partial word matching. |
+| 6 | Push Notification Reliability | User Engagement | FCM integration via `FortunaFirebaseMessagingService` with notification channel creation. Local notifications scheduled via AlarmManager with `NotificationReceiver` BroadcastReceiver. Topic subscriptions for broadcast notifications. |
+| 7 | Text-to-Speech Quality | Audio Processing | TTS via `TtsAdapter` abstraction supporting Android native (`AndroidTtsAdapter` with Korean language, customizable pitch/speed) and OpenAI Realtime API (`OpenAiRealtimeTtsAdapter`). `FortuneTtsManager` enforces single-active-text to prevent audio overlap with visual feedback (glow effects). |
+| 8 | Data Persistence | Offline Support | `PendingCollectionManager` persists pending element collections in SharedPreferences for session recovery. `S3UploadService` handles async uploads with multi-format support (JPEG, PNG, WebP) and presigned URL flow. FortuneResult caching prevents repeated AI API calls. |
+| 9 | Fortune Image Generation | AI Visualization | DALL-E integration for fortune visualization via `generate_fortune_image_with_ai()`. Character file upload caching via OpenAI Files API. Images stored in FortuneResult `fortune_image` field (`fortunes/%Y/%m/%d/`). |
+| 10 | Test Coverage | Quality Assurance | Android: 80%+ coverage via JaCoCo (36 unit tests, 32 instrumented tests). Backend: 89% coverage via coverage.py (13 test files). CI/CD via GitHub Actions (`python-tests.yml`). External VLM validation via Weights & Biases reports. |
 
 
 ## 7. User Interface Requirements
