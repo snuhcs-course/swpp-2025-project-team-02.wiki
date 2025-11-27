@@ -893,7 +893,7 @@ The AR session is tightly integrated with Android's activity lifecycle:
 **Matrix Calculation Efficiency**
 - **File**: `app/src/main/java/com/example/fortuna_android/render/ObjectRender.kt:79-81`
 - Pre-allocated transformation matrices (model, modelView, modelViewProjection)
-- Matrix calculations performed on CPU, passed to GPU as uniforms
+- Matrix calculations performed on CPU, passed to GPU as uniforms (for rendering)
 - View and projection matrices shared across all objects
 
 **Culling and LOD**
@@ -905,7 +905,7 @@ The AR session is tightly integrated with Android's activity lifecycle:
 - Anchor cleanup when objects are collected
 - Texture reuse for similar objects
 - Frame allocation minimization in render loop
-- Background thread for heavy ML processing
+- Background thread for heavy VLM processing
 
 **Hardware Requirements**:
 - ARCore-supported device
