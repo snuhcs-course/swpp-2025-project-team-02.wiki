@@ -628,6 +628,303 @@ erDiagram
 
 ## 3.2 Google ARCore
 
+### 3.2.1 ARCore Setup and Configuration
+
+**📁 Directory Structure:**
+```
+app/src/main/java/com/example/fortuna_android/ui/
+├── ARFragment.kt                    # Main AR UI component
+├── ARSessionManager.kt              # Session management interface
+├── ARCoreSessionLifecycle.kt        # Session lifecycle implementation
+└── ARRenderer.kt                    # AR rendering engine
+```
+
+The project integrates Google ARCore SDK for Android through the following approach:
+
+**Core ARCore Session Configuration**
+- **File**: `app/src/main/java/com/example/fortuna_android/ui/ARFragment.kt:197-233`
+- **Focus Mode**: AUTO for better object detection
+- **Depth Mode**: Automatically selected based on device capability (AUTOMATIC → RAW_DEPTH_ONLY → DISABLED)
+- **Camera Configuration**: Back-facing camera with highest available resolution
+
+**Session Lifecycle Management**
+**Files:**
+- `app/src/main/java/com/example/fortuna_android/ui/ARCoreSessionLifecycle.kt` - Main lifecycle implementation
+- `app/src/main/java/com/example/fortuna_android/ui/ARSessionManager.kt` - Interface definition
+
+The ARCore session lifecycle is managed through a dedicated `ARCoreSessionLifecycleHelper` class that implements the Android Lifecycle API pattern:
+
+**Key Features**:
+- Automatic ARCore installation request
+- Camera permission handling
+- Session creation, pause, resume, and destruction
+- Exception handling for common ARCore errors
+
+**Session Manager Interface** (`ARSessionManager.kt:10-41`):
+```kotlin
+interface ARSessionManager : LifecycleObserver {
+    var exceptionCallback: ((Exception) -> Unit)?
+    var beforeSessionResume: ((Session) -> Unit)?
+    val sessionCache: Session?
+    fun onRequestPermissionsResult(...)
+    fun tryCreateSession(): Session?
+}
+```
+
+**Camera Setup**
+- **File**: `app/src/main/java/com/example/fortuna_android/ui/ARFragment.kt:222-228`
+- Back-facing camera selection
+- Maximum resolution configuration for optimal object detection
+- Autofocus enabled for sharp image capture
+
+**Tracking State Handling**
+- **File**: `app/src/main/java/com/example/fortuna_android/ui/ARRenderer.kt:514-516`
+- Frame processing only occurs when ARCore tracking state is `TRACKING`
+- Graceful degradation when tracking is lost
+
+---
+
+### 3.2.2 3D Element-Character Assets
+
+**3D object generation**
+- Initial 3D object constructed from 2D image using https://hyper3d.ai/
+- Refine and cutomize 3D objects with Blender
+
+이미지 추가하기
+
+**📁 Core Rendering Files:**
+```
+app/src/main/assets/
+├── shaders/
+│   ├── object.vert                  # Vertex shader for 3D objects
+│   └── object.frag                  # Fragment shader for lighting & texturing
+└── rendered/
+    ├── fire/base.obj + texture_diffuse.png
+    ├── metal/base.obj + texture_diffuse.png
+    ├── earth/base.obj + texture_diffuse.png
+    ├── wood/base.obj + texture_diffuse.png
+    └── water/base.obj + texture_diffuse.png
+```
+
+---
+
+### 3.2.3 AR Rendering Architecture
+
+**📁 Directory Structure:**
+```
+app/src/main/java/com/example/fortuna_android/render/
+├── RenderComponent.kt               # Base component interface
+├── CompositeRenderer.kt             # Composite pattern implementation
+├── BackgroundRendererComponent.kt   # Camera feed rendering
+├── PointCloudRendererComponent.kt   # Environment mapping
+├── ObjectRendererComponent.kt       # AR objects rendering
+├── ObjectRender.kt                  # Core object rendering logic
+├── PointCloudRender.kt              # Point cloud rendering logic
+└── RenderContext.kt                 # Shared rendering data
+```
+
+The AR rendering system uses the **Composite Design Pattern** to organize rendering components hierarchically:
+
+**Root Structure**
+- **File**: `app/src/main/java/com/example/fortuna_android/ui/ARRenderer.kt:339-348`
+```
+AR Root
+├── BackgroundRendererComponent (Camera feed)
+└── 3D Scene
+    ├── PointCloudRendererComponent (Environment mapping)
+    └── ObjectRendererComponent (AR objects/spheres)
+```
+
+**1. Background Renderer**
+- **File**: `app/src/main/java/com/example/fortuna_android/render/BackgroundRendererComponent.kt`
+- **Core Logic**: `app/src/main/java/com/example/fortuna_android/common/samplerender/arcore/BackgroundRenderer.java`
+- Renders live camera feed as background
+- Handles depth visualization (optional)
+- Updates display geometry per frame
+
+**2. Point Cloud Renderer**
+- **File**: `app/src/main/java/com/example/fortuna_android/render/PointCloudRendererComponent.kt`
+- **Core Logic**: `app/src/main/java/com/example/fortuna_android/render/PointCloudRender.kt`
+- Visualizes ARCore's environmental understanding
+- Shows detected feature points in 3D space
+- Helps users understand tracking quality
+
+**3. Object Renderer**
+- **File**: `app/src/main/java/com/example/fortuna_android/render/ObjectRendererComponent.kt`
+- **Core Logic**: `app/src/main/java/com/example/fortuna_android/render/ObjectRender.kt`
+- Renders interactive 3D objects (spheres) at anchor positions
+- Handles animation (jumping/rotating effects)
+- Manages distance-based scaling
+- Element-specific visual styling
+
+
+**Rendering Pipeline**
+- **File**: `app/src/main/java/com/example/fortuna_android/ui/ARRenderer.kt:466-535`
+The rendering pipeline processes each frame through:
+1. ARCore session update
+2. Camera matrix calculation
+3. Tracking state validation
+4. Composite renderer tree traversal
+5. Individual component rendering
+
+**3D Object Positioning and Anchoring**
+
+**Anchor System**
+
+**Files:**
+- `app/src/main/java/com/example/fortuna_android/render/ObjectRender.kt:172-187`
+- `app/src/main/java/com/example/fortuna_android/ui/ARRenderer.kt:639-673`
+
+**Anchor Position**
+- Objects are positioned using ARCore Anchor system for persistent world positions
+- Uses ARCore hit-testing for accurate world positioning
+- Converts 2D screen coordinates to 3D world positions
+- Creates persistent anchors for stable object placement
+- Distance calculation for size scaling
+- 3D coordinates extracted from `Pose.translation` (x, y, z in meters)
+- Pose includes both position and orientation in world space
+
+**Anchor Stability**
+- Anchors remain stable across tracking interruptions
+- Anchoring location pre-calculated with the analyze call, so anchor is made on initial location
+- Even camera has moved during the analysis, anchoring is not effected
+
+**Camera-Facing Billboard System**
+- **File**: `app/src/main/java/com/example/fortuna_android/render/ObjectRender.kt:188-201`
+- Objects automatically rotate to face the camera for optimal visibility
+- Camera position extracted from calculating **inverse view matrix** transformation
+- Y-axis rotation calculated using `atan2(dirX, dirZ)` for horizontal facing
+- Maintains object upright orientation (no tilting)
+
+**3D Character Animation System**
+- **File**: `app/src/main/java/com/example/fortuna_android/render/ObjectRender.kt:204-212`
+- Objects randomly has one of the two-kind animations
+- Jumping Animation (cute jumping up-and-down)
+- Rotating Animation (rotating on y-axis)
+
+**Shader-Based Rendering**
+
+**Vertex Shader (object.vert)**
+- Transforms 3D object vertices from world space to screen space
+- Input: 3D position, texture coordinates, surface normals
+- Output: Screen position, transformed normals, UV coordinate
+
+**Fragment Shader (object.frag)**
+- Determines the final color of each pixel
+- Input: Interpolated vertex data (normals, UV coords)
+- Output: Final pixel color with lighting
+
+---
+
+### 3.2.4 AR Session Management
+
+The AR session is tightly integrated with Android's activity lifecycle:
+
+**ARFragment Lifecycle** (`ARFragment.kt:736-774`):
+- `onResume`: Show surface view, resume session, start background music
+- `onPause`: Hide surface view, pause session, pause audio
+- `onStop`: Ensure cleanup without disrupting MainActivity's ARCore management
+
+**Session Helper Lifecycle** (`ARCoreSessionLifecycle.kt:75-102`):
+- `onResume`: Check permissions, create session, configure and resume
+- `onPause`: Pause ARCore session
+- `onDestroy`: Properly close ARCore session and release native resources
+
+**Permission and Installation Handling**
+
+**Camera Permissions** (`ARCoreSessionLifecycle.kt:76-79`):
+- Runtime permission requests
+- Permission rationale display
+- Settings redirection for denied permissions
+
+**ARCore Installation** (`ARCoreSessionLifecycle.kt:54-64`):
+- Automatic installation request through `ArCoreApk.requestInstall()`
+- Graceful handling of installation pending state
+- Session creation retry after installation
+
+**Exception Management** (`ARFragment.kt:1620-1641`):
+- Comprehensive error mapping for ARCore exceptions
+- User-friendly error messages
+- Camera access error categorization
+- Graceful degradation strategies
+
+---
+
+### 3.2.5 UI/UX Components
+
+**Scan Button**
+- **File**: `app/src/main/java/com/example/fortuna_android/ui/ARFragment.kt:1524-1611`
+- Press-and-hold interaction for size selection
+- Real-time visual feedback (30%-100% range)
+- Audio feedback during interaction
+- Prevents accidental scanning
+
+**Bounding Box Overlay**
+- **File**: `app/src/main/java/com/example/fortuna_android/ui/BoundingBoxOverlayView.kt`
+- Transparent overlay for detection visualization
+- Dynamic size preview during scanning
+- Object detection result display
+- VLM analysis state indication
+
+**Audio Integration**
+- **Files**: `app/src/main/java/com/example/fortuna_android/ui/ARFragment.kt:435-725`
+- Background music during AR session (lines 435-520)
+- Element-specific sound effects (Pokémon-style) (lines 525-642)
+- Scan button interaction sounds (lines 647-684)
+- VLM analysis audio feedback (lines 688-734)
+
+---
+
+### 3.2.6 Performance Considerations
+
+**Rendering Performance Optimizations**
+
+**GPU Resource Management**
+- **File**: `app/src/main/java/com/example/fortuna_android/render/ObjectRender.kt:86-135`
+- Meshes and textures loaded once during surface creation
+- OpenGL shader compilation cached for reuse
+- Depth testing enabled for proper z-ordering
+- Texture clamping prevents UV coordinate artifacts
+- Batch rendering where possible
+- Level-of-detail based on distance
+- Optimized point cloud rendering
+
+**Matrix Calculation Efficiency**
+- **File**: `app/src/main/java/com/example/fortuna_android/render/ObjectRender.kt:79-81`
+- Pre-allocated transformation matrices (model, modelView, modelViewProjection)
+- Matrix calculations performed on CPU, passed to GPU as uniforms
+- View and projection matrices shared across all objects
+
+**Culling and LOD**
+- Objects beyond reasonable viewing distance automatically culled
+- Animation updates only when objects are visible
+- Texture resolution optimized for mobile GPU performance
+
+**Memory Optimization**:
+- Anchor cleanup when objects are collected
+- Texture reuse for similar objects
+- Frame allocation minimization in render loop
+- Background thread for heavy ML processing
+
+**Hardware Requirements**:
+- ARCore-supported device
+- Minimum Android API 28
+- Sufficient RAM for VLM processing
+- GPU support for OpenGL ES 3.0+
+
+**Graceful Degradation**:
+- Fallback for devices without depth support
+- Reduced quality modes for older devices
+- Error handling for unsupported features
+
+---
+
+### 3.2.7 Conclusion
+
+The AR implementation in Fortuna Android demonstrates a sophisticated integration of ARCore with modern Android development practices. The use of design patterns (Composite for rendering), proper lifecycle management, and asynchronous processing creates a robust and maintainable AR experience. 
+
+The architecture supports future extensibility through its modular design, comprehensive error handling, and clean separation of concerns between AR rendering, ML processing, and game logic.
+
 ---
 
 # 4. Testing Plan
