@@ -703,12 +703,11 @@ app/src/main/assets/
     ├── wood/base.obj + texture_diffuse.png
     └── water/base.obj + texture_diffuse.png
 ```
-**manufacturing 3d objects**
-<img width="1506" height="903" alt="blender" src="https://github.com/user-attachments/assets/ee956e92-8698-4294-bd55-670e29cc79e8" />
+**manufacturing 3d objects** 
+<img width="753" height="451" alt="blender" src="https://github.com/user-attachments/assets/ee956e92-8698-4294-bd55-670e29cc79e8" />
 
-**texture_diffuse.png example**
+**texture_diffuse.png example**  
 <img width="423" height="424" alt="image" src="https://github.com/user-attachments/assets/0307ac3b-0b5a-4fc2-a4d9-e01d2968dc77" />
-
 
 ---
 
