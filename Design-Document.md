@@ -3,281 +3,561 @@
 ### Table of Contents
 
 - [1. Document Revision History](#1-document-revision-history)
-- [2. Project Abstract](#2-project-abstract)
-- [3. Customer](#3-customer)
-- [4. Competitive Landscape](#4-competitive-landscape)
-- [5. Functional Requirements](#5-functional-requirements)
-  - [5.1 User Stories](#51-user-stories)
-- [6. Non-functional Requirements](#6-non-functional-requirements)
-- [7. User Interface Requirements](#7-user-interface-requirements)
-  - [7.1 Workflow](#71-workflow)
-  - [7.2 Views](#72-views)
+- [2. System Design](#2-system-design)
 
-## 1. Document Revision History
+  - [2.1 System Architecture](#21-system-architecture)
 
-| Version | Date       | Description     |
-| ------- | ---------- | --------------- |
-| Rev 1.0 | 2025-09-25 | Initial version |
-| Rev 1.1 | 2025-10-01 | Draft           |
-| Rev 2.0 | 2025-10-19 | Concept Modified|
-| Rev 3.0 | 2025-11-02 | Concretize |
+    - [2.1.1 High-Level Architecture](#211-high-level-architecture)
+    - [2.1.2 Object Detection and AR Pipeline](#212-object-detection-and-ar-pipeline)
+
+  - [2.2 Class Diagrams and Data Models](#22-class-diagrams-and-data-models)
+    - [2.2.1 Android Class Diagram](#221-android-class-diagram)
+    - [2.2.2 Backend Class Diagram](#222-backend-class-diagram)
+    - [2.2.3 DB Model](#223-db-model)
+
+- [3. Testing Plan](#3-testing-plan)
+  - [3.1 Client Unit & Integration Testing](#31-client-unit-&-integration-testing)
+  - [3.2 Server Testing](#32-server-testing)
+  - [3.3 Acceptance Testing](#33-acceptance-testing)
+
+# 1. Document Revision History
+
+| Version | Date       | Description              |
+| ------- | ---------- | ------------------------ |
+| Rev 1.0 | 2025-09-25 | Initial version          |
+| Rev 1.1 | 2025-10-03 | Draft                    |
+| Rev 1.2 | 2025-10-05 | Added Testing Plan       |
+| Rev 2.0 | 2025-10-19 | Modify the Concepts      |
+| Rev 3.0 | 2025-11-02 | Concretize               |
 | Rev 4.0 | 2025-11-16 | Added Usability Feature  |
-| Rev 5.0 | 2025-11-27 | Updated NFRs and user stories to match current implementation |
+| Rev 5.0 | 2025-11-27 | Comprehensive codebase sync - Updated class diagrams, AR/VLM pipeline, testing plan |
 
-## 2. Project Abstract
+# 2. System Design
 
-As of 2024, the Korean Saju (fortune-telling) market has grown to a scale of 1.4 to 3 trillion KRW. Platforms like Jeomsin have surpassed 15 million cumulative downloads and 1.64 million monthly active users (MAU). This reflects a growing interest among younger generations, especially Gen Z, who seek answers about their uncertain futures through fortune-telling. However, traditional Saju analysis remains inaccessible, relying on complex Chinese characters and abstract concepts that fail to provide practical advice.
+## 2.1 System Architecture
 
-Fortuna bridges this gap by reinterpreting Saju through engaging daily interactions and offering methods to improve one's fortune(개운) on a more micro-level. Users identify which of the 16 daily-changing attributes they lack and undertake AI-generated missions tailored to them. By completing these missions, they engage in an AR interaction to collect the "Chakra" for that attribute, thereby replenishing what they are missing. Through AR overlays and interactive elements, users capture snapshots of moments where they gathered the needed energy, transforming this process from mere data collection into an enjoyable experience. This approach encourages consistent user engagement while enabling a richer, more everyday, and participatory way to supplement one's fortune.
+### 2.1.1 High-Level Architecture
+![High-Level Architecture](https://github.com/user-attachments/assets/40b15757-ade2-4a77-966b-6df9bf90e6b1)
+Our project follows a client-server architecture with an Android client, Django REST backend, and external services. The Android client is built using Kotlin with **Google ARCore** for AR interactions and **Retrofit** for HTTP communication. The backend uses Django REST Framework with Python, handling fortune calculation, Saju analysis, and AI-powered content generation via OpenAI API. PostgreSQL (AWS RDS) serves as the main database, AWS S3 (MinIO compatible) for image storage, and ThreadPoolExecutor for async task processing. Authentication is managed through Google OAuth2 with JWT tokens (SimpleJWT).
 
-Fortuna applies Object Detection technology to reinterpret traditional Saju concepts like 'Ohaeng' (the Five Elements, 오행) and 'Sipsin' (the Ten Gods, 십신) in a modern context. As a result, users not only receive clear, personalized guidance that connects ancient wisdom with their modern lifestyles but are also motivated to start with a sense of enjoyment by completing missions, especially when life feels challenging.
+### 2.1.2 Object Detection and AR Pipeline
 
-Fortuna functions as a "daily companion," transforming traditional fortune-telling into an interactive tool that can be applied to life in a modern, micro, and everyday manner.
+Our application integrates a sophisticated on-device Vision-Language Model (VLM) with an AR rendering pipeline to create an interactive experience. This process is divided into two main stages: (1) the preparation and deployment of the VLM onto the Android device, and (2) the real-time pipeline that uses this model to detect objects and render 3D assets in AR.
 
-## 3. Customer
+<img width="1612" height="865" alt="vlm_ar_pipeline_1" src="https://github.com/user-attachments/assets/fcb64f18-35d3-4fc9-bccd-e42407b02034" />
+<img width="1150" height="853" alt="vlm_ar_pipeline_2" src="https://github.com/user-attachments/assets/9f631883-d193-4ff3-bb99-5d370660413a" />
 
-Our target customers are GenZ users who check their daily fortune but often find traditional Saju difficult to use.
 
-**Primary customer segments include:**
+#### 1. On-Device VLM Preparation and Deployment
 
-- **Existing fortune app users**: Users who regularly check apps like Jeomsin but struggle to apply generic fortune readings (e.g., "today's lucky color: blue") to their actual daily decisions and routines
-- **Casual fortune enthusiasts**: Users curious about Saju but intimidated by complex terminology and traditional interfaces
-- **People feel helpless because they just check their fortunes and think they can't improve it**
+To run the VLM efficiently on-device, a specific fine-tuning and compilation process is used, as illustrated in the "Inside Your phone" diagram.
 
-Complex Chinese characters and vague explanations make it hard for them to connect daily fortune to their real life. Fortuna helps them design their daily routine more easily with clear, personalized guidance based on Korean Saju principles. Moreover, Fortuna provides opportunities for changing one's today fortune with AR element finding games.
+**Model Fine-Tuning:**
+* **Baseline Model:** We start with a baseline VLM (`SmolVLM2-500M-Video-Instruct`) sourced from Hugging Face.
+* **Custom Dataset:** A self-made instruction-tuning dataset is constructed using the COCO dataset and GPT-4o to generate relevant labels and instructions for Five Elements classification.
+* **Tuning:** The baseline model is fine-tuned using PyTorch with LoRA (Low-Rank Adaptation). This process, tracked via Weights & Biases (W&B), creates our specialized, element-classification VLM.
 
-## 4. Competitive Landscape
+**On-Device Deployment:**
+* **Core Model:** The fine-tuned model (`smolvlm_element_descriptive_q8.gguf`, 436.8MB, Q8 quantization) runs via **llama.cpp**, a high-performance C++ implementation.
+* **Vision Encoder:** Multimodal projector (`mmproj-SmolVLM2-500M-Video-Instruct-Q8_0.gguf`, 108.8MB) handles image embedding.
+* **Compilation:** The **Android NDK** (Native Development Kit) compiles the C++ code into a native shared library (`libllama.so`) optimized for the **ARM64** architecture.
+* **JNI Bridge:** A **Java Native Interface (JNI)** wrapper (`LLamaAndroid.kt`) is created to bridge the gap, allowing the native library to be called from Kotlin/Java code.
+* **Image Optimization:** Images are downscaled to 64px on shorter side (16x faster than 256px) before VLM inference.
+* **Streaming Inference:** Token generation uses Kotlin Flow for real-time streaming results.
 
-![Competitive Landscape](./requirements-and-specifications/competitive_landscape.png)
+#### 2. Runtime Detection and AR Rendering
 
-Compared to existing Saju services, Fortuna differentiates itself by combining accessibility, depth, and micro-level solutions to bring users peace of mind. 'Jeomsin' offers short, category-based fortunes such as business, love, or study luck, which are easy to read but overly simplistic. It often stops at generic advice, like suggesting a color for the day, or provides feedback in overly macroscopic and ambiguous sentences such as, "Don't take the easy route by following the trend; find your own unique item." Posteller, on the other hand, provides detailed interpretations rooted in the Manse Calendar, but its explanations rely heavily on technical Saju concepts that are difficult for most users to understand, and it lacks everyday guidance. Similarly, Shinhan Life delivers category-based fortunes across yearly, monthly, and daily scopes, but its content remains generalized, simple to consume, and non-actionable.
+Once the VLM is loaded, the "Inside Your phone 2" diagram illustrates the real-time operational flow that combines ML, VLM, and AR.
 
-Fortuna, while rooted in traditional Saju principles, provides personalized, data-driven daily guides and serves as a participatory fortune guide through "Chakra-collecting" actions using AR technology. As a game-like application, Fortuna allows users to supplement areas of deficient luck through AR interactions that make complex Saju concepts directly actionable, transforming fortune-telling from a passive act of 'reading' into an active 'daily practice.'
+1.  **2D Object Detection (Configurable):** The system uses a **Factory Pattern** (`ConfigurableDetectorFactory`) to switch between ML Kit (fast bounding box detection with custom TFLite model `model_metadata.tflite`) and VLM-based detection at runtime.
+2.  **VLM Classification (SmolVLM):** The `VLMObjectDetector` crops a center circle (30%-100% configurable) from the camera frame and feeds it to `SmolVLMManager`. The VLM classifies objects into Five Elements (fire, water, wood, metal, earth) with the prompt: "Classify this image into one of these elements: water, land, fire, wood, metal."
+3.  **Element Mapping:** `ElementMapper` uses multi-strategy matching (direct VLM match → class.txt lookup → fuzzy match → partial word match) to map detection labels to Element enums with Korean names (火/水/木/金/土), colors, and hanja characters.
+4.  **3D Spatial Anchoring (ARCore):** **ARCore** creates anchors at the detected object's position using camera frame coordinates and configurable distance (default 1.5m).
+5.  **3D Model Rendering (Composite Pattern):** The rendering pipeline uses **Composite Design Pattern** (`RenderComponent` → `CompositeRenderer` → `ObjectRendererComponent`) to manage layered rendering. **OpenGL ES 3.0** renders element-specific 3D models with textures and animations (jumping/rotating) via `ObjectRender`. Distance-based scaling ensures readability at various depths.
 
-## 5. Functional Requirements
+---
 
-### 5.1 User Stories
+## 2.2. Class Diagrams and Data Models
 
-#### 5.1.1 New User Social Account Sign-up
+### 2.2.1 Android Class Diagram
 
-**User Story**
-As an unregistered user, I want to link my social network service account, enter my birth date and time, pick my sex, and select calendar type (solar/lunar), so that my signup is completed.
+The following class diagram depicts the comprehensive Android architecture organized into distinct functional layers following MVVM (Model-View-ViewModel) pattern and clean architecture principles. The architecture is structured into multiple specialized components across **85 source files (70 Kotlin, 15 Java)**:
 
-**User Acceptance Criteria 1**
+**Activities** (3 Application entry points)
 
-`Scenario` Successful New Sign-up
-`Given` an unregistered user is on the app's launch screen.
-`When` they tap a social login button, successfully authenticate with the social account, and are redirected to the additional information screen.
-`And` they enter a valid birth date and time, select a sex, and choose calendar type (solar/lunar).
-`And` they tap the 'Complete Sign-up' button.
-`Then` the user's app account should be created and linked to their social account.
-`And` they should be logged into the app and navigated to the main screen.
+- `MainActivity`: Primary entry point hosting main UI fragments via bottom navigation (Home, Guide, AR, Atom, Profile tabs), manages token validation, Google Sign-In client, ARCore session lifecycle, permission requests, and logout functionality
+- `AuthContainerActivity`: Dedicated authentication flow container managing `SignInFragment` and `ProfileInputFragment` navigation
+- `IntroActivity`: Onboarding screen for first-time users displaying intro pages via `ViewPager2` with dot indicators using `IntroPagerAdapter`
 
-#### 5.1.2 Existing User Social Login and Auto-Login
+**Auth & Onboarding Fragments** (Authentication and user management)
 
-**User Story**
-As a registered user, I want to authenticate against my social network service account which is linked to the app, so that I can easily log in. Optionally, the app provides auto-login.
+- `SignInFragment`: Handles Google OAuth sign-in flow with token exchange, backend verification, and profile status checking
+- `ProfileInputFragment`: Multi-step form for capturing user birth date (solar/lunar), time (십이시), gender, and nickname during signup
+- `ProfileEditFragment`: Full-form profile modification (birth date, gender, calendar type, time units)
+- `TutorialOverlayFragment`: Pokemon-style dialogue tutorial overlay with spotlight effect explaining app mechanics and AR element collection
 
-**User Acceptance Criteria 1**
+**Main UI Fragments** (Core functionality - 9 fragments)
 
-`Scenario` Successful Login with a Linked Social Account
-`Given` a registered user with a linked social account is logged out.
-`When` they tap the corresponding social login button on the login screen.
-`And` they successfully authenticate with the social network service.
-`Then` they should be logged into the app and navigated to the main screen.
+- `HomeFragment`: Home tab - displays today's fortune summary and loading state via `FortuneViewModel`
+- `TodayFortuneFragment`: Complete daily fortune display with Saju Palza (Four Pillars), animated fortune cards with TTS integration, fortune image URL, and tutorial triggers
+- `DetailAnalysisFragment`: Comprehensive Saju analysis view showing user's Four Pillars breakdown with elemental readings
+- `SajuGuideFragment`: Educational guide about the Saju system using `ViewPager2` with dot indicators
+- `SettingsFragment`: Application settings and preferences management
 
-**User Acceptance Criteria 2**
+**AR & Collection Fragments** (Augmented Reality gameplay)
 
-`Scenario` Successful Auto-Login
-`Given` a user has previously logged in and has not explicitly logged out.
-`When` they completely close and then reopen the app.
-`Then` they should be automatically logged in without any login procedures.
-`And` they should be taken directly to the app's main screen.
+- `ARFragment`: Core AR camera experience with configurable object detection pipeline (VLM/MLKit), press-and-hold scan with size selection (30%-100%), 3D element sphere rendering, VLM-powered classification with async callbacks, element collection logic with sound effects, and `BoundingBoxOverlayView` for visual feedback
+- `AtomFragment`: Calendar view displaying monthly element collection progress with completion tracking, day-by-day visualization, and monthly summarization table
 
-**User Acceptance Criteria 3**
+**User Profile Fragments**
 
-`Scenario` Auto-Login Fails After Explicit Logout
-`Given` a user had previously logged in.
-`When` they explicitly tap the 'Logout' button within the app.
-`And` they subsequently close and reopen the app.
-`Then` they should not be automatically logged in.
-`And` they should be presented with the login screen.
+- `ProfileFragment`: User profile display showing nickname, birth info (Saju details), accumulated Chakra collection statistics, with edit, logout, and account deletion functionality
+- `ProfileEditDialogFragment`: Modal dialog for quick profile editing operations
 
-#### 5.1.3 View Daily Fortune and Participate in Element Collection Missions
+**Dialog Fragments**
 
-**User Story**
-As a registered user, I want to check today's deficient energy based on my Saju (Four Pillars of Destiny) and collect Five Elements (Fire, Water, Wood, Metal, Earth) to replenish that energy.
+- `ElementHistoryDialogFragment`: Dialog displaying element-specific collection history with `ElementHistoryAdapter`
 
-**User Acceptance Criteria 1**
+**ViewModels** (State management and business logic)
 
-`Scenario` User receives appropriate mission when accessing AR camera based on fortune information
-`Given` a user is viewing their surroundings through the AR camera lens.
-`When` they press and hold the scan button (0.3s-3s for size selection).
-`And` the `VLMObjectDetector` crops the center circle (configurable 30%-100%) and sends it to `SmolVLMManager`.
-`And` the VLM classifies the object into one of the Five Elements (fire, water, wood, metal, earth).
-`Then` a 3D element sphere with the correct texture and animations (jumping/rotating) should be rendered via `ObjectRender`.
-`And` when the user taps the sphere to collect it, a photo should be captured and uploaded to S3 via presigned URL.
-`And` the collection should be recorded via the `/api/chakra/collect/` endpoint.
+- `FortuneViewModel`: Manages fortune data fetching, loading states, error handling using `LiveData` and coroutines; shared across `HomeFragment` and `TodayFortuneFragment`
 
-**User Acceptance Criteria 2**
+**API Layer** (Network communication)
 
-`Scenario` User views daily fortune with Saju analysis
-`Given` a logged-in user navigates to the fortune screen (Home tab or TodayFortuneFragment).
-`When` the `FortuneViewModel` loads fortune data from `/api/fortune/today/`.
-`Then` the user should see their Four Pillars (사주팔자) displayed via `SajuPaljaView` or `TodaySajuPaljaView` with element colors.
-`And` they should see fortune score (entropy-based 0-100), deficient elements, and daily guidance.
-`And` the AI-generated fortune image should be displayed via `FortuneCardView`.
-`And` they should be able to listen to the fortune via `FortuneTtsManager` (Android native or OpenAI Realtime).
-
-#### 5.1.4 Element Collection Image Management
-
-**User Story**
-As a user who has collected elements, I want to review my collection history and the photos captured during element collection.
-
-**User Acceptance Criteria 1**
-
-`Scenario` Photos are uploaded when user collects elements
-`Given` a user has collected an element through AR interaction (tapping sphere).
-`When` the element collection occurs.
-`Then` `S3UploadService` should request a presigned URL via `/api/chakra/upload-url/`.
-`And` the photo should be uploaded directly to S3/MinIO with multi-format support (JPEG, PNG, WebP).
-`And` `PendingCollectionManager` should persist the collection in SharedPreferences until upload succeeds.
-`And` the collection record should be saved via `/api/chakra/collect/` with the photo reference.
-
-**User Acceptance Criteria 2**
-
-`Scenario` User views monthly collection history
-`Given` a user navigates to the Atom tab (`AtomFragment`).
-`When` the monthly history is loaded via `/api/chakra/monthly-history/`.
-`Then` the user should see a calendar grid via `CalendarAdapter` with daily collection progress indicators (checkmarks, element dots).
-`And` they should be able to view element-specific collection history via `ElementHistoryDialogFragment` with `ElementHistoryAdapter`.
-`And` monthly summarization table should display completion statistics.
-`And` daily completion status should be displayed when all needed elements were collected.
+- `RetrofitClient`: Singleton managing Retrofit HTTP client with `HttpLoggingInterceptor` and `AuthInterceptor` configuration
+- `ApiService`: Defines RESTful API endpoints for authentication, profile operations, fortune retrieval, element collection, image upload, and history queries
+- `AuthInterceptor`: Intercepts requests to inject JWT Bearer tokens and handles 401 responses with automatic token refresh via `SharedPreferences`
 
-#### 5.1.5 Daily Mission Creation Notifications
+**Services** (Background operations)
 
-**User Story**
-As a registered user, I want to check the energy I need for today and receive notifications that remind me to collect my daily elements.
-
-**User Acceptance Criteria 1**
-
-`Scenario` Daily fortune balance score is calculated and missions are generated when date changes
-`Given` a new day has started (batch job runs at 10 PM via `generate_daily_fortunes` command).
-`When` `FortuneService.calculate_fortune_balance()` computes entropy score across 16 elements (user Saju + date Saju + Daewoon).
-`Then` `FortuneResult` should be created with status='pending', then async generation via ThreadPoolExecutor updates to 'completed'.
-`And` the needed element for collection should be available via `/api/chakra/needed-element/`.
-`And` users can be notified via FCM push notification.
-
-**User Acceptance Criteria 2**
-
-`Scenario` User receives scheduled daily notifications
-`Given` a user has the app installed with notification permissions granted.
-`When` the scheduled notification time arrives (configured via AlarmManager with `NotificationReceiver`).
-`Then` `FortunaFirebaseMessagingService` should create notification channel and display reminder.
-`And` tapping the notification should navigate to the fortune screen.
-
-#### 5.1.6 First-Time User Tutorial
-
-**User Story**
-As a new user, I want to understand how to use the app through an interactive tutorial, so that I can effectively collect elements and understand the Saju system.
-
-**User Acceptance Criteria 1**
-
-`Scenario` User completes onboarding introduction
-`Given` a user launches the app for the first time via `IntroActivity`.
-`When` they view the intro screens.
-`Then` they should see a series of tutorial pages (5 pages) explaining the app concept via ViewPager2 with `IntroPagerAdapter`.
-`And` dot indicators should show progress through the pages.
-`And` they should be able to swipe through the pages and proceed to login via `AuthContainerActivity`.
-
-**User Acceptance Criteria 2**
-
-`Scenario` User receives in-app tutorial overlay
-`Given` a user navigates to the AR element collection feature via `ARFragment`.
-`When` they access the AR camera for the first time or request tutorial replay from `TodayFortuneFragment`.
-`Then` `TutorialOverlayFragment` should appear with Pokemon-style dialogue overlay.
-`And` `SpotlightOverlayView` should highlight specific UI elements.
-`And` the tutorial should explain press-and-hold scan, element detection, sphere collection mechanics, and daily mission objectives.
-
-#### 5.1.7 User Profile Management
-
-**User Story**
-As a registered user, I want to view and edit my profile information including birth data, so that I can keep my Saju calculations accurate.
-
-**User Acceptance Criteria 1**
-
-`Scenario` User views their profile
-`Given` a logged-in user navigates to the Profile tab (`ProfileFragment`).
-`When` the profile data is loaded via `/api/user/profile/` GET.
-`Then` they should see their nickname, birth date (solar/lunar), time (십이시), gender, and Four Pillars (간지).
-`And` accumulated Chakra collection statistics (목·화·토·금·수) should be displayed.
-`And` they should have options to edit profile, logout, or delete account (soft delete).
-
-**User Acceptance Criteria 2**
-
-`Scenario` User edits their profile
-`Given` a user is on the profile screen.
-`When` they tap the edit button and open `ProfileEditFragment` or `ProfileEditDialogFragment`.
-`And` they modify their birth information (date, calendar type, time units, gender).
-`And` they save the changes via `/api/user/profile/` PATCH.
-`Then` `UserProfileUpdateSerializer` should validate the input (nickname 2-20 chars, uniqueness).
-`And` `set_birth_date_and_calculate_saju()` should recalculate Four Pillars with calendar conversion.
-`And` existing `FortuneResult` entries should be invalidated on Saju changes.
-`And` their daily fortune calculations should reflect the new birth data.
-
-## 6. Non-functional Requirements
-
-|     | Requirement                   | Domain                           | Description                                                                                                                                                                                                                                                                                                                                                                        |
-| --- | ----------------------------- | -------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 1 | Daily Fortune Calculation | AI Processing | Daily fortune and deficient energy analysis must be calculated based on the user's Saju (Four Pillars of Destiny). The system uses ThreadPoolExecutor (max 5 workers) for async generation with status tracking ('pending'→'processing'→'completed'). Fortune balance uses entropy scoring (0-100) across 16 elements including Daewoon. Batch pre-generation via `generate_daily_fortunes` management command scheduled at 10 PM. |
-| 2 | Real-time Object Detection | AR & AI Processing | Object detection uses a Factory Pattern (`ConfigurableDetectorFactory`) allowing runtime switching between ML Kit (fast bounding box) and VLM (element classification). VLM-based classification runs asynchronously with immediate bounding box display and callback-based label updates. Press-and-hold scan with configurable crop ratio (30%-100%). |
-| 3 | Security & Privacy | Authentication & Data Protection | Implement secure social login with Google OAuth 2.0 via `google.oauth2.id_token` verification. JWT tokens (SimpleJWT) with 1-hour access and 180-day refresh lifetime, automatic token refresh via AuthInterceptor on 401 responses. Soft delete for user accounts with re-registration support. S3/MinIO presigned URLs (5-minute expiration) for secure direct uploads. |
-| 4 | AR Performance | Augmented Reality | AR interface uses Composite Design Pattern for layered rendering (background → point cloud → objects). 3D element spheres render with jumping (0.05m height) and rotating (90°/s) animations. Distance-based scaling (reference 1.5m, min scale 0.08) ensures readability. OpenGL ES 3.0 with custom vertex/fragment shaders for textured element models. |
-| 5 | On-device VLM Performance | VLM Optimization | SmolVLM2 (`smolvlm_element_descriptive_q8.gguf` 436.8MB + mmproj 108.8MB, Q8 quantization) running via llama.cpp with JNI bindings. Image downscaling to 64px (16x speedup vs 256px). Kotlin Flow for streaming token generation. Multi-strategy element mapping: direct VLM match → class.txt lookup → fuzzy matching → partial word matching. |
-| 6 | Push Notification Reliability | User Engagement | FCM integration via `FortunaFirebaseMessagingService` with notification channel creation. Local notifications scheduled via AlarmManager with `NotificationReceiver` BroadcastReceiver. Topic subscriptions for broadcast notifications. |
-| 7 | Text-to-Speech Quality | Audio Processing | TTS via `TtsAdapter` abstraction supporting Android native (`AndroidTtsAdapter` with Korean language, customizable pitch/speed) and OpenAI Realtime API (`OpenAiRealtimeTtsAdapter`). `FortuneTtsManager` enforces single-active-text to prevent audio overlap with visual feedback (glow effects). |
-| 8 | Data Persistence | Offline Support | `PendingCollectionManager` persists pending element collections in SharedPreferences for session recovery. `S3UploadService` handles async uploads with multi-format support (JPEG, PNG, WebP) and presigned URL flow. FortuneResult caching prevents repeated AI API calls. |
-| 9 | Fortune Image Generation | AI Visualization | DALL-E integration for fortune visualization via `generate_fortune_image_with_ai()`. Character file upload caching via OpenAI Files API. Images stored in FortuneResult `fortune_image` field (`fortunes/%Y/%m/%d/`). |
-| 10 | Test Coverage | Quality Assurance | Android: 80%+ coverage via JaCoCo (36 unit tests, 32 instrumented tests). Backend: 89% coverage via coverage.py (13 test files). CI/CD via GitHub Actions (`python-tests.yml`). External VLM validation via Weights & Biases reports. |
-
-
-## 7. User Interface Requirements
-
-### 7.1 First Access Screen: Sign Up Page
-
-![First Access Screen](./requirements-and-specifications/ProfileEditingView.jpeg)
-
-Initial login screen with Google social login option and onboarding flow (4 steps) for collecting user's birth date, time, gender, and nickname.
-
-### 7.2 Main Screen 1 - Home Tab (Today's Fortune)
-
-![main-tab-1](https://github.com/user-attachments/assets/7d9cbcf0-51ab-42ef-90ac-97ed992cf563)
-
-Main screen displaying detailed analysis about today's fortune and user's expected behavior for 개운. This page provides a reason of the today's fortune and lacking elements.
-Also, use can experience informative 'Game Tutorial' for AR Game.
-
-### 7.3 Main Screen 2 - Guide Tab (Saju Explanation)
-
-![main-tab-2](https://github.com/user-attachments/assets/1aed80c2-5d24-4c91-9b0c-c6baf6416728)
-
-This tab gives concise explanation about Saju. Even an user who is not familiar with Saju Concept can understand what is 'saju' and 'today's fortune' and why they have to actively '개운 AR Game'
-
-Main screen displaying today's fortune analysis and deficient energy information. Shows current date/time, fortune balance score, and the specific Chakras the user needs to collect. Includes a camera button to start AR Chakra collection missions.
-
-### 7.4 Main Screen 3: AR Game Tab (Chakra Collection Game) 
-
-![main-tab-3](https://github.com/user-attachments/assets/b830a069-65cb-4276-91e5-2e2233ac0120)
-
-AR camera interface with real-time object detection. When an appropriate object matching the user's deficient Chakra is detected, a 3D Chakra object (e.g., "물 원소" - water Chakra) appears as an AR overlay on the detected object. Users can interact with the 3D Chakra to collect it, and when user successes the mission, user obtains that element. User can view gained elements so far in his profile.
-
-### 7.4 Main Screen 4: History Tab (Monthly Chakra Collection History) 
-
-![main-tab-4](https://github.com/user-attachments/assets/5d2d727c-ca1b-488e-9ab5-9bd1b71f89ec)
-
-User can get information about their Chakra Collection History by month. This view uses calender UI to give more visualized experience about their collection history. User also can get information by 'Monthly Summarization Table' below calender.
-
-### 7.5 Main Screen 5: Profile Tab
-
-![main-tab-5](https://github.com/user-attachments/assets/8040bf1b-e8d2-4b07-9197-2188a988f735)
-
-User profile showing nickname, birth information (Saju details), and accumulated Chakra collection statistics (목·화·토·금·수). Displays historical data of collected Chakras over time, achievement badges for mission completion, and settings options.
+- `FortunaFirebaseMessagingService`: Handles incoming FCM push notifications, creates notification channels, and displays system notifications
+- `S3UploadService`: Manages asynchronous photo uploads to AWS S3 via presigned URLs with retry logic and multi-format support (JPEG, PNG, WebP)
+- `NotificationManager` (Custom): Manages FCM token generation, topic subscriptions, scheduled local notifications via `AlarmManager`, and `NotificationReceiver` BroadcastReceiver
+
+**Data Models** (30+ Response and request DTOs)
+
+**Authentication Models:**
+- `LoginRequest`, `LoginResponse`, `RefreshTokenRequest`, `RefreshTokenResponse`, `LogoutRequest`, `LogoutResponse`
+
+**User Models:**
+- `UserProfile` (complete profile with Saju birth data, ganji pillars, timestamps), `UpdateProfileRequest`, `UpdateProfileResponse`, `User`
+
+**Fortune Models:**
+- `TodayFortuneResponse`, `TodayFortuneData`, `TodayFortune` (with fortune image URL), `FortuneResponse`, `FortuneData`, `Fortune`, `DailyGuidance` (best time, key advice, lucky colors/directions), `ChakraReading` (element reading with strength score), `FortuneScore` (entropy score and element distribution), `ElementPillar`, `StemBranchDetail` (Korean name, element, color, yin-yang, animal), `ElementDistribution`
+
+**Element Collection Models:**
+- `NeededElementResponse`, `NeededElementData`, `CollectElementRequest`, `CollectElementResponse`, `CollectionStatusResponse`, `CollectionStatusData`, `CollectionStatus`, `CollectionItem`, `CollectedElements`
+
+**History Models:**
+- `TodayProgressResponse`, `TodayProgressData`, `MonthlyHistoryResponse`, `MonthlyHistoryData`, `DayData`, `SummaryData`, `ElementHistoryResponse`, `ElementHistoryData`, `ElementHistoryDay`
+
+**Upload Models:**
+- `UploadUrlData` (presigned S3 URL details), `UploadResponse`, `UploadData`, `ImageResponse`, `ImageData`, `ImageItem`
+
+**Server Response Wrapper:**
+- `ServerResponse<T>` - Abstract base class for wrapped API responses
+
+**UI Components** (Reusable views and adapters)
+
+**Custom Views:**
+- `FortuneCardView`: Custom `CardView` displaying daily fortune with TTS playback (Android native or OpenAI Realtime), element balance visualization, chakra readings, and toggleable detail mode
+- `SajuPaljaView`: Renders Four Pillars of Destiny in 2x2 grid with hanja characters and element-specific colors
+- `TodaySajuPaljaView`: Extended saju view with 2x4 table for daily fortune pillars (대운/세운/월운/일운)
+- `SimpleMascotView`: Animated mascot character display for UI engagement
+- `BoundingBoxOverlayView`: Draws 2D bounding boxes over detected objects in AR view
+- `SpotlightOverlayView`: Circular spotlight effect for tutorial highlighting specific UI elements
+- `CustomToast`: Custom toast notification design with styling for error/success messages
+
+**Adapters:**
+- `IntroPagerAdapter`: `ViewPager2` adapter for 5 intro tutorial pages with animations
+- `HomePagerAdapter`: Fragment state adapter for home page sections
+- `HomeViewPagerAdapter`: Alternative ViewPager adapter for home fragments
+- `CalendarAdapter`: `GridLayout` adapter for monthly calendar display with element collection progress dots and completion checkmarks
+- `ElementHistoryAdapter`: `RecyclerView` adapter for element-specific collection history
+
+**Text-to-Speech (TTS) System**
+
+- `TtsAdapter`: Abstract interface for TTS implementations enabling provider swapping
+- `AndroidTtsAdapter`: Native Android `TextToSpeech` wrapper with customizable pitch/speed and Korean language support
+- `OpenAiRealtimeTtsAdapter`: OpenAI Realtime API integration for high-quality TTS streaming
+- `FortuneTtsManager`: Manages TTS playback state, view glow effects, single-active-text enforcement, and completion callbacks
+
+**AR & Rendering** (Augmented Reality - Composite Pattern)
+
+**Session Management:**
+- `ARSessionManager`: Interface abstraction for ARCore session lifecycle, permission handling, and session configuration
+- `ARCoreSessionLifecycleHelper`: Implementation handling ARCore session exceptions, configuration (autofocus, depth mode, camera resolution selection)
+
+**Rendering Components (Composite Design Pattern):**
+- `RenderComponent`: Abstract base class for rendering components (Composite pattern interface)
+- `CompositeRenderer`: Composite container managing multiple child renderer components with layered rendering
+- `BackgroundRendererComponent`: Renders camera background in AR scene (leaf node)
+- `ObjectRendererComponent`: Component wrapper for 3D object rendering (leaf node)
+- `PointCloudRendererComponent`: Renders ARCore point cloud for depth visualization (leaf node)
+- `RenderCompositeClient`: Client managing composite renderer creation and configuration
+
+**Core Rendering:**
+- `ARRenderer`: Main AR rendering coordinator implementing `SampleRender.Renderer`; manages object detection pipeline, anchor rendering, 3D animations, labeled AR objects, VLM classification callbacks, and bounding box overlay updates
+- `ARRenderingLogic`: Encapsulates AR rendering logic including pose transformations and animation state machines
+- `ObjectRender`: Renders 3D element-specific models (`rendered/{element}/base.obj` + `texture_diffuse.png`) with jumping/rotating animations (0.05m bounce height, 90°/s rotation); implements distance-based scaling (reference 1.5m, min scale 0.08)
+- `PointCloudRender`: Renders environmental ARCore point clouds
+- `LabelRender`: Text label rendering for element names above detected objects
+- `TextTextureCache`: Caches rendered text as OpenGL textures for performance optimization
+- `YuvToRgbConverter`: Converts ARCore camera frames from YUV420 to RGB for ML model input
+
+**Sample Render Library (Google AR):**
+- `SampleRender`: OpenGL ES 3.0 rendering engine managing shaders, meshes, textures, and frame rendering
+- `Shader`: GLSL shader compilation and uniform management
+- `Mesh`: 3D mesh vertex/index buffer management
+- `Texture`: Texture loading and OpenGL texture object management
+- `Framebuffer`: Off-screen rendering framebuffer
+- `GpuBuffer`: GPU buffer abstraction
+- `VertexBuffer`: Vertex buffer management
+- `IndexBuffer`: Index buffer management
+- `BackgroundRenderer`: Renders camera background in AR scenes
+- `GLError`: OpenGL error checking utility
+
+**AR Helpers:**
+- `DisplayRotationHelper`: Handles device rotation and display matrix transformations
+- `CameraPermissionHelper`: Camera permission request and checking
+- `FullScreenHelper`: Fullscreen mode management
+- `TrackingStateHelper`: ARCore tracking state handling
+- `SnackbarHelper`: Snackbar UI feedback helper
+
+**Vision-Language Model (VLM) Integration**
+
+- `SmolVLMManager`: Singleton managing SmolVLM2 vision-language model via `llama.cpp`; handles model loading from assets (`smolvlm_element_descriptive_q8.gguf` 436.8MB + `mmproj-SmolVLM2-500M-Video-Instruct-Q8_0.gguf` 108.8MB), image downscaling (64px target for 16x speedup), and streaming inference using `Kotlin Flow`
+- `LLamaAndroid`: Android wrapper for `llama.cpp` native library providing JNI bindings for model loading, image analysis, and text generation
+
+**ML Classification** (Object detection and element mapping - 8 files)
+
+**Detection Pipeline (Factory Pattern):**
+- `ObjectDetector`: Abstract base class for object detection implementing YUV→RGB conversion utility
+- `ObjectDetectorFactory`: Abstract factory for creating detector instances
+- `ConfigurableDetectorFactory`: Concrete factory allowing runtime detector selection and configuration (VLM vs MLKit)
+- `ObjectDetectorClient`: Wrapper managing multiple detector instances with result callbacks
+- `MLKitObjectDetector`: Fast bounding box detection using ML Kit's custom TFLite model (`model_metadata.tflite`); filters by object size constraints (10%-80% of image area)
+- `VLMObjectDetector`: Primary detector that crops center circle (30%-100% configurable via `setCropRatio()`), sends to SmolVLM for async classification with element prompt ("Classify into: water, land, fire, wood, metal"), returns immediately with bounding box while VLM processes asynchronously
+- `DetectedObjectResult`: Data class containing detection results (label, confidence, centerCoordinate, width, height)
+
+**Element Mapping (Multi-Strategy):**
+- `ElementMapper`: Maps detected labels to Chinese Five Elements (Fire, Metal, Earth, Wood, Water) using priority-based matching:
+  1. Direct VLM match (exact element names)
+  2. Direct class.txt lookup
+  3. Fuzzy substring matching
+  4. Partial word matching (O(n²) optimized)
+  - Includes color codes (#FF6347 Fire, #FFFFFF Metal, etc.), Korean names (불/금/흙/나무/물), hanja characters (火/金/土/木/水), and bidirectional API↔UI conversion
+
+**Utilities:**
+- `ImageUtils` (classification): Image rotation and transformation utilities for ML model input
+- `VertexUtils`: Coordinate rotation and transformation helpers for bounding box coordinates
+
+**Utility Components** (Helper classes and managers)
+
+- `PendingCollectionManager`: Manages pending element collections in `SharedPreferences` for session persistence; ensures collection data survives AR session closure
+- `CustomToast`: Enhanced toast notifications with consistent styling for error/success feedback
+- `ImageUtils` (common): Image manipulation utilities including rotation, scaling, and format conversion
+
+**Constants & Configuration** (2 files)
+
+- `AppColors`: Centralized color constants for Five Elements (wood/fire/earth/metal/water) and UI colors with helper methods for color conversion by name/stem/branch
+- `AppConstants`: Numeric and timing constants (collection targets, animation durations, permission codes, notification timing)
+
+---
+The diagram shows clear separation of concerns with dependencies flowing through ViewModels and service layers, maintaining loose coupling between UI and data layers. The architecture demonstrates:
+
+1.  **AR Pipeline Integration (Composite Pattern):** `ARFragment` → `ARRenderer` → `CompositeRenderer` → (`VLMObjectDetector` | `MLKitObjectDetector`) → `ElementMapper` → `ObjectRendererComponent` → `ObjectRender` → `SampleRender`
+2.  **Fortune Display Flow:** `FortuneViewModel` → `FortuneCardView` (with `FortuneTtsManager`, fortune image) → `TodaySajuPaljaView`
+3.  **Authentication Chain:** `SignInFragment` → `RetrofitClient` (with `AuthInterceptor`, auto token refresh) → `MainActivity`
+4.  **Collection System:** `ARFragment` (press-and-hold scan) → `VLMObjectDetector` (async classification) → `PendingCollectionManager` → `S3UploadService` → `Api.collectElement()`
+5.  **Notification Pipeline:** `FortunaFirebaseMessagingService` → `NotificationManager` → `NotificationReceiver` (`AlarmManager`)
+6.  **VLM Pipeline:** Camera Frame → `YuvToRgbConverter` → `VLMObjectDetector` (center crop) → `SmolVLMManager` (64px downscale) → Kotlin Flow streaming → `ElementMapper`
+
+The architecture supports testability, maintainability, and scalability through well-defined boundaries between presentation, domain, and data layers, with **85 total source files (70 Kotlin, 15 Java)** organized across 12 main packages.
+
+<img width="2021" height="1721" alt="android_class_diagram" src="https://github.com/user-attachments/assets/f73e8600-7a21-4433-9d3c-d50a93b7ddfc" />
+
+
+### 2.2.2 Backend Class Diagram
+
+The following class diagram illustrates the backend architecture built with Django REST Framework (Django 5.2.6+, DRF 3.16.1+), organized into distinct layers following clean architecture principles. The architecture is structured into five main layers with **67 Python source files**:
+
+**Models Layer** (Data/Database Entities)
+- **User** (user/models.py): Custom user model extending `AbstractUser` with email as identifier, Google OAuth fields (`google_id`), profile (`nickname`, `gender`, `profile_image`), Saju fields (`birth_date_solar`, `birth_date_lunar`, `solar_or_lunar`, `birth_time_units`, Four Pillars: `yearly_ganji`, `monthly_ganji`, `daily_ganji`, `hourly_ganji`), and `deleted_at` for soft delete support. Key methods: `saju()`, `set_birth_date_and_calculate_saju()`, `soft_delete()`, `update_profile_completeness_status()`.
+- **ChakraImage** (core/models.py): Stores uploaded photos with metadata (user FK, `chakra_type`, `date`, `timestamp`) and extracted EXIF data (`latitude`, `longitude`, `device_make`, `device_model`). Indexed on `[user, date]` and `[user, timestamp]`.
+- **FortuneResult** (core/models.py): Caches generated fortune predictions. Includes user FK, `for_date`, Gapja info (`gapja_code`, `gapja_name`, `gapja_element`), JSONFields for `fortune_data` (AI content) and `fortune_score` (entropy-based), `fortune_image` (AI-generated visualization), and `status` field ('pending'→'processing'→'completed'). Unique constraint on `['user', 'for_date']`.
+- **Custom Managers** (user/managers.py): `ActiveUserManager` (filters out soft-deleted users via `deleted_at__isnull=True`) and `UserManager` (handles user creation including `create_user_from_google_oauth()`).
+
+**Serializers Layer** (Data Transformation)
+- **Authentication Serializers**: `GoogleLoginSerializer` (handles Google OAuth ID token validation) and `UserProfileUpdateSerializer` (manages profile updates and Saju recalculation).
+- **Core Serializers** (core/serializers.py): A comprehensive set of serializers for Saju (Stem, Branch, Ganji), Fortune (FortuneScore, AIResponse, FortuneResult), Image (ChakraImage, PresignedURL), and various API Response models.
+
+**Services Layer** (Business Logic)
+- **FortuneService** (core/services/fortune.py, ~1017 lines): Core orchestration service. Key methods: `get_user_saju_info()`, `calculate_day_ganji()`, `calculate_fortune_balance()` (entropy-based scoring 0-100 across 16 elements), `analyze_saju_compatibility()`, `generate_fortune_with_ai()` (OpenAI structured output with Pydantic models), `generate_fortune_image_with_ai()` (DALL-E integration), `get_character_file_path()`, `_upload_character_file()` (OpenAI Files API with caching).
+- **ImageService** (core/services/image.py): Handles all photo upload and storage operations. Generates S3/MinIO presigned URLs for direct client uploads (5-minute expiration), extracts EXIF data (GPS, timestamp, device info), and saves image records. Configurable via `USE_S3` setting.
+- **DaewoonCalculator** (core/services/daewoon.py): Calculates Daewoon (大運, major life cycles) including `calculate_daewoon_direction()` (forward/backward based on gender and yearly yin-yang), `calculate_daewoon_starting_age()`, and `calculate_daewoon()` (current GanJi pillar). Uses `astronomy-engine` for solar term calculations.
+
+**Async Task Processing** (core/tasks.py)
+- **ThreadPoolExecutor** approach (not Celery): `FORTUNE_WORKER_POOL` with max 5 concurrent workers
+- Key functions: `schedule_fortune_generation()`, `generate_fortune_sync()`, `update_fortune_sync()`, `schedule_fortune_update()`
+- Status tracking via FortuneResult.status ('pending' → 'processing' → 'completed')
+
+**Views Layer** (API Endpoints)
+- **Authentication Views** (user/views.py): `GoogleAuthView` (POST for login/signup, issues JWT, handles re-registration after soft deletion), `CustomTokenRefreshView`, `CustomTokenVerifyView`, and `LogoutView` (blacklists refresh token).
+- **User Management Views** (user/views.py): `UserProfileView` (GET/PATCH for profile retrieval/updates, triggers Saju recalculation, invalidates existing fortune results on Saju changes, includes chakra collection status in GET) and `UserDeletionView` (DELETE for soft deletion).
+- **Core Business Views** (core/views.py):
+  - `ChakraImageViewSet`: RESTful endpoints for image management including: `presigned-url` (S3 upload URL), `collect` (record collection), `collection-status`, `needed-element`, `today-progress`, `monthly-history`, `element-focused-history`.
+  - `FortuneViewSet`: Handles fortune generation via `@action today` (GET), which retrieves from `FortuneResult` cache or triggers async generation via `schedule_fortune_generation()`.
+
+**Management Commands** (core/management/commands/)
+- `generate_daily_fortunes`: Pre-generate fortunes for all active users. Options: `--workers N`, `--dry-run`, `--user-id N`, `--date YYYY-MM-DD`. Typically scheduled for 10 PM daily.
+
+**Middleware** (core/middleware.py)
+- `TestAuthenticationMiddleware`: Supports `X-Test-User-Id` header for development/testing. Only active when `DEVELOPMENT_MODE=True` or `TESTING_MODE=True`.
+
+#### Key Architectural Patterns
+
+1.  **Layered Architecture**: Clear separation between Models, Serializers, Services, and Views with unidirectional dependency flow (Views → Serializers → Services → Models).
+2.  **Service Layer Pattern**: Business logic encapsulated in dedicated services (FortuneService, ImageService, DaewoonCalculator) ensuring separation of concerns.
+3.  **Soft Delete Pattern**: Users are soft-deleted via `deleted_at` timestamp with custom managers filtering deleted records. Re-registration allowed.
+4.  **Database Caching Pattern**: `FortuneResult` model acts as a cache to avoid repeated expensive AI API calls.
+5.  **Async Processing Pattern**: ThreadPoolExecutor (max 5 workers) for background fortune generation with status tracking.
+6.  **Domain-Driven Design**: Traditional Korean fortune concepts (Saju, GanJi, Five Elements, Daewoon, 60 Gapja cycle) modeled as domain value objects in `saju_concepts.py`.
+7.  **AI Integration**: OpenAI with structured output (Pydantic models) for consistent, type-safe AI fortune generation. DALL-E for fortune visualization.
+8.  **Direct-to-Cloud Upload**: S3/MinIO presigned URLs (5-min expiration) enable direct client uploads, reducing server load.
+9.  **Permission Abstraction**: `DevelopmentOrAuthenticated` permission class allows flexible auth behavior across environments.
+10. **Entropy-Based Scoring**: Fortune balance calculated using entropy scoring (0-100) across 16 elements from user's Saju, current date's Saju, and Daewoon.
+
+#### URL Routing Summary
+
+**Core URLs** (`/api/`):
+- `chakras/`, `fortunes/` - ViewSet routes
+- `chakra/upload-url/`, `chakra/collect/`, `chakra/collection-status/`, `chakra/needed-element/`, `chakra/today-progress/`, `chakra/monthly-history/`, `chakra/element-focused-history/`
+- `fortune/today/`
+
+**User URLs** (`/api/user/`):
+- `auth/google/`, `auth/refresh/`, `auth/verify/`, `auth/logout/`
+- `profile/`, `delete/`
+
+**Documentation** (`/api/`):
+- `schema/` (OpenAPI), `docs/` (Swagger UI), `redoc/` (ReDoc)
+
+<img width="482" height="605" alt="backend_class_diagram" src="https://github.com/user-attachments/assets/5955ba5a-8bd0-47a8-b0ff-7a09403de6be" />
+
+### 2.2.3 DB Model
+
+#### Complete Database Schema
+
+This diagram shows the complete database schema centered around the `fortuna_users` table with its relationships to Django authentication tables and core service tables. The database design follows Django's authentication framework while extending it with custom fields for Fortuna's Korean traditional fortune-telling (Saju) requirements.
+
+**fortuna_users** (Main user table)
+- **Authentication & Identity Fields**: id (bigint, PK), password (varchar128), username (varchar150, unique), email (varchar254, unique), google_id (varchar100, unique, nullable)
+- **User Profile Information**: first_name (varchar150), last_name (varchar150), nickname (varchar20, unique, nullable), profile_image (varchar500, nullable), gender (varchar1, nullable)
+- **Status Flags**: is_superuser (boolean), is_staff (boolean), is_active (boolean), is_profile_complete (boolean)
+- **Saju (Four Pillars) Calculation Data**:
+  - birth_date_solar (date, nullable) - Solar calendar birth date (used for Saju calculations)
+  - birth_date_lunar (date, nullable) - Lunar calendar birth date (converted from/to solar)
+  - solar_or_lunar (varchar10, nullable) - Calendar type user selected ('solar' or 'lunar')
+  - birth_time_units (varchar10, nullable) - Traditional Korean time units (십이시)
+- **Calculated Four Pillars (사주팔자)**: yearly_ganji (varchar2), monthly_ganji (varchar2), daily_ganji (varchar2), hourly_ganji (varchar2) - all nullable
+- **Timestamps**: date_joined, created_at, updated_at, last_login (all timestamp with time zone), deleted_at (timestamp with time zone, nullable) - supports soft delete
+
+**core_chakraimage** (Photo uploads with Five Elements metadata)
+- **Primary key**: id (bigint)
+- **Foreign Key**: user_id (bigint, FK to fortuna_users)
+- **Image Data**: image (varchar100, nullable), chakra_type (varchar50) - 'wood', 'fire', 'earth', 'metal', 'water'
+- **EXIF Metadata**: date (date), timestamp (timestamp w/ time zone), latitude (double precision, nullable), longitude (double precision, nullable), device_make (varchar100, nullable), device_model (varchar100, nullable)
+- **Timestamps**: created_at (timestamp w/ time zone, auto)
+
+**core_fortuneresult** (Generated fortune predictions cache)
+- **Primary key**: id (bigint)
+- **Foreign Key**: user_id (bigint, FK to fortuna_users)
+- **Date**: for_date (date) - Unique with user_id
+- **Gapja (60-year cycle) Information**: gapja_code (integer), gapja_name (varchar10), gapja_element (varchar5)
+- **Fortune Content (JSONB)**:
+  - fortune_data (jsonb) - AI-generated content (summary, balance_description, guidance)
+  - fortune_score (jsonb, nullable) - Entropy-based balance score and element distribution
+- **Fortune Image**: fortune_image (ImageField, nullable) - AI-generated visualization stored in `fortunes/%Y/%m/%d/`
+- **Status Tracking**: status (varchar20) - 'pending', 'processing', 'completed'
+- **Timestamps**: created_at, updated_at (timestamp w/ time zone, auto)
+
+**auth_group** (Django authentication groups)
+- **Primary key**: id (integer)
+- **Fields**: name (varchar150) - Group name
+
+**auth_permission** (Django permissions)
+- **Primary key**: id (integer)
+- **Fields**: name (varchar255), content_type_id (integer, FK), codename (varchar100)
+
+**fortuna_users_groups** (User-Group junction table)
+- **Primary key**: id (bigint)
+- **Foreign Keys**: user_id (bigint, FK to fortuna_users), group_id (integer, FK to auth_group)
+
+**fortuna_users_user_permissions** (User-Permission junction table)
+- **Primary key**: id (bigint)
+- **Foreign Keys**: user_id (bigint, FK to fortuna_users), permission_id (integer, FK to auth_permission)
+
+<img width="491" height="522" alt="db_simplified_erd" src="https://github.com/user-attachments/assets/b91b4baf-a2cb-4b2e-8880-49696ce9fc7a" />
+
+---
+
+# 3. Testing Plan
+
+## 3.1 Client Unit & Integration Testing
+
+### Framework & Tools
+
+- **JUnit 4** - Test runner and assertions
+- **Robolectric 4.14.1** - Android unit testing without emulator (SDK 34)
+- **AndroidX Test** - Android testing utilities
+- **Espresso** - UI testing framework
+- **MockK 1.13.12** - Kotlin-first mocking (unit + Android tests)
+- **Mockito 5.7.0** - Traditional Java mocking
+- **MockWebServer 4.12.0** - HTTP client testing
+- **Coroutines Test 1.7.3** - Async testing utilities
+- **Navigation Testing** - Fragment navigation testing (androidx.navigation:navigation-testing)
+- **Fragment Testing 1.6.2** - Fragment lifecycle testing
+- **Architecture Testing** - LiveData/ViewModel testing (androidx.arch.core:core-testing)
+
+### Test Statistics
+
+| Category | Files | Description |
+|----------|-------|-------------|
+| Unit Tests | 36 | JVM-based tests in `/src/test/` |
+| Instrumented Tests | 32 | Device/emulator tests in `/src/androidTest/` |
+| Total Test Files | 68 | Combined Android test coverage |
+
+### Coverage Goals
+
+- **Frontend**: 80%+ overall, excluding external VLM module (~545MB model files)
+
+
+### Frontend Testing Strategy
+
+1. Unit Tests (`/src/test/`) - **36 files**
+- **Framework**: Robolectric + MockK + JUnit 4
+- **Purpose**: Test individual components in isolation
+- **Scope**: API layer (ApiServiceTest, AuthInterceptorTest), Classification (MLKitObjectDetectorTest, ElementMapperTest), UI components (ARRendererTest, FortuneCardViewTest, etc.), Utilities (CameraPermissionHelperTest, PendingCollectionManagerTest)
+- **Mocking**: MockK for Kotlin-friendly mocking
+- **Environment**: JVM-based with Robolectric SDK 34 (no emulator required)
+
+2. Integration Tests (`/src/androidTest/`) - **32 files**
+- **Framework**: AndroidX Test + Espresso + MockK Android
+- **Purpose**: Test component interactions and Android-specific behavior
+- **Scope**: Activities (MainActivityNavigationTest), Fragments (all major fragments), VLM (SmolVLMManagerTest, SmolVLMPerformanceTest), AR (ARRendererSimpleIntegrationTest, ARSphereCollectionIntegrationTest), Services (NotificationManagerInstrumentedTest)
+- **Environment**: Real Android device/emulator
+
+3. End-to-End Manual Tests (`/src/androidTest/aaa_e2e/`)
+- **Framework**: Espresso + ARCore testing
+- **Purpose**: Test complete user workflows. AR view, Anchoring, and Rendering tasks are meaningful only in real camera preview with real objects, requiring manual testing for AR Rendering logic. Extracted AR logic is automatically tested by `ARRendererTest.kt` and `ARRenderingLogicTest.kt`
+- **Scope**: Full app scenarios, AR functionality
+- **Priority**: Runs first alphabetically
+- **Code**: `ARRendererE2ECoverageTest.kt`
+
+4. VLM Tests
+- **Framework**: External validation via web dashboard and performance reports
+- **Purpose**: Test on-device VLM (Object Detection & Labeling), which is difficult to cover with traditional unit or integration tests
+- **Scope**: Verification is split into two main areas:
+  - **Correctness Testing**: Verifies correct operation, detection, and labeling logic
+    - **Tool**: Independent web-based correctness test site
+    - **Report**: http://147.46.78.61:8002/
+  - **Performance Testing**: Verifies effectiveness, efficiency, and resource usage
+    - **Tool**: Weights & Biases (Wandb) test reports
+    - **Report**: https://api.wandb.ai/links/bspx/y8gmfs90
+
+### Testing Commands
+```bash
+./gradlew clean
+./gradlew :app:testDebugUnitTest :app:connectedDebugAndroidTest :app:jacocoFullReport
+open app/build/reports/index.html
+```
+
+### Coverage Reports
+- **Unit Test Coverage**: `jacocoTestReport` task
+- **Android Test Coverage**: `jacocoAndroidTestReport` task
+- **Combined Coverage**: `jacocoFullReport` task
+- **Output**: HTML, XML reports in `app/build/reports/`
+- **Exclusions**: R.class, BuildConfig, Tests, generated code, databinding, android framework
+
+### Results
+- Achieved 80% coverage
+<img width="1187" height="400" alt="image" src="https://github.com/user-attachments/assets/ce09d3e4-f697-48da-899c-bcc0528ac71e" />
+
+---
+
+## 3.2 Server Testing
+
+### Framework & Tools
+- **pytest 8.0.0+** with pytest-django and pytest-cov
+- **Django TestCase** - Standard Django testing
+- **unittest.mock / MagicMock** - Python mocking
+- **moto 5.1.14** - AWS S3 mocking for integration tests
+- **factory-boy 3.3.0+** - Test data generation
+- **coverage 7.0.0+** with django-coverage-plugin 3.1.1
+
+### Test Statistics
+
+| Category | Files | Location |
+|----------|-------|----------|
+| Core Tests | 11 | `core/tests/` |
+| User Tests | 2 | `user/tests/` |
+| Total | 13 | Combined backend coverage |
+
+### Coverage Goals
+- **Backend**: 80%+ overall (Model: 90%, Service: 85%, View: 75%)
+
+### Backend Testing Strategy
+
+CI/CD testing triggered by Github Pull Request (`python-tests.yml`)
+
+**Test Files:**
+- **Core Module** (11 files):
+  - `test_fortune_service.py` - FortuneService unit tests (GanJi calculations, Saju info, compatibility)
+  - `test_api_endpoints.py` - API endpoint tests (image uploads, fortune retrieval)
+  - `test_presigned_url.py`, `test_presigned_url_endpoints.py`, `test_presigned_url_e2e.py` - S3 presigned URL tests (mocked with moto)
+  - `test_saju_calculation.py` - Traditional Korean Saju calculation tests
+  - `test_fortune_balance.py` - Entropy-based fortune balance algorithm tests
+  - `test_daewoon.py` - Daewoon (大運) calculation tests
+  - `test_image_service.py` - Image processing service tests
+  - `test_middleware.py` - TestAuthenticationMiddleware tests
+  - `test_persistence.py` - Database persistence tests
+
+- **User Module** (2 files):
+  - `test_profile_update.py` - User profile update tests
+  - `test_user_deletion.py` - User account soft deletion tests
+
+**Test Approach:**
+- **Models**: User model, FortuneResult, ChakraImage CRUD and validation
+- **Services**: FortuneService AI integration (mocked OpenAI), Saju calculations, ImageService (mocked S3)
+- **Views/API**: Authentication endpoints, fortune generation, photo upload with mocked Google OAuth 2.0
+- **E2E**: Complete S3 workflow with moto @mock_aws decorator
+- **Test Rules**: AAA pattern, Scenario-based, Reusing Helper Methods
+
+### Configuration
+- **Settings**: `fortuna_api.settings.testing` (SQLite in-memory, disabled migrations, MD5 hasher)
+- **Coverage Config**: `.coveragerc` (source: `./fortuna_api/`, omit: migrations, tests, venv)
+- **Markers**: `slow`, `integration`, `unit`
+
+### Testing Commands
+```bash
+poetry run coverage run manage.py test
+poetry run coverage report
+poetry run coverage html
+```
+
+### Results
+- Achieved 89% coverage (improved from previous 87%)
+<img width="1354" height="3194" alt="Django code coverage" src="https://github.com/user-attachments/assets/db59f5f9-d6b0-42ca-b135-42f235c56e28" />
+
+---
+
+## 3.3 Acceptance Testing
+
+### User Stories
+
+1. **As a new user**, I want to sign up with Google OAuth and input my birth information (date, time, gender, nickname), so that I can receive personalized Saju-based fortune readings and missions
+2. **As a registered user**, I want to view my daily fortune analysis and see which Chakras are deficient, so that I can understand what energy I need to collect today
+3. **As a user on a Chakra collection mission**, I want to use AR camera with real-time object detection that displays 3D Chakra objects when appropriate items are detected, so that I can collect the deficient Chakras in an engaging way
+4. **As a user collecting Chakras**, I want the system to automatically capture screenshots when I collect a Chakra, so that I can review these special moments later
+5. **As a user tracking progress**, I want to view my Chakra collection progress and history with thumbnail previews of my collection moments, so that I can see which energies I've replenished and which I still need
+6. **As a returning user**, I want to log in automatically with saved credentials and receive daily mission notifications, so that I can consistently engage with my fortune improvement journey
