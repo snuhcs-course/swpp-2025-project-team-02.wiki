@@ -626,7 +626,7 @@ erDiagram
 
 ## 3.1 On-device VLM
 
-## 3.1 Google ARCore
+## 3.2 Google ARCore
 
 ---
 
