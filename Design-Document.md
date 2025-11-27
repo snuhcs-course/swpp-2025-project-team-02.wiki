@@ -690,8 +690,6 @@ interface ARSessionManager : LifecycleObserver {
 - Initial 3D object constructed from 2D image using https://hyper3d.ai/
 - Refine and cutomize 3D objects with Blender
 
-이미지 추가하기
-
 **📁 Core Rendering Files:**
 ```
 app/src/main/assets/
@@ -705,6 +703,11 @@ app/src/main/assets/
     ├── wood/base.obj + texture_diffuse.png
     └── water/base.obj + texture_diffuse.png
 ```
+- texture_diffuse.png example
+<img width="423" height="424" alt="image" src="https://github.com/user-attachments/assets/0307ac3b-0b5a-4fc2-a4d9-e01d2968dc77" />
+
+- manufacturing 3d objects
+<img width="1506" height="903" alt="blender" src="https://github.com/user-attachments/assets/ee956e92-8698-4294-bd55-670e29cc79e8" />
 
 ---
 
