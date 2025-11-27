@@ -44,8 +44,71 @@ Our project follows a client-server architecture with an Android client, Django 
 
 Our application integrates a sophisticated on-device Vision-Language Model (VLM) with an AR rendering pipeline to create an interactive experience. This process is divided into two main stages: (1) the preparation and deployment of the VLM onto the Android device, and (2) the real-time pipeline that uses this model to detect objects and render 3D assets in AR.
 
-<img width="1612" height="865" alt="vlm_ar_pipeline_1" src="https://github.com/user-attachments/assets/fcb64f18-35d3-4fc9-bccd-e42407b02034" />
-<img width="1150" height="853" alt="vlm_ar_pipeline_2" src="https://github.com/user-attachments/assets/9f631883-d193-4ff3-bb99-5d370660413a" />
+**VLM Model Preparation Pipeline:**
+```mermaid
+flowchart LR
+    subgraph Training["Model Training"]
+        A[SmolVLM2-500M] --> B[LoRA Fine-tuning]
+        C[COCO Dataset] --> D[GPT-4o Labels]
+        D --> B
+        B --> E[smolvlm_element_descriptive_q8.gguf<br/>436.8MB Q8]
+    end
+
+    subgraph Deployment["On-Device Deployment"]
+        E --> F[llama.cpp]
+        G[mmproj 108.8MB] --> F
+        F --> H[libllama.so<br/>ARM64]
+        H --> I[LLamaAndroid.kt<br/>JNI Bridge]
+        I --> J[SmolVLMManager<br/>Kotlin Flow]
+    end
+```
+
+**Runtime Detection & AR Rendering Pipeline:**
+```mermaid
+flowchart TB
+    subgraph Input["User Input"]
+        A[Press & Hold Scan<br/>0.3s-3s] --> B[Size Selection<br/>30%-100%]
+    end
+
+    subgraph Detection["Object Detection"]
+        B --> C[ARCore Camera Frame<br/>YUV Format]
+        C --> D[YuvToRgbConverter]
+        D --> E[VLMObjectDetector<br/>Center Crop]
+        E --> F[64px Downscale]
+        F --> G[SmolVLMManager]
+    end
+
+    subgraph Classification["VLM Classification"]
+        G --> H{Element?}
+        H -->|fire| I1[🔥 Fire]
+        H -->|water| I2[💧 Water]
+        H -->|wood| I3[🌳 Wood]
+        H -->|metal| I4[⚪ Metal]
+        H -->|earth| I5[🟤 Earth]
+    end
+
+    subgraph Mapping["Element Mapping"]
+        I1 & I2 & I3 & I4 & I5 --> J[ElementMapper<br/>Multi-Strategy]
+        J --> K[Korean Names<br/>火水木金土]
+        J --> L[Colors & Textures]
+    end
+
+    subgraph Rendering["AR Rendering - Composite Pattern"]
+        L --> M[ARCore Anchor<br/>1.5m distance]
+        M --> N[CompositeRenderer]
+        N --> O[BackgroundComponent]
+        N --> P[PointCloudComponent]
+        N --> Q[ObjectRendererComponent]
+        Q --> R[ObjectRender<br/>Jump/Rotate Animation]
+        R --> S[OpenGL ES 3.0<br/>3D Sphere Display]
+    end
+
+    subgraph Collection["Element Collection"]
+        S --> T[User Tap Sphere]
+        T --> U[S3 Photo Upload]
+        U --> V[API: /chakra/collect/]
+    end
+```
 
 
 #### 1. On-Device VLM Preparation and Deployment
@@ -342,7 +405,109 @@ The following class diagram illustrates the backend architecture built with Djan
 **Documentation** (`/api/`):
 - `schema/` (OpenAPI), `docs/` (Swagger UI), `redoc/` (ReDoc)
 
-<img width="482" height="605" alt="backend_class_diagram" src="https://github.com/user-attachments/assets/5955ba5a-8bd0-47a8-b0ff-7a09403de6be" />
+```mermaid
+classDiagram
+    direction TB
+
+    %% Models
+    class User {
+        +email: EmailField
+        +google_id: CharField
+        +nickname: CharField
+        +gender: CharField
+        +birth_date_solar: DateField
+        +birth_date_lunar: DateField
+        +yearly_ganji: CharField
+        +monthly_ganji: CharField
+        +daily_ganji: CharField
+        +hourly_ganji: CharField
+        +deleted_at: DateTimeField
+        +saju() Saju
+        +set_birth_date_and_calculate_saju()
+        +soft_delete()
+    }
+
+    class FortuneResult {
+        +user: ForeignKey
+        +for_date: DateField
+        +gapja_code: IntegerField
+        +fortune_data: JSONField
+        +fortune_score: JSONField
+        +fortune_image: ImageField
+        +status: CharField
+    }
+
+    class ChakraImage {
+        +user: ForeignKey
+        +image: ImageField
+        +chakra_type: CharField
+        +date: DateField
+        +latitude: FloatField
+        +longitude: FloatField
+    }
+
+    %% Services
+    class FortuneService {
+        +get_user_saju_info()
+        +calculate_day_ganji()
+        +calculate_fortune_balance()
+        +generate_fortune_with_ai()
+        +generate_fortune_image_with_ai()
+    }
+
+    class ImageService {
+        +generate_upload_presigned_url()
+        +generate_view_presigned_url()
+        +extract_metadata_from_image()
+    }
+
+    class DaewoonCalculator {
+        +calculate_daewoon_direction()
+        +calculate_daewoon_starting_age()
+        +calculate_daewoon()
+    }
+
+    %% Views
+    class GoogleAuthView {
+        +post() JWT tokens
+    }
+
+    class UserProfileView {
+        +get() UserProfile
+        +patch() Updated profile
+    }
+
+    class FortuneViewSet {
+        +today() FortuneResult
+    }
+
+    class ChakraImageViewSet {
+        +presigned_url()
+        +collect()
+        +collection_status()
+        +monthly_history()
+    }
+
+    %% Tasks
+    class AsyncTasks {
+        +schedule_fortune_generation()
+        +generate_fortune_sync()
+        +FORTUNE_WORKER_POOL
+    }
+
+    %% Relationships
+    User "1" --> "*" FortuneResult
+    User "1" --> "*" ChakraImage
+    FortuneService --> FortuneResult
+    FortuneService --> DaewoonCalculator
+    FortuneService --> User
+    ImageService --> ChakraImage
+    FortuneViewSet --> FortuneService
+    FortuneViewSet --> AsyncTasks
+    ChakraImageViewSet --> ImageService
+    UserProfileView --> User
+    GoogleAuthView --> User
+```
 
 ### 2.2.3 DB Model
 
@@ -397,7 +562,61 @@ This diagram shows the complete database schema centered around the `fortuna_use
 - **Primary key**: id (bigint)
 - **Foreign Keys**: user_id (bigint, FK to fortuna_users), permission_id (integer, FK to auth_permission)
 
-<img width="491" height="522" alt="db_simplified_erd" src="https://github.com/user-attachments/assets/b91b4baf-a2cb-4b2e-8880-49696ce9fc7a" />
+```mermaid
+erDiagram
+    fortuna_users {
+        bigint id PK
+        varchar email UK
+        varchar google_id UK
+        varchar nickname UK
+        varchar profile_image
+        varchar gender
+        boolean is_profile_complete
+        date birth_date_solar
+        date birth_date_lunar
+        varchar solar_or_lunar
+        varchar birth_time_units
+        varchar yearly_ganji
+        varchar monthly_ganji
+        varchar daily_ganji
+        varchar hourly_ganji
+        timestamp created_at
+        timestamp updated_at
+        timestamp deleted_at
+    }
+
+    core_chakraimage {
+        bigint id PK
+        bigint user_id FK
+        varchar image
+        varchar chakra_type
+        date date
+        timestamp timestamp
+        float latitude
+        float longitude
+        varchar device_make
+        varchar device_model
+        timestamp created_at
+    }
+
+    core_fortuneresult {
+        bigint id PK
+        bigint user_id FK
+        date for_date
+        integer gapja_code
+        varchar gapja_name
+        varchar gapja_element
+        jsonb fortune_data
+        jsonb fortune_score
+        varchar fortune_image
+        varchar status
+        timestamp created_at
+        timestamp updated_at
+    }
+
+    fortuna_users ||--o{ core_chakraimage : "uploads"
+    fortuna_users ||--o{ core_fortuneresult : "receives"
+```
 
 ---
 
