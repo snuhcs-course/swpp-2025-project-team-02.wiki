@@ -772,8 +772,6 @@ The rendering pipeline processes each frame through:
 
 **3D Object Positioning and Anchoring**
 
-**Anchor System**
-
 **Files:**
 - `app/src/main/java/com/example/fortuna_android/render/ObjectRender.kt:172-187`
 - `app/src/main/java/com/example/fortuna_android/ui/ARRenderer.kt:639-673`
