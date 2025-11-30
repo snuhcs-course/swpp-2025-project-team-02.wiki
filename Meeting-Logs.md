@@ -13,26 +13,26 @@
 
 ## Chang A Kim
 
-- ✅ Yesterday: Complete image feature preparation
+- ✅ Yesterday: Image feature final QA & preparation
 - 🔧 Today: Show congratulation image when all 5 elements collected
 - ⚠️ Blockers: none
 
 ## Ji Hyuk Kang
 
-- ✅ Yesterday: Onboarding flow review
-- 🔧 Today: Better onboarding, profile input validation (max len 6), Dockerfile static files update
+- ✅ Yesterday: Final preparation & demo script
+- 🔧 Today: Iteration 5 wrap-up & final demo coordination
 - ⚠️ Blockers: none
 
 ## SeungWoo Baek
 
 - ✅ Yesterday: Profile edit sync with main screen
-- 🔧 Today: Profile input logic fix & "몬스터 수집해보삼" message update
+- 🔧 Today: Profile input logic fix & "Try collecting monsters" message update
 - ⚠️ Blockers: none
 
 ## HyeonSeob Kim
 
-- ✅ Yesterday: Final code review
-- 🔧 Today: Final documentation & iteration wrap-up
+- ✅ Yesterday: Fix color mismatch bug & help fixing tutorial end lock bug
+- 🔧 Today: Review iter 5 & final documentation
 - ⚠️ Blockers: none
 
 ---
@@ -50,26 +50,26 @@
 
 ## Chang A Kim
 
-- ✅ Yesterday: Image generation QA
-- 🔧 Today: Complete image feature preparation
+- ✅ Yesterday: Handle generation safety during sign-up/profile update, apply placeholder during AI generation
+- 🔧 Today: Image feature final QA & preparation
 - ⚠️ Blockers: none
 
 ## Ji Hyuk Kang
 
-- ✅ Yesterday: Server stability check
-- 🔧 Today: Onboarding flow review & date-based fortune response
+- ✅ Yesterday: Schedule sheet update & task review
+- 🔧 Today: Final preparation & demo script
 - ⚠️ Blockers: none
 
 ## SeungWoo Baek
 
 - ✅ Yesterday: Profile sync preparation
-- 🔧 Today: Profile edit sync with main screen (자동 동기화 및 화면 에러 수정)
+- 🔧 Today: Profile edit sync with main screen (auto-sync and screen error fix)
 - ⚠️ Blockers: none
 
 ## HyeonSeob Kim
 
-- ✅ Yesterday: Code quality review
-- 🔧 Today: Final code review & documentation
+- ✅ Yesterday: Debug color mismatch problem after refactoring
+- 🔧 Today: Fix color mismatch bug & help fixing tutorial end lock bug
 - ⚠️ Blockers: none
 
 ---
@@ -88,13 +88,13 @@
 ## Chang A Kim
 
 - ✅ Yesterday: Image model change (nanobana), race condition fix
-- 🔧 Today: Image generation QA & testing
+- 🔧 Today: Handle generation safety during sign-up/profile update, apply placeholder during AI generation
 - ⚠️ Blockers: none
 
 ## Ji Hyuk Kang
 
-- ✅ Yesterday: Backend color encoding review
-- 🔧 Today: Server stability check & monitoring
+- ✅ Yesterday: Wiki docs update & progress tracking
+- 🔧 Today: Schedule sheet update & task review
 - ⚠️ Blockers: none
 
 ## SeungWoo Baek
@@ -105,8 +105,8 @@
 
 ## HyeonSeob Kim
 
-- ✅ Yesterday: Color encoding fixes, alternative colors removal
-- 🔧 Today: Code quality review & testing
+- ✅ Yesterday: Refactor complex/inefficient conditional logic
+- 🔧 Today: Debug color mismatch problem after refactoring
 - ⚠️ Blockers: none
 
 ---
@@ -124,26 +124,26 @@
 
 ## Chang A Kim
 
-- ✅ Yesterday: Image generation model research
-- 🔧 Today: Image model change (nanobana), race condition fix, tutorial close bug fix
+- ✅ Yesterday: 4-panel comic prompt engineering research (gpt-image-1 to nanobana)
+- 🔧 Today: Image model change, batch logic fix (exclude image batch), race condition fix
 - ⚠️ Blockers: none
 
 ## Ji Hyuk Kang
 
-- ✅ Yesterday: Dockerfile & deployment prep
-- 🔧 Today: Backend color encoding review & fixes
+- ✅ Yesterday: Task arrangement & blockers review
+- 🔧 Today: Wiki docs update & progress tracking
 - ⚠️ Blockers: none
 
 ## SeungWoo Baek
 
 - ✅ Yesterday: TTS replay button implementation
-- 🔧 Today: Color issue fix & caching issue fix
+- 🔧 Today: Color issue fix & caching issue (fast fortune loading)
 - ⚠️ Blockers: none
 
 ## HyeonSeob Kim
 
-- ✅ Yesterday: Code cleanup, refactor, remove unused codes
-- 🔧 Today: Fix color encoding mismatch & remove alternative colors
+- ✅ Yesterday: Replace hard-coded color numbers to reusable code
+- 🔧 Today: Refactor complex/inefficient conditional logic
 - ⚠️ Blockers: none
 
 ---
@@ -161,14 +161,14 @@
 
 ## Chang A Kim
 
-- ✅ Yesterday: Fortune feature testing
-- 🔧 Today: Image generation model research (nanobana)
+- ✅ Yesterday: Fortune feature testing & QA
+- 🔧 Today: 4-panel comic prompt engineering research (gpt-image-1 to nanobana)
 - ⚠️ Blockers: none
 
 ## Ji Hyuk Kang
 
-- ✅ Yesterday: Design pattern revert & stabilization
-- 🔧 Today: Dockerfile & deployment preparation
+- ✅ Yesterday: Sprint review & weekly presentation prep
+- 🔧 Today: Task arrangement & blockers review
 - ⚠️ Blockers: none
 
 ## SeungWoo Baek
@@ -179,8 +179,8 @@
 
 ## HyeonSeob Kim
 
-- ✅ Yesterday: Design pattern refinement
-- 🔧 Today: Code cleanup, refactor complex logic, remove deprecated codes
+- ✅ Yesterday: Clean code refactoring - remove unused code from codebase
+- 🔧 Today: Replace hard-coded color numbers to reusable code
 - ⚠️ Blockers: none
 
 ---
@@ -204,8 +204,8 @@
 
 ## Ji Hyuk Kang
 
-- ✅ Yesterday: API performance tuning
-- 🔧 Today: Design pattern revert & backend stabilization
+- ✅ Yesterday: Schedule sheet update & task allocation
+- 🔧 Today: Sprint review & weekly presentation prep
 - ⚠️ Blockers: none
 
 ## SeungWoo Baek
@@ -216,8 +216,8 @@
 
 ## HyeonSeob Kim
 
-- ✅ Yesterday: Code refactoring planning
-- 🔧 Today: Design pattern refinement & code review
+- ✅ Yesterday: Get feedback & finalize design pattern submission
+- 🔧 Today: Clean code refactoring - remove unused code from codebase
 - ⚠️ Blockers: none
 
 ---
@@ -236,25 +236,25 @@
 ## Chang A Kim
 
 - ✅ Yesterday: Fortune image generation, presigned URL, tutorial bug fix
-- 🔧 Today: Async fortune generation, fortune image URL connection (네컷 만화)
+- 🔧 Today: Async fortune generation, fortune image URL connection (4-panel comic)
 - ⚠️ Blockers: none
 
 ## Ji Hyuk Kang
 
-- ✅ Yesterday: Backend API review
-- 🔧 Today: API performance tuning & optimization
+- ✅ Yesterday: Wiki docs update & requirements review
+- 🔧 Today: Schedule sheet update & task allocation
 - ⚠️ Blockers: none
 
 ## SeungWoo Baek
 
-- ✅ Yesterday: Saju table loading issue fix
-- 🔧 Today: Profile edit improvements (어색한 부분 개선)
+- ✅ Yesterday: Saju table loading issue fix (onResume timing issue)
+- 🔧 Today: Profile edit improvements (fix awkward parts)
 - ⚠️ Blockers: none
 
 ## HyeonSeob Kim
 
-- ✅ Yesterday: Design pattern integration
-- 🔧 Today: Code refactoring planning & documentation
+- ✅ Yesterday: Draw UML (Class Diagram) for design pattern submission
+- 🔧 Today: Get feedback & finalize design pattern submission
 - ⚠️ Blockers: none
 
 ---
@@ -278,20 +278,20 @@
 
 ## Ji Hyuk Kang
 
-- ✅ Yesterday: API stability testing
-- 🔧 Today: Backend API review & optimization
+- ✅ Yesterday: Task arrangement & progress tracking
+- 🔧 Today: Wiki docs update & requirements review
 - ⚠️ Blockers: none
 
 ## SeungWoo Baek
 
-- ✅ Yesterday: Profile edit flow improvements
-- 🔧 Today: Saju table loading issue fix (onResume)
+- ✅ Yesterday: Profile edit flow improvements & error handling
+- 🔧 Today: Saju table loading issue fix (onResume timing issue)
 - ⚠️ Blockers: none
 
 ## HyeonSeob Kim
 
-- ✅ Yesterday: Design pattern PR preparation
-- 🔧 Today: Design pattern integration & testing
+- ✅ Yesterday: Write design pattern paper - Composite Pattern
+- 🔧 Today: Draw UML (Class Diagram) for design pattern submission
 - ⚠️ Blockers: none
 
 ---
@@ -309,26 +309,26 @@
 
 ## Chang A Kim
 
-- ✅ Yesterday: Fortune image generation implementation
+- ✅ Yesterday: Fortune image frontend connection & implementation
 - 🔧 Today: Fortune image presigned URL integration
 - ⚠️ Blockers: none
 
 ## Ji Hyuk Kang
 
-- ✅ Yesterday: Batch processing improvements
-- 🔧 Today: API stability testing & monitoring
+- ✅ Yesterday: Sprint planning & schedule sheet update
+- 🔧 Today: Task arrangement & progress tracking
 - ⚠️ Blockers: none
 
 ## SeungWoo Baek
 
-- ✅ Yesterday: UI consistency improvements
-- 🔧 Today: Profile edit flow improvements
+- ✅ Yesterday: Handle profile update mid-exit case (dropout ninja case)
+- 🔧 Today: Profile edit flow improvements & error handling
 - ⚠️ Blockers: none
 
 ## HyeonSeob Kim
 
-- ✅ Yesterday: Design pattern documentation
-- 🔧 Today: Design pattern PR preparation
+- ✅ Yesterday: Adapt Composite pattern to ARRenderer
+- 🔧 Today: Write design pattern paper - Composite Pattern
 - ⚠️ Blockers: none
 
 ---
@@ -346,26 +346,26 @@
 
 ## Chang A Kim
 
-- ✅ Yesterday: Fortune image API development
-- 🔧 Today: Fortune image generation implementation
+- ✅ Yesterday: Fortune image backend logic development
+- 🔧 Today: Fortune image frontend connection & implementation
 - ⚠️ Blockers: none
 
 ## Ji Hyuk Kang
 
-- ✅ Yesterday: Server monitoring & batch processing review
-- 🔧 Today: Batch processing improvements
+- ✅ Yesterday: Blockers review & team sync meeting
+- 🔧 Today: Sprint planning & schedule sheet update
 - ⚠️ Blockers: none
 
 ## SeungWoo Baek
 
-- ✅ Yesterday: Small errors fix
-- 🔧 Today: UI consistency improvements
+- ✅ Yesterday: Auto-fill fortune to textarea when generation complete
+- 🔧 Today: Handle profile update mid-exit case (dropout ninja case)
 - ⚠️ Blockers: none
 
 ## HyeonSeob Kim
 
-- ✅ Yesterday: Design pattern implementation prep
-- 🔧 Today: Design pattern documentation
+- ✅ Yesterday: Write design pattern paper - Factory Method Pattern
+- 🔧 Today: Adapt Composite pattern to ARRenderer
 - ⚠️ Blockers: none
 
 ---
@@ -384,25 +384,25 @@
 ## Chang A Kim
 
 - ✅ Yesterday: Fortune image API design
-- 🔧 Today: Fortune image API development
+- 🔧 Today: Fortune image backend logic development
 - ⚠️ Blockers: none
 
 ## Ji Hyuk Kang
 
-- ✅ Yesterday: Server performance monitoring
-- 🔧 Today: Server monitoring & batch processing review
+- ✅ Yesterday: Wiki docs update & task review
+- 🔧 Today: Blockers review & team sync meeting
 - ⚠️ Blockers: none
 
 ## SeungWoo Baek
 
-- ✅ Yesterday: Cross-device UI testing
-- 🔧 Today: Small errors fix & merge
+- ✅ Yesterday: Profile async processing - placeholder before fortune generation
+- 🔧 Today: Auto-fill fortune to textarea when generation complete
 - ⚠️ Blockers: none
 
 ## HyeonSeob Kim
 
-- ✅ Yesterday: Design pattern review
-- 🔧 Today: Design pattern implementation preparation
+- ✅ Yesterday: Adapt Factory Method pattern to Object Detector
+- 🔧 Today: Write design pattern paper - Factory Method Pattern
 - ⚠️ Blockers: none
 
 ---
@@ -426,20 +426,20 @@
 
 ## Ji Hyuk Kang
 
-- ✅ Yesterday: Backend API optimization
-- 🔧 Today: Server performance monitoring
+- ✅ Yesterday: Schedule sheet update & progress check
+- 🔧 Today: Wiki docs update & task review
 - ⚠️ Blockers: none
 
 ## SeungWoo Baek
 
 - ✅ Yesterday: Profile view stability improvements
-- 🔧 Today: Cross-device UI testing
+- 🔧 Today: Profile async processing - placeholder before fortune generation
 - ⚠️ Blockers: none
 
 ## HyeonSeob Kim
 
-- ✅ Yesterday: Code review & documentation
-- 🔧 Today: Design pattern review & planning
+- ✅ Yesterday: Select two design patterns (Factory Method, Composite) to apply
+- 🔧 Today: Adapt Factory Method pattern to Object Detector
 - ⚠️ Blockers: none
 
 ---
@@ -463,8 +463,8 @@
 
 ## Ji Hyuk Kang
 
-- ✅ Yesterday: TTS voice quality improvements
-- 🔧 Today: Backend API optimization
+- ✅ Yesterday: Iteration 5 kickoff & task allocation
+- 🔧 Today: Schedule sheet update & progress check
 - ⚠️ Blockers: none
 
 ## SeungWoo Baek
@@ -475,8 +475,8 @@
 
 ## HyeonSeob Kim
 
-- ✅ Yesterday: Iter 5 planning & documentation
-- 🔧 Today: Code review & documentation update
+- ✅ Yesterday: Attend iter5 kickoff meeting & review design patterns
+- 🔧 Today: Select two design patterns (Factory Method, Composite) to apply
 - ⚠️ Blockers: none
 
 ---
@@ -501,7 +501,7 @@
 ## Ji Hyuk Kang
 
 - ✅ Yesterday: PoC for Chinese Saju interpreter TTS (gpt-realtime)
-- 🔧 Today: TTS voice quality improvements
+- 🔧 Today: Iteration 5 kickoff & task allocation
 - ⚠️ Blockers: none
 
 ## SeungWoo Baek
@@ -513,7 +513,7 @@
 ## HyeonSeob Kim
 
 - ✅ Yesterday: Conduct Iteration 4 review session & wrap-up iter4
-- 🔧 Today: Iter 5 planning & documentation
+- 🔧 Today: Attend iter5 kickoff meeting & review design patterns
 - ⚠️ Blockers: none
 
 ---
