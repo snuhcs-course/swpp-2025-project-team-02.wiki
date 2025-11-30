@@ -881,7 +881,7 @@ poetry run coverage html
 
 ### Results
 - Achieved 89% coverage (improved from previous 87%)
-<img width="1354" height="3194" alt="Django code coverage" src="https://github.com/user-attachments/assets/db59f5f9-d6b0-42ca-b135-42f235c56e28" />
+<img width="1354" height="3194" alt="Django code coverage" src="https://github.com/user-attachments/assets/7c141c5a-bfa9-4a2e-88a8-0a0cb1107c60" />
 
 ---
 
