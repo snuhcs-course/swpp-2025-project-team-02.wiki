@@ -76,6 +76,7 @@ As an unregistered user, I want to link my social network service account, enter
 `Then` `ProfileUtils.isProfileComplete()` validates all required fields are populated.
 `And` the user's app account should be created and linked to their social account.
 `And` they should be logged into the app and navigated to the main screen.
+`And` if the app is terminated during profile input, user returns to profile input screen upon restart.
 
 #### 5.1.2 Existing User Social Login and Auto-Login
 
@@ -116,11 +117,13 @@ As a registered user, I want to check today's deficient energy based on my Saju 
 
 `Scenario` User receives appropriate mission when accessing AR camera based on fortune information
 `Given` a user is viewing their surroundings through the AR camera lens.
+`And` camera permission is granted (if not, navigates to device settings).
 `When` they press and hold the collect button ("수집", 0.3s-3s for size selection).
 `And` the `VLMObjectDetector` crops the center circle (configurable 30%-100%) and sends it to `SmolVLMManager`.
 `And` the VLM classifies the object into one of the Five Elements (fire, water, wood, metal, earth).
 `Then` a 3D element sphere with the correct texture and animations (jumping/rotating) should be rendered via `ObjectRender`.
 `And` gamified message "몬스터 출현! 클릭하여 수집해보세요!" should be displayed.
+`And` if detection fails (e.g., dark environment), user is informed and guided to move device.
 `And` when the user taps the sphere to collect it, a photo should be captured and uploaded to S3 via presigned URL.
 `And` the collection should be recorded via the `/api/chakra/collect/` endpoint.
 `And` the user can reset all 3D characters by pressing the reset button ("리셋"), showing "AR 초기화 완료" message.
@@ -240,7 +243,8 @@ As a registered user, I want to view and edit my profile information including b
 `Given` a logged-in user navigates to the Profile tab (`ProfileFragment`).
 `When` the profile data is loaded via `/api/user/profile/` GET.
 `Then` they should see their nickname, birth date (solar/lunar), time (십이시), gender, and Four Pillars (간지).
-`And` accumulated Chakra collection statistics (목·화·토·금·수) should be displayed.
+`And` accumulated Chakra collection statistics (목·화·토·금·수) should be displayed with element icons.
+`And` clicking an element icon shows date and count of collected elements.
 `And` they should have options to edit profile, logout, or delete account (soft delete).
 
 **User Acceptance Criteria 2**
@@ -255,6 +259,7 @@ As a registered user, I want to view and edit my profile information including b
 `And` `set_birth_date_and_calculate_saju()` should recalculate Four Pillars with calendar conversion.
 `And` existing `FortuneResult` entries should be invalidated on Saju changes.
 `And` their daily fortune calculations should reflect the new birth data.
+`And` while new fortune is being generated, loading messages are shown: "운세를 생성하고 있습니다...", "AI가 당신의 사주와 오늘의 기운을 분석하고 있습니다.", "곧 맞춤형 조언을 제공해드리겠습니다."
 
 ## 6. Non-functional Requirements
 
@@ -270,7 +275,7 @@ As a registered user, I want to view and edit my profile information including b
 | 8 | Data Persistence | Offline Support | `PendingCollectionManager` persists pending element collections in SharedPreferences for session recovery. `S3UploadService` handles async uploads with multi-format support (JPEG, PNG, WebP) and presigned URL flow. FortuneResult caching prevents repeated AI API calls. |
 | 9 | Fortune Image Generation | AI Visualization | **Google Gemini 2.5 Flash** integration for 4-panel comic fortune visualization (2:3 aspect ratio) via `generate_fortune_image_with_ai()`. Character images stored in `/core/static/characters/` (wood.png, fire.png, earth.png, metal.png, water.png). Generated images stored in FortuneResult `fortune_image` field. **Completion Celebration**: 25 pre-generated images in `/core/static/complete/result_{user_element}_{needed_element}.png` shown when user collects 5+ needed elements (displays "✨기운을 모두 채웠어요!✨" with golden styling and +20 bonus points). |
 | 10 | Test Coverage | Quality Assurance | Android: 80%+ coverage via JaCoCo (36 unit tests, 32 instrumented tests). Backend: 89% coverage via coverage.py (13 test files). CI/CD via GitHub Actions (`python-tests.yml`). External VLM validation via Weights & Biases reports. |
-| 11 | Guided Onboarding | User Education | Multi-stage onboarding system: (1) `IntroActivity` with 6-page ViewPager2, (2) `ProfileInputFragment` with 4-step wizard and nickname validation (max 6 chars), (3) `SajuGuideNudgeOverlayFragment` during fortune generation, (4) `SajuGuideWalkthroughOverlayFragment` synchronized with 6-page guide, (5) `ElementCollectionNudgeOverlayFragment` for AR introduction. All states tracked via SharedPreferences flags. Separated tutorial buttons ("📖 사주 가이드", "🎯 개운 튜토리얼") for replay. |
+| 11 | Guided Onboarding | User Education | Multi-stage onboarding system: (1) `IntroActivity` with 6-page ViewPager2, (2) `ProfileInputFragment` with 4-step wizard and nickname validation (max 6 chars), (3) `SajuGuideNudgeOverlayFragment` during fortune generation, (4) `SajuGuideWalkthroughOverlayFragment` synchronized with 6-page guide, (5) `ElementCollectionNudgeOverlayFragment` for AR introduction. All states tracked via SharedPreferences flags. Separated tutorial buttons ("사주 가이드", "개운 튜토리얼") for replay. |
 
 
 ## 7. User Interface Requirements
