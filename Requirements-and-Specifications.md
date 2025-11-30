@@ -276,13 +276,13 @@ As a registered user, I want to view and edit my profile information including b
 
 ### 7.1 First Access Screen: Sign Up Page
 
-![First Access Screen](./requirements-and-specifications/ProfileEditingView.jpeg)
+![First Access Screen](https://github.com/user-attachments/assets/c654eada-fe62-452b-af2b-b4bb9dc739b9)
 
 Initial login screen with Google social login option, followed by 6-page intro walkthrough (`IntroActivity` with ViewPager2) and 4-step profile wizard (`ProfileInputFragment`) for collecting user's birth date, time, gender, and nickname (max 6 characters with validation). Dark-themed spinners for date/time selection.
 
 ### 7.2 Main Screen 1 - Home Tab (Today's Fortune)
 
-![main-tab-1](https://github.com/user-attachments/assets/7d9cbcf0-51ab-42ef-90ac-97ed992cf563)
+![main-tab-1](https://github.com/user-attachments/assets/7c5ab03f-0722-402a-8f66-923547f13dee)
 
 Main screen (`TodayFortuneFragment`) displaying detailed analysis about today's fortune with AI-generated 4-panel comic image and TTS speaker icons. Shows fortune score (increments +4 per collected element), deficient elements, and daily guidance.
 - **"오늘의 기운 보충하러가기" button**: Navigates to AR game (shows home tutorial overlay for first-time users, direct navigation for returning users). If fortune is not yet generated, shows toast "운세 생성이 완료되면 이용 가능합니다".
@@ -292,6 +292,7 @@ Main screen (`TodayFortuneFragment`) displaying detailed analysis about today's 
 ### 7.3 Main Screen 2 - Guide Tab (Saju Explanation)
 
 ![main-tab-2](https://github.com/user-attachments/assets/1aed80c2-5d24-4c91-9b0c-c6baf6416728)
+![main-guide-with-walkthrough](https://github.com/user-attachments/assets/04d471f2-5371-44d0-9add-b191d3c90258)
 
 Educational 6-page guide (`SajuGuideFragment`) about the Saju system with ViewPager2 and dot indicators. For first-time users, `SajuGuideWalkthroughOverlayFragment` provides synchronized page-by-page explanations covering: 사주 → 일주 → 천간/지지 → 오행 → 사주팔자+운기 → 개운. Helps users understand why they need to participate in AR element collection.
 
