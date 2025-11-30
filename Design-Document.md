@@ -83,6 +83,10 @@ Our project follows a client-server architecture with an Android client, Django 
 
 Our application integrates a sophisticated on-device Vision-Language Model (VLM) with an AR rendering pipeline to create an interactive experience. This process is divided into two main stages: (1) the preparation and deployment of the VLM onto the Android device, and (2) the real-time pipeline that uses this model to detect objects and render 3D assets in AR.
 
+<img width="1150" height="853" alt="image" src="https://github.com/user-attachments/assets/ffa11b08-79d5-4624-9b27-7ccbed6d9a81" />
+<img width="1612" height="865" alt="image" src="https://github.com/user-attachments/assets/fa8948e3-0a1a-44bb-b752-ca7188f5fa01" />
+
+
 **VLM Model Preparation Pipeline:**
 ```mermaid
 flowchart LR
@@ -881,7 +885,8 @@ poetry run coverage html
 
 ### Results
 - Achieved 89% coverage (improved from previous 87%)
-<img width="1354" height="3194" alt="Django code coverage" src="https://github.com/user-attachments/assets/7c141c5a-bfa9-4a2e-88a8-0a0cb1107c60" />
+<img width="1132" height="544" alt="image" src="https://github.com/user-attachments/assets/75676a7f-398d-425d-81e3-7d985b8734c3" />
+
 
 ---
 
