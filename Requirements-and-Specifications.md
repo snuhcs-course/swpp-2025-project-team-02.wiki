@@ -23,6 +23,7 @@
 | Rev 3.0 | 2025-11-02 | Concretize |
 | Rev 4.0 | 2025-11-16 | Added Usability Feature  |
 | Rev 5.0 | 2025-11-27 | Updated NFRs and user stories to match current implementation |
+| Rev 6.0 | 2025-11-30 | Updated to Gemini image generation, added completion celebration, 6-page onboarding, TTS system details, ARFragment cache invalidation |
 
 ## 2. Project Abstract
 
@@ -67,10 +68,12 @@ As an unregistered user, I want to link my social network service account, enter
 
 `Scenario` Successful New Sign-up
 `Given` an unregistered user is on the app's launch screen.
-`When` they tap a social login button, successfully authenticate with the social account, and are redirected to the additional information screen.
-`And` they enter a valid birth date and time, select a sex, and choose calendar type (solar/lunar).
+`When` they tap a social login button, successfully authenticate with the social account, and are redirected to the additional information screen (`ProfileInputFragment`).
+`And` they enter a valid nickname (max 6 characters, validated with real-time InputFilter showing error "닉네임은 최대 6자까지 입력 가능합니다").
+`And` they enter a valid birth date and time via dark-themed spinners, select a sex, and choose calendar type (solar/lunar).
 `And` they tap the 'Complete Sign-up' button.
-`Then` the user's app account should be created and linked to their social account.
+`Then` `ProfileUtils.isProfileComplete()` validates all required fields are populated.
+`And` the user's app account should be created and linked to their social account.
 `And` they should be logged into the app and navigated to the main screen.
 
 #### 5.1.2 Existing User Social Login and Auto-Login
@@ -116,6 +119,7 @@ As a registered user, I want to check today's deficient energy based on my Saju 
 `And` the `VLMObjectDetector` crops the center circle (configurable 30%-100%) and sends it to `SmolVLMManager`.
 `And` the VLM classifies the object into one of the Five Elements (fire, water, wood, metal, earth).
 `Then` a 3D element sphere with the correct texture and animations (jumping/rotating) should be rendered via `ObjectRender`.
+`And` gamified message "몬스터 출현! 클릭하여 수집해보세요!" should be displayed.
 `And` when the user taps the sphere to collect it, a photo should be captured and uploaded to S3 via presigned URL.
 `And` the collection should be recorded via the `/api/chakra/collect/` endpoint.
 
@@ -186,18 +190,39 @@ As a new user, I want to understand how to use the app through an interactive tu
 `Scenario` User completes onboarding introduction
 `Given` a user launches the app for the first time via `IntroActivity`.
 `When` they view the intro screens.
-`Then` they should see a series of tutorial pages (5 pages) explaining the app concept via ViewPager2 with `IntroPagerAdapter`.
-`And` dot indicators should show progress through the pages.
+`Then` they should see a series of 6 tutorial pages explaining the app concept via ViewPager2 with `IntroPagerAdapter` (IntroPage1-6ViewHolder).
+`And` dot indicators should show progress through the pages (1/6, 2/6, etc.).
+`And` page 4 should display animations (rotate_clockwise, fade_animation).
+`And` skip button should allow bypassing remaining pages.
 `And` they should be able to swipe through the pages and proceed to login via `AuthContainerActivity`.
 
 **User Acceptance Criteria 2**
 
-`Scenario` User receives in-app tutorial overlay
+`Scenario` User receives guided Saju education during fortune generation
+`Given` a user has completed profile setup and fortune is being generated for the first time.
+`When` `SajuGuideNudgeOverlayFragment` appears with 3-step Pokemon-style dialogue.
+`And` the user taps "가이드 보기" (View Guide) button.
+`Then` `SajuGuideFragment` should open with `SajuGuideWalkthroughOverlayFragment`.
+`And` the walkthrough should guide through 6 pages: 사주 → 일주 → 천간/지지 → 오행 → 사주팔자+운기 → 개운.
+`And` "has_completed_saju_guide_walkthrough" SharedPreferences flag should be set on completion.
+
+**User Acceptance Criteria 3**
+
+`Scenario` User receives AR tutorial overlay
 `Given` a user navigates to the AR element collection feature via `ARFragment`.
 `When` they access the AR camera for the first time or request tutorial replay from `TodayFortuneFragment`.
 `Then` `TutorialOverlayFragment` should appear with Pokemon-style dialogue overlay.
 `And` `SpotlightOverlayView` should highlight specific UI elements.
 `And` the tutorial should explain press-and-hold scan, element detection, sphere collection mechanics, and daily mission objectives.
+
+**User Acceptance Criteria 4**
+
+`Scenario` User can replay tutorials via separated buttons
+`Given` a user is on `TodayFortuneFragment`.
+`When` they want to re-learn about the app.
+`Then` they should see two separated buttons: "📖 사주 가이드" and "🎯 개운 튜토리얼".
+`And` tapping "📖 사주 가이드" should call `navigateToSajuGuideWithWalkthrough()`.
+`And` tapping "🎯 개운 튜토리얼" should reset AR tutorial flags and show `TutorialOverlayFragment`.
 
 #### 5.1.7 User Profile Management
 
@@ -220,7 +245,7 @@ As a registered user, I want to view and edit my profile information including b
 `When` they tap the edit button and open `ProfileEditFragment` or `ProfileEditDialogFragment`.
 `And` they modify their birth information (date, calendar type, time units, gender).
 `And` they save the changes via `/api/user/profile/` PATCH.
-`Then` `UserProfileUpdateSerializer` should validate the input (nickname 2-20 chars, uniqueness).
+`Then` `UserProfileUpdateSerializer` should validate the input (nickname max 6 chars with InputFilter, uniqueness).
 `And` `set_birth_date_and_calculate_saju()` should recalculate Four Pillars with calendar conversion.
 `And` existing `FortuneResult` entries should be invalidated on Saju changes.
 `And` their daily fortune calculations should reflect the new birth data.
@@ -229,7 +254,7 @@ As a registered user, I want to view and edit my profile information including b
 
 |     | Requirement                   | Domain                           | Description                                                                                                                                                                                                                                                                                                                                                                        |
 | --- | ----------------------------- | -------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 1 | Daily Fortune Calculation | AI Processing | Daily fortune and deficient energy analysis must be calculated based on the user's Saju (Four Pillars of Destiny). The system uses ThreadPoolExecutor (max 5 workers) for async generation with status tracking ('pending'→'processing'→'completed'). Fortune balance uses entropy scoring (0-100) across 16 elements including Daewoon. Batch pre-generation via `generate_daily_fortunes` management command scheduled at 10 PM. |
+| 1 | Daily Fortune Calculation | AI Processing | Daily fortune and deficient energy analysis must be calculated based on the user's Saju (Four Pillars of Destiny). The system uses ThreadPoolExecutor (max 5 workers) for async generation with status tracking ('pending'→'processing'→'completed'). Fortune balance uses entropy scoring (0-100) across 16 elements including Daewoon. Batch pre-generation via `generate_daily_fortunes` management command scheduled at 10 PM. **Date-based API**: `/fortune/today/` supports optional `?date=YYYY-MM-DD` parameter for querying specific dates. Image generation handled separately via `generate_fortune_images` command. |
 | 2 | Real-time Object Detection | AR & AI Processing | Object detection uses a Factory Pattern (`ConfigurableDetectorFactory`) allowing runtime switching between ML Kit (fast bounding box) and VLM (element classification). VLM-based classification runs asynchronously with immediate bounding box display and callback-based label updates. Press-and-hold scan with configurable crop ratio (30%-100%). |
 | 3 | Security & Privacy | Authentication & Data Protection | Implement secure social login with Google OAuth 2.0 via `google.oauth2.id_token` verification. JWT tokens (SimpleJWT) with 1-hour access and 180-day refresh lifetime, automatic token refresh via AuthInterceptor on 401 responses. Soft delete for user accounts with re-registration support. S3/MinIO presigned URLs (5-minute expiration) for secure direct uploads. |
 | 4 | AR Performance | Augmented Reality | AR interface uses Composite Design Pattern for layered rendering (background → point cloud → objects). 3D element spheres render with jumping (0.05m height) and rotating (90°/s) animations. Distance-based scaling (reference 1.5m, min scale 0.08) ensures readability. OpenGL ES 3.0 with custom vertex/fragment shaders for textured element models. |
@@ -237,8 +262,9 @@ As a registered user, I want to view and edit my profile information including b
 | 6 | Push Notification Reliability | User Engagement | FCM integration via `FortunaFirebaseMessagingService` with notification channel creation. Local notifications scheduled via AlarmManager with `NotificationReceiver` BroadcastReceiver. Topic subscriptions for broadcast notifications. |
 | 7 | Text-to-Speech Quality | Audio Processing | TTS via `TtsAdapter` abstraction supporting Android native (`AndroidTtsAdapter` with Korean language, customizable pitch/speed) and OpenAI Realtime API (`OpenAiRealtimeTtsAdapter`). `FortuneTtsManager` enforces single-active-text to prevent audio overlap with visual feedback (glow effects). |
 | 8 | Data Persistence | Offline Support | `PendingCollectionManager` persists pending element collections in SharedPreferences for session recovery. `S3UploadService` handles async uploads with multi-format support (JPEG, PNG, WebP) and presigned URL flow. FortuneResult caching prevents repeated AI API calls. |
-| 9 | Fortune Image Generation | AI Visualization | DALL-E integration for fortune visualization via `generate_fortune_image_with_ai()`. Character file upload caching via OpenAI Files API. Images stored in FortuneResult `fortune_image` field (`fortunes/%Y/%m/%d/`). |
+| 9 | Fortune Image Generation | AI Visualization | **Google Gemini 2.5 Flash** integration for 4-panel comic fortune visualization (2:3 aspect ratio) via `generate_fortune_image_with_ai()`. Character images stored in `/core/static/characters/` (wood.png, fire.png, earth.png, metal.png, water.png). Generated images stored in FortuneResult `fortune_image` field. **Completion Celebration**: 25 pre-generated images in `/core/static/complete/result_{user_element}_{needed_element}.png` shown when user collects 5+ needed elements (displays "✨기운을 모두 채웠어요!✨" with golden styling and +20 bonus points). |
 | 10 | Test Coverage | Quality Assurance | Android: 80%+ coverage via JaCoCo (36 unit tests, 32 instrumented tests). Backend: 89% coverage via coverage.py (13 test files). CI/CD via GitHub Actions (`python-tests.yml`). External VLM validation via Weights & Biases reports. |
+| 11 | Guided Onboarding | User Education | Multi-stage onboarding system: (1) `IntroActivity` with 6-page ViewPager2, (2) `ProfileInputFragment` with 4-step wizard and nickname validation (max 6 chars), (3) `SajuGuideNudgeOverlayFragment` during fortune generation, (4) `SajuGuideWalkthroughOverlayFragment` synchronized with 6-page guide, (5) `ElementCollectionNudgeOverlayFragment` for AR introduction. All states tracked via SharedPreferences flags. Separated tutorial buttons ("📖 사주 가이드", "🎯 개운 튜토리얼") for replay. |
 
 
 ## 7. User Interface Requirements
@@ -247,37 +273,34 @@ As a registered user, I want to view and edit my profile information including b
 
 ![First Access Screen](./requirements-and-specifications/ProfileEditingView.jpeg)
 
-Initial login screen with Google social login option and onboarding flow (4 steps) for collecting user's birth date, time, gender, and nickname.
+Initial login screen with Google social login option, followed by 6-page intro walkthrough (`IntroActivity` with ViewPager2) and 4-step profile wizard (`ProfileInputFragment`) for collecting user's birth date, time, gender, and nickname (max 6 characters with validation). Dark-themed spinners for date/time selection.
 
 ### 7.2 Main Screen 1 - Home Tab (Today's Fortune)
 
 ![main-tab-1](https://github.com/user-attachments/assets/7d9cbcf0-51ab-42ef-90ac-97ed992cf563)
 
-Main screen displaying detailed analysis about today's fortune and user's expected behavior for 개운. This page provides a reason of the today's fortune and lacking elements.
-Also, use can experience informative 'Game Tutorial' for AR Game.
+Main screen (`TodayFortuneFragment`) displaying detailed analysis about today's fortune with AI-generated 4-panel comic image and TTS speaker icons. Shows fortune score, deficient elements, and daily guidance. **Two separated tutorial buttons**: "📖 사주 가이드" (navigates to Saju Guide with walkthrough) and "🎯 개운 튜토리얼" (replays AR tutorial). **Completion celebration**: When 5+ elements collected, displays "✨기운을 모두 채웠어요!✨" with golden styling and completion image.
 
 ### 7.3 Main Screen 2 - Guide Tab (Saju Explanation)
 
 ![main-tab-2](https://github.com/user-attachments/assets/1aed80c2-5d24-4c91-9b0c-c6baf6416728)
 
-This tab gives concise explanation about Saju. Even an user who is not familiar with Saju Concept can understand what is 'saju' and 'today's fortune' and why they have to actively '개운 AR Game'
-
-Main screen displaying today's fortune analysis and deficient energy information. Shows current date/time, fortune balance score, and the specific Chakras the user needs to collect. Includes a camera button to start AR Chakra collection missions.
+Educational 6-page guide (`SajuGuideFragment`) about the Saju system with ViewPager2 and dot indicators. For first-time users, `SajuGuideWalkthroughOverlayFragment` provides synchronized page-by-page explanations covering: 사주 → 일주 → 천간/지지 → 오행 → 사주팔자+운기 → 개운. Helps users understand why they need to participate in AR element collection.
 
 ### 7.4 Main Screen 3: AR Game Tab (Chakra Collection Game) 
 
 ![main-tab-3](https://github.com/user-attachments/assets/b830a069-65cb-4276-91e5-2e2233ac0120)
 
-AR camera interface with real-time object detection. When an appropriate object matching the user's deficient Chakra is detected, a 3D Chakra object (e.g., "물 원소" - water Chakra) appears as an AR overlay on the detected object. Users can interact with the 3D Chakra to collect it, and when user successes the mission, user obtains that element. User can view gained elements so far in his profile.
+AR camera interface (`ARFragment`) with VLM-powered object detection. Press-and-hold scan with configurable crop ratio (30%-100%). When element detected, 3D sphere with jumping/rotating animations appears with gamified message "몬스터 출현! 클릭하여 수집해보세요!". First-time users see `TutorialOverlayFragment` with Pokemon-style dialogue and `SpotlightOverlayView` highlighting UI elements. Photos auto-captured on collection and uploaded to S3. **On quest completion (5 elements)**: Invalidates `FortuneViewModel` cache to refresh home screen with celebration image.
 
 ### 7.4 Main Screen 4: History Tab (Monthly Chakra Collection History) 
 
 ![main-tab-4](https://github.com/user-attachments/assets/5d2d727c-ca1b-488e-9ab5-9bd1b71f89ec)
 
-User can get information about their Chakra Collection History by month. This view uses calender UI to give more visualized experience about their collection history. User also can get information by 'Monthly Summarization Table' below calender.
+Monthly collection history (`AtomFragment`) with calendar grid (`CalendarAdapter`) showing daily progress indicators: checkmarks for completion, element-colored dots for partial collection. `ElementHistoryDialogFragment` provides element-specific collection details. Monthly summarization table displays completion statistics. Data loaded via `/api/chakra/monthly-history/`.
 
 ### 7.5 Main Screen 5: Profile Tab
 
 ![main-tab-5](https://github.com/user-attachments/assets/8040bf1b-e8d2-4b07-9197-2188a988f735)
 
-User profile showing nickname, birth information (Saju details), and accumulated Chakra collection statistics (목·화·토·금·수). Displays historical data of collected Chakras over time, achievement badges for mission completion, and settings options.
+User profile (`ProfileFragment`) showing nickname (max 6 chars), birth information (Saju details with Four Pillars 간지), and accumulated Chakra collection statistics (목·화·토·금·수). Edit via `ProfileEditFragment` with dark-themed spinners and validation. Soft delete account option. Data managed via `/api/user/profile/`.
