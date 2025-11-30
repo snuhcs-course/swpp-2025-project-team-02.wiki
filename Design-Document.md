@@ -15,14 +15,10 @@
     - [2.2.2 Backend Class Diagram](#222-backend-class-diagram)
     - [2.2.3 DB Model](#223-db-model)
 
-- [3. Technical Specification](#3-technical-specification)
-  - [3.1 On-device VLM](#31-on-device-vlm)
-  - [3.2 Google ARCore](#32-google-arcore)
-
-- [4. Testing Plan](#4-testing-plan)
-  - [4.1 Client Unit & Integration Testing](#41-client-unit-&-integration-testing)
-  - [4.2 Server Testing](#42-server-testing)
-  - [4.3 Acceptance Testing](#43-acceptance-testing)
+- [3. Testing Plan](#3-testing-plan)
+  - [3.1 Client Unit & Integration Testing](#31-client-unit-&-integration-testing)
+  - [3.2 Server Testing](#32-server-testing)
+  - [3.3 Acceptance Testing](#33-acceptance-testing)
 
 # 1. Document Revision History
 
@@ -35,14 +31,53 @@
 | Rev 3.0 | 2025-11-02 | Concretize               |
 | Rev 4.0 | 2025-11-16 | Added Usability Feature  |
 | Rev 5.0 | 2025-11-27 | Comprehensive codebase sync - Updated class diagrams, AR/VLM pipeline, testing plan |
+| Rev 6.0 | 2025-11-30 | Added TTS system, 6-page onboarding, completion celebration, Gemini image generation, date-based fortune API, ARFragment cache invalidation on quest completion |
 
 # 2. System Design
 
 ## 2.1 System Architecture
 
 ### 2.1.1 High-Level Architecture
-![High-Level Architecture](https://github.com/user-attachments/assets/40b15757-ade2-4a77-966b-6df9bf90e6b1)
-Our project follows a client-server architecture with an Android client, Django REST backend, and external services. The Android client is built using Kotlin with **Google ARCore** for AR interactions and **Retrofit** for HTTP communication. The backend uses Django REST Framework with Python, handling fortune calculation, Saju analysis, and AI-powered content generation via OpenAI API. PostgreSQL (AWS RDS) serves as the main database, AWS S3 (MinIO compatible) for image storage, and ThreadPoolExecutor for async task processing. Authentication is managed through Google OAuth2 with JWT tokens (SimpleJWT).
+
+```mermaid
+flowchart TB
+    subgraph Android["📱 Android Client (Kotlin)"]
+        UI[MainActivity / Fragments]
+        VM[ViewModels]
+        Repo[Repositories]
+        AR[ARCore + VLM]
+        Retrofit[Retrofit HTTP Client]
+    end
+
+    subgraph Backend["🖥️ Django Backend (Python)"]
+        DRF[Django REST Framework]
+        Views[ViewSets & Serializers]
+        Services[FortuneService / ImageService]
+        Tasks[ThreadPoolExecutor Tasks]
+        Models[User / FortuneResult / ChakraImage]
+    end
+
+    subgraph External["☁️ External Services"]
+        OAuth[Google OAuth2]
+        OpenAI[OpenAI API<br/>GPT-4o / Realtime TTS]
+        Gemini[Google Gemini API<br/>2.5 Flash Image]
+        S3[AWS S3 / MinIO]
+        RDS[(PostgreSQL RDS)]
+    end
+
+    UI --> VM --> Repo --> Retrofit
+    AR --> Repo
+    Retrofit <-->|JWT Auth| DRF
+    DRF --> Views --> Services
+    Services --> Tasks
+    Services --> Models
+    Models --> RDS
+    Services --> OpenAI
+    Services --> S3
+    DRF <-->|OAuth| OAuth
+```
+
+Our project follows a client-server architecture with an Android client, Django REST backend, and external services. The Android client is built using Kotlin with **Google ARCore** for AR interactions and **Retrofit** for HTTP communication. The backend uses Django REST Framework with Python, handling fortune calculation, Saju analysis, and AI-powered content generation via **OpenAI API** (GPT-4o for fortune text, Realtime API for TTS) and **Google Gemini API** (2.5 Flash for 4-panel comic image generation). PostgreSQL (AWS RDS) serves as the main database, AWS S3 (MinIO compatible) for image storage, and ThreadPoolExecutor for async task processing. Authentication is managed through Google OAuth2 with JWT tokens (SimpleJWT).
 
 ### 2.1.2 Object Detection and AR Pipeline
 
@@ -154,26 +189,29 @@ The following class diagram depicts the comprehensive Android architecture organ
 
 - `MainActivity`: Primary entry point hosting main UI fragments via bottom navigation (Home, Guide, AR, Atom, Profile tabs), manages token validation, Google Sign-In client, ARCore session lifecycle, permission requests, and logout functionality
 - `AuthContainerActivity`: Dedicated authentication flow container managing `SignInFragment` and `ProfileInputFragment` navigation
-- `IntroActivity`: Onboarding screen for first-time users displaying intro pages via `ViewPager2` with dot indicators using `IntroPagerAdapter`
+- `IntroActivity`: 6-page onboarding flow for first-time users displaying intro pages via `ViewPager2` with dot indicators (1/6, 2/6, etc.) using `IntroPagerAdapter`. Includes page-specific animations (rotate_clockwise on page 4, fade_animation) and skip button
 
 **Auth & Onboarding Fragments** (Authentication and user management)
 
 - `SignInFragment`: Handles Google OAuth sign-in flow with token exchange, backend verification, and profile status checking
-- `ProfileInputFragment`: Multi-step form for capturing user birth date (solar/lunar), time (십이시), gender, and nickname during signup
-- `ProfileEditFragment`: Full-form profile modification (birth date, gender, calendar type, time units)
-- `TutorialOverlayFragment`: Pokemon-style dialogue tutorial overlay with spotlight effect explaining app mechanics and AR element collection
+- `ProfileInputFragment`: 4-step wizard form for capturing user birth date (solar/lunar), time (십이시), gender, and nickname during signup. **Nickname validation**: Max 6 characters with real-time InputFilter and auto-hiding error message ("닉네임은 최대 6자까지 입력 가능합니다"). Dark theme spinners for date/time selection
+- `ProfileEditFragment`: Full-form profile modification (birth date, gender, calendar type, time units) with dark theme styling and validation
+- `TutorialOverlayFragment`: Pokemon-style dialogue tutorial overlay (5-dialogue sequence) with mascot character. Uses `SpotlightOverlayView` for circular highlighting of UI elements (fortune card, element balance, score). Tracks state via "has_seen_home_tutorial" SharedPreferences flag
+- `SajuGuideNudgeOverlayFragment`: **NEW** - Shows during fortune generation to guide users to Saju Guide. 3-step dialogue sequence. Buttons: "나중에" (Later), "가이드 보기" (View Guide). Tracks via "has_seen_saju_guide_nudge" flag
+- `SajuGuideWalkthroughOverlayFragment`: **NEW** - 6-page walkthrough synchronized with SajuGuideFragment's ViewPager2. Explains: 사주 → 일주 → 천간/지지 → 오행 → 사주팔자+운기 → 개운. Tracks via "has_completed_saju_guide_walkthrough" flag
+- `ElementCollectionNudgeOverlayFragment`: Element collection incentive nudge with 3-dialogue sequence. Shows after fortune generated and Saju Guide viewed. Buttons: "나중에" (Later), "기운 보충하기" (Collect Elements). Tracks via "has_seen_element_collection_nudge" flag
 
 **Main UI Fragments** (Core functionality - 9 fragments)
 
 - `HomeFragment`: Home tab - displays today's fortune summary and loading state via `FortuneViewModel`
-- `TodayFortuneFragment`: Complete daily fortune display with Saju Palza (Four Pillars), animated fortune cards with TTS integration, fortune image URL, and tutorial triggers
+- `TodayFortuneFragment`: Complete daily fortune display with Saju Palza (Four Pillars), animated fortune cards with TTS integration, fortune image URL. **Separated tutorial buttons**: "📖 사주 가이드" (navigates to SajuGuideFragment with walkthrough) and "🎯 개운 튜토리얼" (replays AR tutorial). Methods: `navigateToSajuGuideWithWalkthrough()`, `resetTutorials()`
 - `DetailAnalysisFragment`: Comprehensive Saju analysis view showing user's Four Pillars breakdown with elemental readings
-- `SajuGuideFragment`: Educational guide about the Saju system using `ViewPager2` with dot indicators
+- `SajuGuideFragment`: Educational 6-page guide about the Saju system using `ViewPager2` with dot indicators. Integrates with `SajuGuideWalkthroughOverlayFragment` for first-time guided walkthrough. Checks `start_saju_walkthrough` navigation argument
 - `SettingsFragment`: Application settings and preferences management
 
 **AR & Collection Fragments** (Augmented Reality gameplay)
 
-- `ARFragment`: Core AR camera experience with configurable object detection pipeline (VLM/MLKit), press-and-hold scan with size selection (30%-100%), 3D element sphere rendering, VLM-powered classification with async callbacks, element collection logic with sound effects, and `BoundingBoxOverlayView` for visual feedback
+- `ARFragment`: Core AR camera experience with configurable object detection pipeline (VLM/MLKit), press-and-hold scan with size selection (30%-100%), 3D element sphere rendering, VLM-powered classification with async callbacks, element collection logic with sound effects, and `BoundingBoxOverlayView` for visual feedback. **Gamified messaging**: "몬스터 출현! 클릭하여 수집해보세요!" (Monster appeared! Click to collect!). **Quest Completion**: When 5 elements collected, triggers `FortuneViewModel.refreshFortuneData()` to invalidate cache and fetch updated fortune image (celebration image from backend).
 - `AtomFragment`: Calendar view displaying monthly element collection progress with completion tracking, day-by-day visualization, and monthly summarization table
 
 **User Profile Fragments**
@@ -227,7 +265,7 @@ The following class diagram depicts the comprehensive Android architecture organ
 **UI Components** (Reusable views and adapters)
 
 **Custom Views:**
-- `FortuneCardView`: Custom `CardView` displaying daily fortune with TTS playback (Android native or OpenAI Realtime), element balance visualization, chakra readings, and toggleable detail mode
+- `FortuneCardView`: Custom `CardView` displaying daily fortune with TTS playback (Android native or OpenAI Realtime), element balance visualization, chakra readings, and toggleable detail mode. **Completion Celebration**: When 5 elements collected (`currentCount >= TARGET_COLLECTION_COUNT`), displays "✨기운을 모두 채웠어요!✨" with golden styling, bonus score calculation (+4 points per element), and pre-generated completion image
 - `SajuPaljaView`: Renders Four Pillars of Destiny in 2x2 grid with hanja characters and element-specific colors
 - `TodaySajuPaljaView`: Extended saju view with 2x4 table for daily fortune pillars (대운/세운/월운/일운)
 - `SimpleMascotView`: Animated mascot character display for UI engagement
@@ -236,7 +274,7 @@ The following class diagram depicts the comprehensive Android architecture organ
 - `CustomToast`: Custom toast notification design with styling for error/success messages
 
 **Adapters:**
-- `IntroPagerAdapter`: `ViewPager2` adapter for 5 intro tutorial pages with animations
+- `IntroPagerAdapter`: `ViewPager2` adapter for 6 intro tutorial pages with animations (IntroPage1-6ViewHolder with data binding)
 - `HomePagerAdapter`: Fragment state adapter for home page sections
 - `HomeViewPagerAdapter`: Alternative ViewPager adapter for home fragments
 - `CalendarAdapter`: `GridLayout` adapter for monthly calendar display with element collection progress dots and completion checkmarks
@@ -342,7 +380,79 @@ The diagram shows clear separation of concerns with dependencies flowing through
 
 The architecture supports testability, maintainability, and scalability through well-defined boundaries between presentation, domain, and data layers, with **85 total source files (70 Kotlin, 15 Java)** organized across 12 main packages.
 
-<img width="2021" height="1721" alt="android_class_diagram" src="https://github.com/user-attachments/assets/f73e8600-7a21-4433-9d3c-d50a93b7ddfc" />
+```mermaid
+classDiagram
+    direction TB
+
+    %% Presentation Layer
+    class MainActivity {
+        +NavController navController
+        +setupNavigation()
+    }
+    class FortuneViewModel {
+        +fortune: StateFlow
+        +loadFortune()
+    }
+    class ARFragment {
+        +ArSession session
+        +VLMObjectDetector detector
+        +onScanPressed()
+    }
+
+    %% Domain Layer
+    class FortuneRepository {
+        +getDailyFortune()
+        +collectElement()
+    }
+    class VLMObjectDetector {
+        +SmolVLMManager vlm
+        +detectObject(bitmap)
+    }
+    class SmolVLMManager {
+        +Flow~String~ stream
+        +processImage(bitmap)
+    }
+
+    %% Data Layer
+    class Api {
+        <<interface>>
+        +getFortune()
+        +collectElement()
+        +uploadImage()
+    }
+    class RetrofitClient {
+        +AuthInterceptor interceptor
+        +create()
+    }
+    class S3UploadService {
+        +uploadToS3(file)
+    }
+
+    %% AR Components
+    class RenderComponent {
+        <<interface>>
+        +render(pose)
+    }
+    class ChakraRenderComponent {
+        +ModelRenderable model
+        +render(pose)
+    }
+    class ConfigurableDetectorFactory {
+        +create(config)
+    }
+
+    MainActivity --> FortuneViewModel
+    MainActivity --> ARFragment
+    FortuneViewModel --> FortuneRepository
+    ARFragment --> VLMObjectDetector
+    VLMObjectDetector --> SmolVLMManager
+    FortuneRepository --> Api
+    Api <|.. RetrofitClient
+    ARFragment --> RenderComponent
+    RenderComponent <|.. ChakraRenderComponent
+    VLMObjectDetector <.. ConfigurableDetectorFactory
+    ARFragment --> S3UploadService
+```
 
 
 ### 2.2.2 Backend Class Diagram
@@ -360,7 +470,7 @@ The following class diagram illustrates the backend architecture built with Djan
 - **Core Serializers** (core/serializers.py): A comprehensive set of serializers for Saju (Stem, Branch, Ganji), Fortune (FortuneScore, AIResponse, FortuneResult), Image (ChakraImage, PresignedURL), and various API Response models.
 
 **Services Layer** (Business Logic)
-- **FortuneService** (core/services/fortune.py, ~1017 lines): Core orchestration service. Key methods: `get_user_saju_info()`, `calculate_day_ganji()`, `calculate_fortune_balance()` (entropy-based scoring 0-100 across 16 elements), `analyze_saju_compatibility()`, `generate_fortune_with_ai()` (OpenAI structured output with Pydantic models), `generate_fortune_image_with_ai()` (DALL-E integration), `get_character_file_path()`, `_upload_character_file()` (OpenAI Files API with caching).
+- **FortuneService** (core/services/fortune.py, ~1017 lines): Core orchestration service. Key methods: `get_user_saju_info()`, `calculate_day_ganji()`, `calculate_fortune_balance()` (entropy-based scoring 0-100 across 16 elements), `analyze_saju_compatibility()`, `generate_fortune_with_ai()` (OpenAI structured output with Pydantic models), `generate_fortune_image_with_ai()` (**Google Gemini 2.5 Flash** for 4-panel comic generation with 2:3 aspect ratio, incorporating character images from `/core/static/characters/`), `get_character_file_path()`. **Completion Images**: 25 pre-generated images in `/core/static/complete/result_{user_element}_{needed_element}.png` shown when user collects 5+ elements.
 - **ImageService** (core/services/image.py): Handles all photo upload and storage operations. Generates S3/MinIO presigned URLs for direct client uploads (5-minute expiration), extracts EXIF data (GPS, timestamp, device info), and saves image records. Configurable via `USE_S3` setting.
 - **DaewoonCalculator** (core/services/daewoon.py): Calculates Daewoon (大運, major life cycles) including `calculate_daewoon_direction()` (forward/backward based on gender and yearly yin-yang), `calculate_daewoon_starting_age()`, and `calculate_daewoon()` (current GanJi pillar). Uses `astronomy-engine` for solar term calculations.
 
@@ -374,10 +484,11 @@ The following class diagram illustrates the backend architecture built with Djan
 - **User Management Views** (user/views.py): `UserProfileView` (GET/PATCH for profile retrieval/updates, triggers Saju recalculation, invalidates existing fortune results on Saju changes, includes chakra collection status in GET) and `UserDeletionView` (DELETE for soft deletion).
 - **Core Business Views** (core/views.py):
   - `ChakraImageViewSet`: RESTful endpoints for image management including: `presigned-url` (S3 upload URL), `collect` (record collection), `collection-status`, `needed-element`, `today-progress`, `monthly-history`, `element-focused-history`.
-  - `FortuneViewSet`: Handles fortune generation via `@action today` (GET), which retrieves from `FortuneResult` cache or triggers async generation via `schedule_fortune_generation()`.
+  - `FortuneViewSet`: Handles fortune generation via `@action today` (GET), which retrieves from `FortuneResult` cache or triggers async generation via `schedule_fortune_generation()`. **Completion Detection**: `get_user_element_en()` helper extracts user's 일간 (daily stem) to determine their element. If `ChakraImage.count(user, date, needed_element) >= 5`, returns completion image (`result_{user_element}_{needed_element}.png`) instead of regular fortune image.
 
 **Management Commands** (core/management/commands/)
-- `generate_daily_fortunes`: Pre-generate fortunes for all active users. Options: `--workers N`, `--dry-run`, `--user-id N`, `--date YYYY-MM-DD`. Typically scheduled for 10 PM daily.
+- `generate_daily_fortunes`: Pre-generate fortunes for all active users. Options: `--workers N`, `--dry-run`, `--user-id N`, `--date YYYY-MM-DD`. Skips image generation in batch mode (`generate_image=False`). Typically scheduled for 10 PM daily.
+- `generate_fortune_images`: Generate only images for existing FortuneResult records. Options: `--workers N`, `--skip-existing`, `--user-id N`, `--date YYYY-MM-DD`. Used for backfilling images after fortune generation.
 
 **Middleware** (core/middleware.py)
 - `TestAuthenticationMiddleware`: Supports `X-Test-User-Id` header for development/testing. Only active when `DEVELOPMENT_MODE=True` or `TESTING_MODE=True`.
@@ -390,7 +501,7 @@ The following class diagram illustrates the backend architecture built with Djan
 4.  **Database Caching Pattern**: `FortuneResult` model acts as a cache to avoid repeated expensive AI API calls.
 5.  **Async Processing Pattern**: ThreadPoolExecutor (max 5 workers) for background fortune generation with status tracking.
 6.  **Domain-Driven Design**: Traditional Korean fortune concepts (Saju, GanJi, Five Elements, Daewoon, 60 Gapja cycle) modeled as domain value objects in `saju_concepts.py`.
-7.  **AI Integration**: OpenAI with structured output (Pydantic models) for consistent, type-safe AI fortune generation. DALL-E for fortune visualization.
+7.  **AI Integration**: OpenAI GPT-4o with structured output (Pydantic models) for consistent, type-safe AI fortune generation. **Google Gemini 2.5 Flash** for 4-panel comic fortune visualization (replaced DALL-E). OpenAI Realtime API for high-quality TTS streaming on Android.
 8.  **Direct-to-Cloud Upload**: S3/MinIO presigned URLs (5-min expiration) enable direct client uploads, reducing server load.
 9.  **Permission Abstraction**: `DevelopmentOrAuthenticated` permission class allows flexible auth behavior across environments.
 10. **Entropy-Based Scoring**: Fortune balance calculated using entropy scoring (0-100) across 16 elements from user's Saju, current date's Saju, and Daewoon.
@@ -400,7 +511,7 @@ The following class diagram illustrates the backend architecture built with Djan
 **Core URLs** (`/api/`):
 - `chakras/`, `fortunes/` - ViewSet routes
 - `chakra/upload-url/`, `chakra/collect/`, `chakra/collection-status/`, `chakra/needed-element/`, `chakra/today-progress/`, `chakra/monthly-history/`, `chakra/element-focused-history/`
-- `fortune/today/`
+- `fortune/today/` - Supports optional `?date=YYYY-MM-DD` parameter for date-specific fortune retrieval. Returns `fortune_image_url` pointing to completion image when 5+ elements collected
 
 **User URLs** (`/api/user/`):
 - `auth/google/`, `auth/refresh/`, `auth/verify/`, `auth/logout/`
@@ -621,316 +732,12 @@ erDiagram
     fortuna_users ||--o{ core_chakraimage : "uploads"
     fortuna_users ||--o{ core_fortuneresult : "receives"
 ```
----
-# 3. Technical Specification
-
-## 3.1 On-device VLM
-
-## 3.2 Google ARCore
-
-### 3.2.1 ARCore Setup and Configuration
-
-**📁 Directory Structure:**
-```
-app/src/main/java/com/example/fortuna_android/ui/
-├── ARFragment.kt                    # Main AR UI component
-├── ARSessionManager.kt              # Session management interface
-├── ARCoreSessionLifecycle.kt        # Session lifecycle implementation
-└── ARRenderer.kt                    # AR rendering engine
-```
-
-The project integrates Google ARCore SDK for Android through the following approach:
-
-**Core ARCore Session Configuration**
-- **File**: `app/src/main/java/com/example/fortuna_android/ui/ARFragment.kt:197-233`
-- **Focus Mode**: AUTO for better object detection
-- **Depth Mode**: Automatically selected based on device capability (AUTOMATIC → RAW_DEPTH_ONLY → DISABLED)
-- **Camera Configuration**: Back-facing camera with highest available resolution
-
-**Session Lifecycle Management**
-**Files:**
-- `app/src/main/java/com/example/fortuna_android/ui/ARCoreSessionLifecycle.kt` - Main lifecycle implementation
-- `app/src/main/java/com/example/fortuna_android/ui/ARSessionManager.kt` - Interface definition
-
-The ARCore session lifecycle is managed through a dedicated `ARCoreSessionLifecycleHelper` class that implements the Android Lifecycle API pattern:
-
-**Key Features**:
-- Automatic ARCore installation request
-- Camera permission handling
-- Session creation, pause, resume, and destruction
-- Exception handling for common ARCore errors
-
-**Session Manager Interface** (`ARSessionManager.kt:10-41`):
-```kotlin
-interface ARSessionManager : LifecycleObserver {
-    var exceptionCallback: ((Exception) -> Unit)?
-    var beforeSessionResume: ((Session) -> Unit)?
-    val sessionCache: Session?
-    fun onRequestPermissionsResult(...)
-    fun tryCreateSession(): Session?
-}
-```
-
-**Camera Setup**
-- **File**: `app/src/main/java/com/example/fortuna_android/ui/ARFragment.kt:222-228`
-- Back-facing camera selection
-- Maximum resolution configuration for optimal object detection
-- Autofocus enabled for sharp image capture
-
-**Tracking State Handling**
-- **File**: `app/src/main/java/com/example/fortuna_android/ui/ARRenderer.kt:514-516`
-- Frame processing only occurs when ARCore tracking state is `TRACKING`
-- Graceful degradation when tracking is lost
 
 ---
 
-### 3.2.2 3D Element-Character Assets
+# 3. Testing Plan
 
-**3D object generation**
-- Initial 3D object constructed from 2D image using https://hyper3d.ai/
-- Refine and cutomize 3D objects with Blender
-
-**📁 Core Rendering Files:**
-```
-app/src/main/assets/
-├── shaders/
-│   ├── object.vert                  # Vertex shader for 3D objects
-│   └── object.frag                  # Fragment shader for lighting & texturing
-└── rendered/
-    ├── fire/base.obj + texture_diffuse.png
-    ├── metal/base.obj + texture_diffuse.png
-    ├── earth/base.obj + texture_diffuse.png
-    ├── wood/base.obj + texture_diffuse.png
-    └── water/base.obj + texture_diffuse.png
-```
-**manufacturing 3d objects** 
-<img width="753" height="451" alt="blender" src="https://github.com/user-attachments/assets/ee956e92-8698-4294-bd55-670e29cc79e8" />
-
-**texture_diffuse.png example**  
-<img width="423" height="424" alt="image" src="https://github.com/user-attachments/assets/0307ac3b-0b5a-4fc2-a4d9-e01d2968dc77" />
-
----
-
-### 3.2.3 AR Rendering Architecture
-
-**📁 Directory Structure:**
-```
-app/src/main/java/com/example/fortuna_android/render/
-├── RenderComponent.kt               # Base component interface
-├── CompositeRenderer.kt             # Composite pattern implementation
-├── BackgroundRendererComponent.kt   # Camera feed rendering
-├── PointCloudRendererComponent.kt   # Environment mapping
-├── ObjectRendererComponent.kt       # AR objects rendering
-├── ObjectRender.kt                  # Core object rendering logic
-├── PointCloudRender.kt              # Point cloud rendering logic
-└── RenderContext.kt                 # Shared rendering data
-```
-
-The AR rendering system uses the **Composite Design Pattern** to organize rendering components hierarchically:
-
-**Root Structure**
-- **File**: `app/src/main/java/com/example/fortuna_android/ui/ARRenderer.kt:339-348`
-```
-AR Root
-├── BackgroundRendererComponent (Camera feed)
-└── 3D Scene
-    ├── PointCloudRendererComponent (Environment mapping)
-    └── ObjectRendererComponent (AR objects/spheres)
-```
-
-**1. Background Renderer**
-- **File**: `app/src/main/java/com/example/fortuna_android/render/BackgroundRendererComponent.kt`
-- **Core Logic**: `app/src/main/java/com/example/fortuna_android/common/samplerender/arcore/BackgroundRenderer.java`
-- Renders live camera feed as background
-- Handles depth visualization (optional)
-- Updates display geometry per frame
-
-**2. Point Cloud Renderer**
-- **File**: `app/src/main/java/com/example/fortuna_android/render/PointCloudRendererComponent.kt`
-- **Core Logic**: `app/src/main/java/com/example/fortuna_android/render/PointCloudRender.kt`
-- Visualizes ARCore's environmental understanding
-- Shows detected feature points in 3D space
-- Helps users understand tracking quality
-
-**3. Object Renderer**
-- **File**: `app/src/main/java/com/example/fortuna_android/render/ObjectRendererComponent.kt`
-- **Core Logic**: `app/src/main/java/com/example/fortuna_android/render/ObjectRender.kt`
-- Renders interactive 3D objects (spheres) at anchor positions
-- Handles animation (jumping/rotating effects)
-- Manages distance-based scaling
-- Element-specific visual styling
-
-
-**Rendering Pipeline**
-- **File**: `app/src/main/java/com/example/fortuna_android/ui/ARRenderer.kt:466-535`
-The rendering pipeline processes each frame through:
-1. ARCore session update
-2. Camera matrix calculation
-3. Tracking state validation
-4. Composite renderer tree traversal
-5. Individual component rendering
-
-**3D Object Positioning and Anchoring**
-
-**Files:**
-- `app/src/main/java/com/example/fortuna_android/render/ObjectRender.kt:172-187`
-- `app/src/main/java/com/example/fortuna_android/ui/ARRenderer.kt:639-673`
-
-**Anchor Position**
-- Objects are positioned using ARCore Anchor system for persistent world positions
-- Uses ARCore hit-testing for accurate world positioning
-- Converts 2D screen coordinates to 3D world positions
-- Creates persistent anchors for stable object placement
-- Distance calculation for size scaling
-- 3D coordinates extracted from `Pose.translation` (x, y, z in meters)
-- Pose includes both position and orientation in world space
-
-**Anchor Stability**
-- Anchors remain stable across tracking interruptions
-- Anchoring location pre-calculated with the analyze call, so anchor is made on initial location
-- Even camera has moved during the analysis, anchoring is not effected
-
-**Camera-Facing Billboard System**
-- **File**: `app/src/main/java/com/example/fortuna_android/render/ObjectRender.kt:188-201`
-- Objects automatically rotate to face the camera for optimal visibility
-- Camera position extracted from calculating **inverse view matrix** transformation
-- Y-axis rotation calculated using `atan2(dirX, dirZ)` for horizontal facing
-- Maintains object upright orientation (no tilting)
-
-**3D Character Animation System**
-- **File**: `app/src/main/java/com/example/fortuna_android/render/ObjectRender.kt:204-212`
-- Objects randomly has one of the two-kind animations
-- Jumping Animation (cute jumping up-and-down)
-- Rotating Animation (rotating on y-axis)
-
-**Shader-Based Rendering**
-
-**Vertex Shader (object.vert)**
-- Transforms 3D object vertices from world space to screen space
-- Input: 3D position, texture coordinates, surface normals
-- Output: Screen position, transformed normals, UV coordinate
-
-**Fragment Shader (object.frag)**
-- Determines the final color of each pixel
-- Input: Interpolated vertex data (normals, UV coords)
-- Output: Final pixel color with lighting
-
----
-
-### 3.2.4 AR Session Management
-
-The AR session is tightly integrated with Android's activity lifecycle:
-
-**ARFragment Lifecycle** (`ARFragment.kt:736-774`):
-- `onResume`: Show surface view, resume session, start background music
-- `onPause`: Hide surface view, pause session, pause audio
-- `onStop`: Ensure cleanup without disrupting MainActivity's ARCore management
-
-**Session Helper Lifecycle** (`ARCoreSessionLifecycle.kt:75-102`):
-- `onResume`: Check permissions, create session, configure and resume
-- `onPause`: Pause ARCore session
-- `onDestroy`: Properly close ARCore session and release native resources
-
-**Permission and Installation Handling**
-
-**Camera Permissions** (`ARCoreSessionLifecycle.kt:76-79`):
-- Runtime permission requests
-- Permission rationale display
-- Settings redirection for denied permissions
-
-**ARCore Installation** (`ARCoreSessionLifecycle.kt:54-64`):
-- Automatic installation request through `ArCoreApk.requestInstall()`
-- Graceful handling of installation pending state
-- Session creation retry after installation
-
-**Exception Management** (`ARFragment.kt:1620-1641`):
-- Comprehensive error mapping for ARCore exceptions
-- User-friendly error messages
-- Camera access error categorization
-- Graceful degradation strategies
-
----
-
-### 3.2.5 UI/UX Components
-
-**Scan Button**
-- **File**: `app/src/main/java/com/example/fortuna_android/ui/ARFragment.kt:1524-1611`
-- Press-and-hold interaction for size selection
-- Real-time visual feedback (30%-100% range)
-- Audio feedback during interaction
-- Prevents accidental scanning
-
-**Bounding Box Overlay**
-- **File**: `app/src/main/java/com/example/fortuna_android/ui/BoundingBoxOverlayView.kt`
-- Transparent overlay for detection visualization
-- Dynamic size preview during scanning
-- Object detection result display
-- VLM analysis state indication
-
-**Audio Integration**
-- **Files**: `app/src/main/java/com/example/fortuna_android/ui/ARFragment.kt:435-725`
-- Background music during AR session (lines 435-520)
-- Element-specific sound effects (Pokémon-style) (lines 525-642)
-- Scan button interaction sounds (lines 647-684)
-- VLM analysis audio feedback (lines 688-734)
-
----
-
-### 3.2.6 Performance Considerations
-
-**Rendering Performance Optimizations**
-
-**GPU Resource Management**
-- **File**: `app/src/main/java/com/example/fortuna_android/render/ObjectRender.kt:86-135`
-- Meshes and textures loaded once during surface creation
-- OpenGL shader compilation cached for reuse
-- Depth testing enabled for proper z-ordering
-- Texture clamping prevents UV coordinate artifacts
-- Batch rendering where possible
-- Level-of-detail based on distance
-- Optimized point cloud rendering
-
-**Matrix Calculation Efficiency**
-- **File**: `app/src/main/java/com/example/fortuna_android/render/ObjectRender.kt:79-81`
-- Pre-allocated transformation matrices (model, modelView, modelViewProjection)
-- Matrix calculations performed on CPU, passed to GPU as uniforms (for rendering)
-- View and projection matrices shared across all objects
-
-**Culling and LOD**
-- Objects beyond reasonable viewing distance automatically culled
-- Animation updates only when objects are visible
-- Texture resolution optimized for mobile GPU performance
-
-**Memory Optimization**:
-- Anchor cleanup when objects are collected
-- Texture reuse for similar objects
-- Frame allocation minimization in render loop
-- Background thread for heavy VLM processing
-
-**Hardware Requirements**:
-- ARCore-supported device
-- Minimum Android API 28
-- Sufficient RAM for VLM processing
-- GPU support for OpenGL ES 3.0+
-
-**Graceful Degradation**:
-- Fallback for devices without depth support
-- Reduced quality modes for older devices
-- Error handling for unsupported features
-
----
-
-### 3.2.7 Conclusion
-
-The AR implementation in Fortuna Android demonstrates a sophisticated integration of ARCore with modern Android development practices. The use of design patterns (Composite for rendering), proper lifecycle management, and asynchronous processing creates a robust and maintainable AR experience. 
-
-The architecture supports future extensibility through its modular design, comprehensive error handling, and clean separation of concerns between AR rendering, ML processing, and game logic.
-
----
-
-# 4. Testing Plan
-
-## 4.1 Client Unit & Integration Testing
+## 3.1 Client Unit & Integration Testing
 
 ### Framework & Tools
 
@@ -1012,7 +819,7 @@ open app/build/reports/index.html
 
 ---
 
-## 4.2 Server Testing
+## 3.2 Server Testing
 
 ### Framework & Tools
 - **pytest 8.0.0+** with pytest-django and pytest-cov
@@ -1078,7 +885,7 @@ poetry run coverage html
 
 ---
 
-## 4.3 Acceptance Testing
+## 3.3 Acceptance Testing
 
 ### User Stories
 
