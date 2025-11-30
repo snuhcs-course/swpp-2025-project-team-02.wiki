@@ -49,7 +49,7 @@ Complex Chinese characters and vague explanations make it hard for them to conne
 
 ## 4. Competitive Landscape
 
-<img width="3414" height="983" alt="image" src="https://github.com/user-attachments/assets/71d6b0cb-76ab-4c7f-8fbd-e1424895ca24" />
+<img width="800" alt="Competitive Landscape" src="https://github.com/user-attachments/assets/71d6b0cb-76ab-4c7f-8fbd-e1424895ca24" />
 
 
 Compared to existing Saju services, Fortuna differentiates itself by combining accessibility, depth, and micro-level solutions to bring users peace of mind. 'Jeomsin' offers short, category-based fortunes such as business, love, or study luck, which are easy to read but overly simplistic. It often stops at generic advice, like suggesting a color for the day, or provides feedback in overly macroscopic and ambiguous sentences such as, "Don't take the easy route by following the trend; find your own unique item." Posteller, on the other hand, provides detailed interpretations rooted in the Manse Calendar, but its explanations rely heavily on technical Saju concepts that are difficult for most users to understand, and it lacks everyday guidance. Similarly, Shinhan Life delivers category-based fortunes across yearly, monthly, and daily scopes, but its content remains generalized, simple to consume, and non-actionable.
@@ -277,13 +277,13 @@ As a registered user, I want to view and edit my profile information including b
 
 ### 7.1 First Access Screen: Sign Up Page
 
-![First Access Screen](https://github.com/user-attachments/assets/c654eada-fe62-452b-af2b-b4bb9dc739b9)
+<img width="250" alt="First Access Screen" src="https://github.com/user-attachments/assets/c654eada-fe62-452b-af2b-b4bb9dc739b9" />
 
 Initial login screen with Google social login option, followed by 6-page intro walkthrough (`IntroActivity` with ViewPager2) and 4-step profile wizard (`ProfileInputFragment`) for collecting user's birth date, time, gender, and nickname (max 6 characters with validation). Dark-themed spinners for date/time selection.
 
 ### 7.2 Main Screen 1 - Home Tab (Today's Fortune)
 
-![main-tab-1](https://github.com/user-attachments/assets/7c5ab03f-0722-402a-8f66-923547f13dee)
+<img width="250" alt="main-tab-1" src="https://github.com/user-attachments/assets/7c5ab03f-0722-402a-8f66-923547f13dee" />
 
 Main screen (`TodayFortuneFragment`) displaying detailed analysis about today's fortune with AI-generated 4-panel comic image and TTS speaker icons. Shows fortune score (increments +4 per collected element), deficient elements, and daily guidance.
 - **"오늘의 기운 보충하러가기" button**: Navigates to AR game (shows home tutorial overlay for first-time users, direct navigation for returning users). If fortune is not yet generated, shows toast "운세 생성이 완료되면 이용 가능합니다".
@@ -292,14 +292,14 @@ Main screen (`TodayFortuneFragment`) displaying detailed analysis about today's 
 
 ### 7.3 Main Screen 2 - Guide Tab (Saju Explanation)
 
-![main-tab-2](https://github.com/user-attachments/assets/1aed80c2-5d24-4c91-9b0c-c6baf6416728)
-![main-guide-with-walkthrough](https://github.com/user-attachments/assets/04d471f2-5371-44d0-9add-b191d3c90258)
+<img width="250" alt="main-tab-2" src="https://github.com/user-attachments/assets/1aed80c2-5d24-4c91-9b0c-c6baf6416728" />
+<img width="250" alt="main-guide-with-walkthrough" src="https://github.com/user-attachments/assets/04d471f2-5371-44d0-9add-b191d3c90258" />
 
 Educational 6-page guide (`SajuGuideFragment`) about the Saju system with ViewPager2 and dot indicators. For first-time users, `SajuGuideWalkthroughOverlayFragment` provides synchronized page-by-page explanations covering: 사주 → 일주 → 천간/지지 → 오행 → 사주팔자+운기 → 개운. Helps users understand why they need to participate in AR element collection.
 
 ### 7.4 Main Screen 3: AR Game Tab (Chakra Collection Game) 
 
-![main-tab-3](https://github.com/user-attachments/assets/b830a069-65cb-4276-91e5-2e2233ac0120)
+<img width="250" alt="main-tab-3" src="https://github.com/user-attachments/assets/b830a069-65cb-4276-91e5-2e2233ac0120" />
 
 AR camera interface (`ARFragment`) with VLM-powered object detection. Press-and-hold "수집" button with configurable crop ratio (30%-100%). When element detected, 3D sphere with jumping/rotating animations appears with gamified message "몬스터 출현! 클릭하여 수집해보세요!". First-time users see `TutorialOverlayFragment` with Pokemon-style dialogue and `SpotlightOverlayView` highlighting UI elements. Photos auto-captured on collection and uploaded to S3.
 - **Collection feedback**: Required element shows "수집 완료!" with long vibration; non-required shows short vibration with "XX는 더 이상 필요하지 않아요".
@@ -308,12 +308,12 @@ AR camera interface (`ARFragment`) with VLM-powered object detection. Press-and-
 
 ### 7.4 Main Screen 4: History Tab (Monthly Chakra Collection History) 
 
-![main-tab-4](https://github.com/user-attachments/assets/5d2d727c-ca1b-488e-9ab5-9bd1b71f89ec)
+<img width="250" alt="main-tab-4" src="https://github.com/user-attachments/assets/5d2d727c-ca1b-488e-9ab5-9bd1b71f89ec" />
 
 Monthly collection history (`AtomFragment`) with calendar grid (`CalendarAdapter`) showing daily progress indicators: checkmarks for completion, element-colored dots for partial collection. `ElementHistoryDialogFragment` provides element-specific collection details. Monthly summarization table displays completion statistics. Data loaded via `/api/chakra/monthly-history/`.
 
 ### 7.5 Main Screen 5: Profile Tab
 
-![main-tab-5](https://github.com/user-attachments/assets/8040bf1b-e8d2-4b07-9197-2188a988f735)
+<img width="250" alt="main-tab-5" src="https://github.com/user-attachments/assets/8040bf1b-e8d2-4b07-9197-2188a988f735" />
 
 User profile (`ProfileFragment`) showing nickname (max 6 chars), birth information (Saju details with Four Pillars 간지), and accumulated Chakra collection statistics (목·화·토·금·수). Edit via `ProfileEditFragment` with dark-themed spinners and validation. Soft delete account option. Data managed via `/api/user/profile/`.
