@@ -49,7 +49,8 @@ Complex Chinese characters and vague explanations make it hard for them to conne
 
 ## 4. Competitive Landscape
 
-![Competitive Landscape](./requirements-and-specifications/competitive_landscape.png)
+<img width="3414" height="983" alt="image" src="https://github.com/user-attachments/assets/71d6b0cb-76ab-4c7f-8fbd-e1424895ca24" />
+
 
 Compared to existing Saju services, Fortuna differentiates itself by combining accessibility, depth, and micro-level solutions to bring users peace of mind. 'Jeomsin' offers short, category-based fortunes such as business, love, or study luck, which are easy to read but overly simplistic. It often stops at generic advice, like suggesting a color for the day, or provides feedback in overly macroscopic and ambiguous sentences such as, "Don't take the easy route by following the trend; find your own unique item." Posteller, on the other hand, provides detailed interpretations rooted in the Manse Calendar, but its explanations rely heavily on technical Saju concepts that are difficult for most users to understand, and it lacks everyday guidance. Similarly, Shinhan Life delivers category-based fortunes across yearly, monthly, and daily scopes, but its content remains generalized, simple to consume, and non-actionable.
 
