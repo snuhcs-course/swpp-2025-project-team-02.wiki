@@ -818,8 +818,9 @@ open app/build/reports/index.html
 - **Exclusions**: R.class, BuildConfig, Tests, generated code, databinding, android framework
 
 ### Results
-- Achieved 80% coverage
+- From previous results achieving 80% coverage, coverage fell down to 20% as debugging processes had included adhoc branching logics. This is planned to be covered after iteration 5.
 <img width="1187" height="400" alt="image" src="https://github.com/user-attachments/assets/ce09d3e4-f697-48da-899c-bcc0528ac71e" />
+<img width="814" height="484" alt="image" src="https://github.com/user-attachments/assets/50550361-6948-4e0f-a60e-0bf40f1e31b4" />
 
 ---
 
