@@ -1,6 +1,524 @@
 # Meeting Logs
 
 <details>
+<summary><strong>📄 Meeting Log: 2025-11-30</strong></summary>
+
+---
+
+## Hyunjin Lee
+
+- ✅ Yesterday: AR documentation & final testing
+- 🔧 Today: Initial fix & AR finalization for release
+- ⚠️ Blockers: none
+
+## Chang A Kim
+
+- ✅ Yesterday: Complete image feature preparation
+- 🔧 Today: Show congratulation image when all 5 elements collected
+- ⚠️ Blockers: none
+
+## Ji Hyuk Kang
+
+- ✅ Yesterday: Onboarding flow review
+- 🔧 Today: Better onboarding, profile input validation (max len 6), Dockerfile static files update
+- ⚠️ Blockers: none
+
+## SeungWoo Baek
+
+- ✅ Yesterday: Profile edit sync with main screen
+- 🔧 Today: Profile input logic fix & "몬스터 수집해보삼" message update
+- ⚠️ Blockers: none
+
+## HyeonSeob Kim
+
+- ✅ Yesterday: Final code review
+- 🔧 Today: Final documentation & iteration wrap-up
+- ⚠️ Blockers: none
+
+---
+</details>
+<details>
+<summary><strong>📄 Meeting Log: 2025-11-29</strong></summary>
+
+---
+
+## Hyunjin Lee
+
+- ✅ Yesterday: AR final testing
+- 🔧 Today: AR documentation & release preparation
+- ⚠️ Blockers: none
+
+## Chang A Kim
+
+- ✅ Yesterday: Image generation QA
+- 🔧 Today: Complete image feature preparation
+- ⚠️ Blockers: none
+
+## Ji Hyuk Kang
+
+- ✅ Yesterday: Server stability check
+- 🔧 Today: Onboarding flow review & date-based fortune response
+- ⚠️ Blockers: none
+
+## SeungWoo Baek
+
+- ✅ Yesterday: Profile sync preparation
+- 🔧 Today: Profile edit sync with main screen (자동 동기화 및 화면 에러 수정)
+- ⚠️ Blockers: none
+
+## HyeonSeob Kim
+
+- ✅ Yesterday: Code quality review
+- 🔧 Today: Final code review & documentation
+- ⚠️ Blockers: none
+
+---
+</details>
+<details>
+<summary><strong>📄 Meeting Log: 2025-11-28</strong></summary>
+
+---
+
+## Hyunjin Lee
+
+- ✅ Yesterday: AR UI fix, label invisible, tutorial fix
+- 🔧 Today: AR final testing & stabilization
+- ⚠️ Blockers: none
+
+## Chang A Kim
+
+- ✅ Yesterday: Image model change (nanobana), race condition fix
+- 🔧 Today: Image generation QA & testing
+- ⚠️ Blockers: none
+
+## Ji Hyuk Kang
+
+- ✅ Yesterday: Backend color encoding review
+- 🔧 Today: Server stability check & monitoring
+- ⚠️ Blockers: none
+
+## SeungWoo Baek
+
+- ✅ Yesterday: Color issue, caching issue fix
+- 🔧 Today: Profile sync preparation & testing
+- ⚠️ Blockers: none
+
+## HyeonSeob Kim
+
+- ✅ Yesterday: Color encoding fixes, alternative colors removal
+- 🔧 Today: Code quality review & testing
+- ⚠️ Blockers: none
+
+---
+</details>
+<details>
+<summary><strong>📄 Meeting Log: 2025-11-27</strong></summary>
+
+---
+
+## Hyunjin Lee
+
+- ✅ Yesterday: AR stabilization & testing
+- 🔧 Today: AR UI fix, label invisible, tutorial fix, permission clean
+- ⚠️ Blockers: none
+
+## Chang A Kim
+
+- ✅ Yesterday: Image generation model research
+- 🔧 Today: Image model change (nanobana), race condition fix, tutorial close bug fix
+- ⚠️ Blockers: none
+
+## Ji Hyuk Kang
+
+- ✅ Yesterday: Dockerfile & deployment prep
+- 🔧 Today: Backend color encoding review & fixes
+- ⚠️ Blockers: none
+
+## SeungWoo Baek
+
+- ✅ Yesterday: TTS replay button implementation
+- 🔧 Today: Color issue fix & caching issue fix
+- ⚠️ Blockers: none
+
+## HyeonSeob Kim
+
+- ✅ Yesterday: Code cleanup, refactor, remove unused codes
+- 🔧 Today: Fix color encoding mismatch & remove alternative colors
+- ⚠️ Blockers: none
+
+---
+</details>
+<details>
+<summary><strong>📄 Meeting Log: 2025-11-26</strong></summary>
+
+---
+
+## Hyunjin Lee
+
+- ✅ Yesterday: AR UI fix, shading effect, button bug fix
+- 🔧 Today: AR stabilization & cross-device testing
+- ⚠️ Blockers: none
+
+## Chang A Kim
+
+- ✅ Yesterday: Fortune feature testing
+- 🔧 Today: Image generation model research (nanobana)
+- ⚠️ Blockers: none
+
+## Ji Hyuk Kang
+
+- ✅ Yesterday: Design pattern revert & stabilization
+- 🔧 Today: Dockerfile & deployment preparation
+- ⚠️ Blockers: none
+
+## SeungWoo Baek
+
+- ✅ Yesterday: UI polishing
+- 🔧 Today: TTS replay button implementation
+- ⚠️ Blockers: none
+
+## HyeonSeob Kim
+
+- ✅ Yesterday: Design pattern refinement
+- 🔧 Today: Code cleanup, refactor complex logic, remove deprecated codes
+- ⚠️ Blockers: none
+
+---
+</details>
+<details>
+<summary><strong>📄 Meeting Log: 2025-11-25</strong></summary>
+
+---
+
+## Hyunjin Lee
+
+- ✅ Yesterday: AR testing & refinement
+- 🔧 Today: AR UI fix, shading effect, circle overlay, button bug fix
+- ⚠️ Blockers: none
+
+## Chang A Kim
+
+- ✅ Yesterday: Async fortune generation, fortune image URL connection
+- 🔧 Today: Fortune feature testing & QA
+- ⚠️ Blockers: none
+
+## Ji Hyuk Kang
+
+- ✅ Yesterday: API performance tuning
+- 🔧 Today: Design pattern revert & backend stabilization
+- ⚠️ Blockers: none
+
+## SeungWoo Baek
+
+- ✅ Yesterday: Profile edit improvements
+- 🔧 Today: UI polishing & final review
+- ⚠️ Blockers: none
+
+## HyeonSeob Kim
+
+- ✅ Yesterday: Code refactoring planning
+- 🔧 Today: Design pattern refinement & code review
+- ⚠️ Blockers: none
+
+---
+</details>
+<details>
+<summary><strong>📄 Meeting Log: 2025-11-24</strong></summary>
+
+---
+
+## Hyunjin Lee
+
+- ✅ Yesterday: AR small fix & testing
+- 🔧 Today: AR testing & refinement
+- ⚠️ Blockers: none
+
+## Chang A Kim
+
+- ✅ Yesterday: Fortune image generation, presigned URL, tutorial bug fix
+- 🔧 Today: Async fortune generation, fortune image URL connection (네컷 만화)
+- ⚠️ Blockers: none
+
+## Ji Hyuk Kang
+
+- ✅ Yesterday: Backend API review
+- 🔧 Today: API performance tuning & optimization
+- ⚠️ Blockers: none
+
+## SeungWoo Baek
+
+- ✅ Yesterday: Saju table loading issue fix
+- 🔧 Today: Profile edit improvements (어색한 부분 개선)
+- ⚠️ Blockers: none
+
+## HyeonSeob Kim
+
+- ✅ Yesterday: Design pattern integration
+- 🔧 Today: Code refactoring planning & documentation
+- ⚠️ Blockers: none
+
+---
+</details>
+<details>
+<summary><strong>📄 Meeting Log: 2025-11-23</strong></summary>
+
+---
+
+## Hyunjin Lee
+
+- ✅ Yesterday: AR refinements & celebration effects
+- 🔧 Today: AR small fix & stability improvements
+- ⚠️ Blockers: none
+
+## Chang A Kim
+
+- ✅ Yesterday: Fortune image presigned URL integration
+- 🔧 Today: Fortune image generation feature, presigned URL connection, tutorial bug fix
+- ⚠️ Blockers: none
+
+## Ji Hyuk Kang
+
+- ✅ Yesterday: API stability testing
+- 🔧 Today: Backend API review & optimization
+- ⚠️ Blockers: none
+
+## SeungWoo Baek
+
+- ✅ Yesterday: Profile edit flow improvements
+- 🔧 Today: Saju table loading issue fix (onResume)
+- ⚠️ Blockers: none
+
+## HyeonSeob Kim
+
+- ✅ Yesterday: Design pattern PR preparation
+- 🔧 Today: Design pattern integration & testing
+- ⚠️ Blockers: none
+
+---
+</details>
+<details>
+<summary><strong>📄 Meeting Log: 2025-11-22</strong></summary>
+
+---
+
+## Hyunjin Lee
+
+- ✅ Yesterday: AR enhancements (sound overlapping)
+- 🔧 Today: AR refinements & celebration effects testing
+- ⚠️ Blockers: none
+
+## Chang A Kim
+
+- ✅ Yesterday: Fortune image generation implementation
+- 🔧 Today: Fortune image presigned URL integration
+- ⚠️ Blockers: none
+
+## Ji Hyuk Kang
+
+- ✅ Yesterday: Batch processing improvements
+- 🔧 Today: API stability testing & monitoring
+- ⚠️ Blockers: none
+
+## SeungWoo Baek
+
+- ✅ Yesterday: UI consistency improvements
+- 🔧 Today: Profile edit flow improvements
+- ⚠️ Blockers: none
+
+## HyeonSeob Kim
+
+- ✅ Yesterday: Design pattern documentation
+- 🔧 Today: Design pattern PR preparation
+- ⚠️ Blockers: none
+
+---
+</details>
+<details>
+<summary><strong>📄 Meeting Log: 2025-11-21</strong></summary>
+
+---
+
+## Hyunjin Lee
+
+- ✅ Yesterday: Bounding box fix, 3D object tapping, celebration by elements
+- 🔧 Today: AR enhancements (sound overlapping feature)
+- ⚠️ Blockers: none
+
+## Chang A Kim
+
+- ✅ Yesterday: Fortune image API development
+- 🔧 Today: Fortune image generation implementation
+- ⚠️ Blockers: none
+
+## Ji Hyuk Kang
+
+- ✅ Yesterday: Server monitoring & batch processing review
+- 🔧 Today: Batch processing improvements
+- ⚠️ Blockers: none
+
+## SeungWoo Baek
+
+- ✅ Yesterday: Small errors fix
+- 🔧 Today: UI consistency improvements
+- ⚠️ Blockers: none
+
+## HyeonSeob Kim
+
+- ✅ Yesterday: Design pattern implementation prep
+- 🔧 Today: Design pattern documentation
+- ⚠️ Blockers: none
+
+---
+</details>
+<details>
+<summary><strong>📄 Meeting Log: 2025-11-20</strong></summary>
+
+---
+
+## Hyunjin Lee
+
+- ✅ Yesterday: Bounding box refinement
+- 🔧 Today: Bounding box fix, 3D object tapping enhance, different celebration by elements, capture sound improvements
+- ⚠️ Blockers: none
+
+## Chang A Kim
+
+- ✅ Yesterday: Fortune image API design
+- 🔧 Today: Fortune image API development
+- ⚠️ Blockers: none
+
+## Ji Hyuk Kang
+
+- ✅ Yesterday: Server performance monitoring
+- 🔧 Today: Server monitoring & batch processing review
+- ⚠️ Blockers: none
+
+## SeungWoo Baek
+
+- ✅ Yesterday: Cross-device UI testing
+- 🔧 Today: Small errors fix & merge
+- ⚠️ Blockers: none
+
+## HyeonSeob Kim
+
+- ✅ Yesterday: Design pattern review
+- 🔧 Today: Design pattern implementation preparation
+- ⚠️ Blockers: none
+
+---
+</details>
+<details>
+<summary><strong>📄 Meeting Log: 2025-11-19</strong></summary>
+
+---
+
+## Hyunjin Lee
+
+- ✅ Yesterday: 3D object interaction preparation
+- 🔧 Today: Bounding box refinement & testing
+- ⚠️ Blockers: none
+
+## Chang A Kim
+
+- ✅ Yesterday: Fortune image feature research
+- 🔧 Today: Fortune image API design
+- ⚠️ Blockers: none
+
+## Ji Hyuk Kang
+
+- ✅ Yesterday: Backend API optimization
+- 🔧 Today: Server performance monitoring
+- ⚠️ Blockers: none
+
+## SeungWoo Baek
+
+- ✅ Yesterday: Profile view stability improvements
+- 🔧 Today: Cross-device UI testing
+- ⚠️ Blockers: none
+
+## HyeonSeob Kim
+
+- ✅ Yesterday: Code review & documentation
+- 🔧 Today: Design pattern review & planning
+- ⚠️ Blockers: none
+
+---
+</details>
+<details>
+<summary><strong>📄 Meeting Log: 2025-11-18</strong></summary>
+
+---
+
+## Hyunjin Lee
+
+- ✅ Yesterday: AR interaction feedback enhancements
+- 🔧 Today: 3D object interaction preparation
+- ⚠️ Blockers: none
+
+## Chang A Kim
+
+- ✅ Yesterday: Tutorial edge case bug fixes
+- 🔧 Today: Fortune image feature research
+- ⚠️ Blockers: none
+
+## Ji Hyuk Kang
+
+- ✅ Yesterday: TTS voice quality improvements
+- 🔧 Today: Backend API optimization
+- ⚠️ Blockers: none
+
+## SeungWoo Baek
+
+- ✅ Yesterday: Small UI errors review
+- 🔧 Today: Profile view stability improvements
+- ⚠️ Blockers: none
+
+## HyeonSeob Kim
+
+- ✅ Yesterday: Iter 5 planning & documentation
+- 🔧 Today: Code review & documentation update
+- ⚠️ Blockers: none
+
+---
+</details>
+<details>
+<summary><strong>📄 Meeting Log: 2025-11-17</strong></summary>
+
+---
+
+## Hyunjin Lee
+
+- ✅ Yesterday: Don't show status bar for our app & Random animation for 3D objects
+- 🔧 Today: AR interaction feedback enhancements
+- ⚠️ Blockers: none
+
+## Chang A Kim
+
+- ✅ Yesterday: Final tutorial flow review & bug fixes
+- 🔧 Today: Tutorial edge case bug fixes
+- ⚠️ Blockers: none
+
+## Ji Hyuk Kang
+
+- ✅ Yesterday: PoC for Chinese Saju interpreter TTS (gpt-realtime)
+- 🔧 Today: TTS voice quality improvements
+- ⚠️ Blockers: none
+
+## SeungWoo Baek
+
+- ✅ Yesterday: Review navigator/button issues (from PM) & final fixes
+- 🔧 Today: Small UI errors review
+- ⚠️ Blockers: none
+
+## HyeonSeob Kim
+
+- ✅ Yesterday: Conduct Iteration 4 review session & wrap-up iter4
+- 🔧 Today: Iter 5 planning & documentation
+- ⚠️ Blockers: none
+
+---
+</details>
+<details>
 <summary><strong>📄 Meeting Log: 2025-11-16</strong></summary>
 
 ---
