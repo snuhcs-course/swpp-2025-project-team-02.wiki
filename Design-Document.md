@@ -1012,7 +1012,6 @@ The AR session is tightly integrated with Android's activity lifecycle:
 **Matrix Calculation Efficiency**
 - **File**: `app/src/main/java/com/example/fortuna_android/render/ObjectRender.kt:79-81`
 - Pre-allocated transformation matrices (model, modelView, modelViewProjection)
-- Matrix calculations performed on CPU, passed to GPU as uniforms (for rendering)
 - View and projection matrices shared across all objects
 
 **Culling and LOD**
@@ -1036,6 +1035,16 @@ The AR session is tightly integrated with Android's activity lifecycle:
 - Fallback for devices without depth support
 - Reduced quality modes for older devices
 - Error handling for unsupported features
+
+**Data Throughput**:
+Per Frame (60 FPS):
+- Vertex data: ~50KB per object × 5 objects = 250KB
+- Texture data: Cached in GPU memory (~40MB total)
+- Matrix uniforms: ~200 bytes per objects
+- Camera texture: ~8MB (1080p YUV)
+Total GPU memory bandwidth: ~500MB/second
+
+The GPU essentially transforms thousands of 3D vertices into millions of screen pixels through highly parallel processing, with each stage optimized for specific operations (vector math, texture sampling, rasterization) running simultaneously across hundreds of processing units.
 
 ---
 
