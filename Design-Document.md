@@ -1014,7 +1014,7 @@ The AR session is tightly integrated with Android's activity lifecycle:
 - Pre-allocated transformation matrices (model, modelView, modelViewProjection)
 - View and projection matrices shared across all objects
 
-**Culling and LOD**
+**Frustum Culling and Level Of Detail**
 - Objects beyond reasonable viewing distance automatically culled
 - Animation updates only when objects are visible
 - Texture resolution optimized for mobile GPU performance
