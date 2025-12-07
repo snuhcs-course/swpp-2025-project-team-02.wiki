@@ -783,6 +783,8 @@ Classify this image into one of these elements: water, land, fire, wood, metal.
 
 Full Training Report is accessible [here](https://api.wandb.ai/links/bspx/y8gmfs90) as a W&B report.
 
+<img width="654" height="505" alt="image" src="https://github.com/user-attachments/assets/b39c0588-1ff2-4c29-85b9-3a08c8ea67ab" />
+
 ---
 
 ### 3.1.3 On-Device Architecture & llama.cpp JNI Porting
@@ -1002,6 +1004,9 @@ class VLMObjectDetector(private val vlmManager: SmolVLMManager) {
 - `ConfigurableDetectorFactory` allows runtime switching between VLM and MLKit detectors
 - VLM provides element classification; MLKit provides fast bounding box detection
 - Results combined for accurate element placement in AR scene
+
+Full flow can be described as below.
+<img width="708" height="291" alt="image" src="https://github.com/user-attachments/assets/a8d08868-b7ad-4435-8828-c79e09a65914" />
 
 ---
 
