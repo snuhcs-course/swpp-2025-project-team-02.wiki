@@ -1412,9 +1412,9 @@ The architecture supports future extensibility through its modular design, compr
 
 3. End-to-End Manual Tests (`/src/androidTest/aaa_e2e/`)
 - **Framework**: Espresso + ARCore testing
-- **Purpose**: Test complete user workflows. AR view, Anchoring, and Rendering tasks are meaningful only in real camera preview with real objects, requiring manual testing for AR Rendering logic. Extracted AR logic is automatically tested by `ARRendererTest.kt` and `ARRenderingLogicTest.kt`
+- **Purpose**: Test complete user workflows. AR view, Anchoring, and Rendering tasks are meaningful only in real camera preview with real objects, requiring manual testing for AR Rendering logic. Extracted AR logic is automatically tested by `ARRendererTest.kt` and `ARRenderingLogicTest.kt` You should login -> navigate to AR game -> test the real world detections and effects -> logout within 90 seconds.
 - **Scope**: Full app scenarios, AR functionality
-- **Priority**: Runs first alphabetically
+- **Priority**: Runs first alphabetically, so when the integrated tests begin with real device, you should do manual test for testing AR functionalities.
 - **Code**: `ARRendererE2ECoverageTest.kt`
 
 4. VLM Tests
