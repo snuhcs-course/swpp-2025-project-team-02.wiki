@@ -245,9 +245,7 @@ The following class diagram depicts the comprehensive Android architecture organ
 
 **Services** (Background operations)
 
-- `FortunaFirebaseMessagingService`: Handles incoming FCM push notifications, creates notification channels, and displays system notifications
 - `S3UploadService`: Manages asynchronous photo uploads to AWS S3 via presigned URLs with retry logic and multi-format support (JPEG, PNG, WebP)
-- `NotificationManager` (Custom): Manages FCM token generation, topic subscriptions, scheduled local notifications via `AlarmManager`, and `NotificationReceiver` BroadcastReceiver
 
 **Data Models** (30+ Response and request DTOs)
 
@@ -385,8 +383,7 @@ The diagram shows clear separation of concerns with dependencies flowing through
 2.  **Fortune Display Flow:** `FortuneViewModel` → `FortuneCardView` (with `FortuneTtsManager`, fortune image) → `TodaySajuPaljaView`
 3.  **Authentication Chain:** `SignInFragment` → `RetrofitClient` (with `AuthInterceptor`, auto token refresh) → `MainActivity`
 4.  **Collection System:** `ARFragment` (press-and-hold scan) → `VLMObjectDetector` (async classification) → `PendingCollectionManager` → `S3UploadService` → `Api.collectElement()`
-5.  **Notification Pipeline:** `FortunaFirebaseMessagingService` → `NotificationManager` → `NotificationReceiver` (`AlarmManager`)
-6.  **VLM Pipeline:** Camera Frame → `YuvToRgbConverter` → `VLMObjectDetector` (center crop) → `SmolVLMManager` (64px downscale) → Kotlin Flow streaming → `ElementMapper`
+5.  **VLM Pipeline:** Camera Frame → `YuvToRgbConverter` → `VLMObjectDetector` (center crop) → `SmolVLMManager` (64px downscale) → Kotlin Flow streaming → `ElementMapper`
 
 The architecture supports testability, maintainability, and scalability through well-defined boundaries between presentation, domain, and data layers, with **85 total source files (70 Kotlin, 15 Java)** organized across 12 main packages.
 
