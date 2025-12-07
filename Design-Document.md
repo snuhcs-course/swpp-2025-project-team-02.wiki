@@ -1527,3 +1527,5 @@ poetry run coverage html
 3. **As a user**, who checks my fortune every day, I want to view today’s fortunes so that I can understand how my fortune is today.
 4. **As a new user**, who wants to understand the core features of the app, I want to view tutorials for the main page and AR gameplay so that I know how to use them properly.
 5. **As a registered user**, I want to update my birth information in my profile so that the system can update my fortune accordingly.
+
+For more detailed Acceptance Test evaluation, you can refer to our [UAT Sheet](https://docs.google.com/spreadsheets/d/11FMiiXrW_JKlvrdx_ZX5gFusqvsRMH8rfeD5tjda4Fg/edit?gid=0#gid=0). 
