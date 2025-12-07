@@ -1051,6 +1051,22 @@ enum class Element(
 
 ---
 
+### 3.1.8 VLM Performance Validation
+
+- Purpose: Test on-device VLM (Object Detection & Labeling), which is difficult to cover with traditional unit or integration tests
+- Framework: External validation via web dashboard and performance reports
+- Scope: Verification is split into two main areas:
+
+**Correctness Testing** 
+- Verifies correct operation, detection, and labeling logic
+- Tool: Independent web-based correctness test site
+- Report: http://147.46.78.61:8002/
+
+**Performance Testing**
+- Verifies effectiveness, efficiency, and resource usage
+- Tool: Weights & Biases (Wandb) test reports
+- Report: https://api.wandb.ai/links/bspx/y8gmfs90
+
 
 ## 3.2 Google ARCore
 
