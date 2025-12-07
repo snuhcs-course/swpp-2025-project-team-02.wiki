@@ -1522,10 +1522,8 @@ poetry run coverage html
 
 ### User Stories
 
-1. As a new user who wants **personalized daily fortunes**, I want to sign up quickly, enter the required information for fortune telling, and learn the overall concept of the application so that I can understand how to use the app effectively.
-2. As a user who wants **to actively improve my fortune**, I want to collect required 오행 elements through AR Game, track my collection history, and see how these collected elements affect my fortune.
-3. As a user who **checks my fortune every day**, I want to view today’s fortunes so that I can understand how my fortune is today.
-4. As a new user who **wants to understand the core features of the app**, I want to view tutorials for the main page and AR gameplay so that I know how to use them properly.
-5. As a registered user, I want to **update my birth information** in my profile so that the system can update my fortune accordingly.
-
-
+1. **As a new user**, who wants personalized daily fortunes, I want to sign up quickly, enter the required information for fortune telling, and learn the overall concept of the application so that I can understand how to use the app effectively.
+2. **As a user**, who wants to actively improve my fortune, I want to collect required 오행 elements through AR Game, track my collection history, and see how these collected elements affect my fortune.
+3. **As a user**, who checks my fortune every day, I want to view today’s fortunes so that I can understand how my fortune is today.
+4. **As a new user**, who wants to understand the core features of the app, I want to view tutorials for the main page and AR gameplay so that I know how to use them properly.
+5. **As a registered user**, I want to update my birth information in my profile so that the system can update my fortune accordingly.
