@@ -745,6 +745,309 @@ erDiagram
 
 ## 3.1 On-device VLM
 
+
+### 3.1.1 Overview
+
+Fortuna uses an on-device Vision-Language Model (VLM) to classify real-world objects into the Five Elements (목/화/토/금/수). 
+This enables efficient real-time AR interactions that scale.
+
+**Key Specifications:**
+| Component | Details |
+|-----------|---------|
+| Base Model | SmolVLM2-500M-Video-Instruct (HuggingFace) |
+| Fine-tuned Model | `smolvlm_element_descriptive_q8.gguf` (436.8MB, Q8 quantization) |
+| Vision Encoder | `mmproj-SmolVLM2-500M-Video-Instruct-Q8_0.gguf` (108.8MB) |
+| Runtime | llama.cpp (C++ inference engine) |
+| Platform | Android ARM64 via JNI |
+
+---
+
+### 3.1.2 Model Training Pipeline
+
+**📁 Training Environment:**
+- **Framework**: PyTorch with LoRA (Low-Rank Adaptation)
+- **Dataset**: Custom instruction-tuning dataset built from COCO images + GPT-4o generated labels
+- **Tracking**: Weights & Biases (W&B) for experiment tracking
+- **Output**: GGUF format for llama.cpp compatibility
+
+**Fine-Tuning Process:**
+1. **Dataset Construction**: COCO dataset images labeled with Five Elements categories using GPT-4o
+2. **LoRA Fine-Tuning**: Efficient parameter-efficient fine-tuning on SmolVLM2-500M baseline
+3. **Quantization**: Q8 quantization for mobile deployment (reduces model size while maintaining accuracy)
+4. **Validation**: Element classification accuracy verified via web dashboard (http://147.46.78.61:8002/)
+
+**Training Prompt Template:**
+```
+Classify this image into one of these elements: water, land, fire, wood, metal.
+```
+
+Full Training Report is accessible [here](https://api.wandb.ai/links/bspx/y8gmfs90) as a W&B report.
+
+---
+
+### 3.1.3 On-Device Architecture & llama.cpp JNI Porting
+
+**📁 Android Integration Files:**
+```
+app/src/main/java/com/example/fortuna_android/
+├── classification/
+│   └── SmolVLMManager.kt          # Singleton VLM manager with Kotlin Flow
+├── jni/
+│   └── LLamaAndroid.kt            # JNI bridge to native llama.cpp
+└── libs/
+    └── libllama.so                # Pre-compiled ARM64 native library
+```
+
+**Component Responsibilities:**
+
+| Class | Responsibility |
+|-------|----------------|
+| `SmolVLMManager` | Singleton managing model lifecycle, image preprocessing, streaming inference via Kotlin Flow |
+| `LLamaAndroid` | JNI wrapper providing Kotlin bindings for llama.cpp functions (load, inference, cleanup) |
+| `libllama.so` | Native ARM64 library compiled from llama.cpp using Android NDK |
+
+**Initialization Flow:**
+```kotlin
+// SmolVLMManager singleton initialization
+SmolVLMManager.getInstance(context).apply {
+    loadModel(
+        modelPath = "smolvlm_element_descriptive_q8.gguf",
+        mmprojPath = "mmproj-SmolVLM2-500M-Video-Instruct-Q8_0.gguf"
+    )
+}
+```
+
+Running llama.cpp on Android required significant engineering effort to bridge the C++ inference engine with Kotlin/Java through JNI (Java Native Interface).
+
+**📁 Native Build Structure:**
+```
+app/src/main/
+├── cpp/
+│   ├── CMakeLists.txt             # CMake build configuration
+│   ├── llama-android.cpp          # JNI implementation (C++ side)
+│   └── llama.cpp/                  # llama.cpp source (git submodule)
+│       ├── llama.h
+│       ├── llama.cpp
+│       ├── ggml.h
+│       ├── ggml.c
+│       └── ...
+└── jniLibs/
+    └── arm64-v8a/
+        └── libllama.so            # Compiled native library (~15MB)
+```
+
+**JNI Porting Challenges & Solutions:**
+
+| Challenge | Solution |
+|-----------|----------|
+| **C++ ↔ Kotlin Type Mismatch** | Custom JNI wrappers for `jstring`, `jbyteArray`, `jobject` conversion |
+| **Memory Management** | Manual `NewGlobalRef`/`DeleteGlobalRef` to prevent GC issues during long inference |
+| **Thread Safety** | Mutex locks for model state; inference runs on background thread |
+| **Large Model Loading** | Asset streaming via `AAssetManager` instead of full file copy |
+| **ARM64 Optimization** | NDK r26 with NEON SIMD intrinsics enabled |
+| **Multimodal Support** | Extended JNI layer for `llava` image embedding (mmproj integration) |
+
+**CMake Configuration (CMakeLists.txt):**
+```cmake
+cmake_minimum_required(VERSION 3.22.1)
+project("llama-android")
+
+# Enable ARM NEON optimizations
+set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -O3 -DNDEBUG -march=armv8-a+simd")
+
+# llama.cpp sources
+add_library(llama SHARED
+    llama.cpp/llama.cpp
+    llama.cpp/ggml.c
+    llama.cpp/ggml-alloc.c
+    llama.cpp/ggml-backend.c
+    llama.cpp/ggml-quants.c
+    llama-android.cpp  # JNI bridge
+)
+
+target_link_libraries(llama
+    android
+    log
+    z
+)
+```
+
+**JNI Bridge Implementation (llama-android.cpp):**
+```cpp
+extern "C" JNIEXPORT jlong JNICALL
+Java_com_example_fortuna_1android_LLamaAndroid_loadModel(
+    JNIEnv *env, jobject thiz,
+    jobject asset_manager,
+    jstring model_path,
+    jstring mmproj_path
+) {
+    // 1. Get AAssetManager from Java
+    AAssetManager *mgr = AAssetManager_fromJava(env, asset_manager);
+
+    // 2. Load model from assets (streaming, not copying)
+    const char *model = env->GetStringUTFChars(model_path, nullptr);
+    llama_model *lmodel = llama_load_model_from_asset(mgr, model);
+
+    // 3. Load multimodal projector for image understanding
+    const char *mmproj = env->GetStringUTFChars(mmproj_path, nullptr);
+    clip_ctx *clip = clip_model_load_from_asset(mgr, mmproj);
+
+    // 4. Return pointer as jlong handle
+    return reinterpret_cast<jlong>(new ModelContext{lmodel, clip});
+}
+
+extern "C" JNIEXPORT jstring JNICALL
+Java_com_example_fortuna_1android_LLamaAndroid_analyzeImage(
+    JNIEnv *env, jobject thiz,
+    jlong model_ptr,
+    jbyteArray image_data,
+    jstring prompt
+) {
+    // 1. Decode image bytes to llava format
+    // 2. Run multimodal inference
+    // 3. Stream tokens back via callback (for Kotlin Flow)
+    // 4. Return final classification result
+}
+```
+
+**Kotlin JNI Interface (LLamaAndroid.kt):**
+```kotlin
+class LLamaAndroid {
+    companion object {
+        init {
+            System.loadLibrary("llama")  // Load libllama.so
+        }
+    }
+
+    // Native method declarations
+    external fun loadModel(
+        assetManager: AssetManager,
+        modelPath: String,
+        mmprojPath: String
+    ): Long  // Returns native pointer handle
+
+    external fun analyzeImage(
+        modelPtr: Long,
+        imageData: ByteArray,
+        prompt: String
+    ): String
+
+    external fun freeModel(modelPtr: Long)
+
+    // Callback for streaming tokens
+    external fun setTokenCallback(callback: (String) -> Unit)
+}
+```
+
+**Build & Deployment:**
+```bash
+# Build native library with NDK
+./gradlew :app:externalNativeBuildDebug
+
+# Output: app/build/intermediates/cmake/debug/obj/arm64-v8a/libllama.so
+# Size: ~15MB (stripped, release build)
+```
+
+---
+
+### 3.1.4 Inference Pipeline
+
+**Image Preprocessing:**
+1. **YUV→RGB Conversion**: ARCore camera frames converted via `YuvToRgbConverter`
+2. **Center Crop**: `VLMObjectDetector` crops center circle (30%-100% configurable via `setCropRatio()`)
+3. **Downscaling**: Images resized to 64px on shorter side (16x faster than 256px baseline)
+
+**Inference Flow:**
+```mermaid
+flowchart LR
+    A[Camera Frame<br/>YUV420] --> B[YuvToRgbConverter]
+    B --> C[Center Crop<br/>30-100%]
+    C --> D[64px Downscale]
+    D --> E[SmolVLMManager]
+    E --> F[Kotlin Flow<br/>Streaming Tokens]
+    F --> G[Element Result<br/>fire/water/wood/metal/earth]
+```
+
+**Streaming Inference:**
+- Token generation uses **Kotlin Flow** for real-time streaming results
+- Async callback pattern allows UI to remain responsive during inference
+- Typical inference time: 500ms-2s depending on device capability
+
+**Classification Output:**
+```kotlin
+sealed class VLMResult {
+    data class Success(val element: Element) : VLMResult()
+    data class Error(val message: String) : VLMResult()
+    object Processing : VLMResult()
+}
+```
+
+---
+
+### 3.1.5 Integration with AR Detection
+
+**VLMObjectDetector** coordinates between AR camera and VLM:
+
+```kotlin
+class VLMObjectDetector(private val vlmManager: SmolVLMManager) {
+    private var cropRatio: Float = 0.5f  // 50% default
+
+    fun setCropRatio(ratio: Float)  // Range: 0.3 - 1.0
+
+    suspend fun detect(bitmap: Bitmap): Flow<DetectedObjectResult>
+}
+```
+
+**Detection Pipeline (Factory Pattern):**
+- `ConfigurableDetectorFactory` allows runtime switching between VLM and MLKit detectors
+- VLM provides element classification; MLKit provides fast bounding box detection
+- Results combined for accurate element placement in AR scene
+
+---
+
+### 3.1.6 Performance Optimization
+
+| Optimization | Impact |
+|--------------|--------|
+| Q8 Quantization | 50% size reduction vs FP16, minimal accuracy loss |
+| 64px Downscaling | 16x faster inference vs 256px |
+| Kotlin Flow Streaming | Non-blocking UI during inference |
+| Singleton Pattern | Single model instance, reduced memory footprint |
+| ARM64 NEON | Hardware-accelerated vector operations |
+
+**Memory Footprint:**
+- Model loading: ~600MB peak (model + vision encoder)
+- Runtime inference: ~200MB additional
+- Recommended device RAM: 4GB+
+
+**Performance Benchmarks:**
+- Detailed performance reports available at: https://api.wandb.ai/links/bspx/y8gmfs90
+
+---
+
+### 3.1.7 Element Mapping
+
+Post-inference, `ElementMapper` converts VLM output to Five Elements with multi-strategy matching:
+
+| Priority | Strategy | Example |
+|----------|----------|---------|
+| 1 | Direct VLM match | "fire" → Fire |
+| 2 | class.txt lookup | "candle" → Fire |
+| 3 | Fuzzy substring | "fireplace" → Fire |
+| 4 | Partial word match | "camp fire" → Fire |
+
+**Element Properties:**
+```kotlin
+enum class Element(
+    val korean: String,    // 불, 물, 나무, 금, 흙
+    val hanja: String,     // 火, 水, 木, 金, 土
+    val color: String      // #FF6347, #4169E1, etc.
+)
+```
+
+---
+
+
 ## 3.2 Google ARCore
 
 ### 3.2.1 ARCore Setup and Configuration
