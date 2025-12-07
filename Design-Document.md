@@ -1522,9 +1522,10 @@ poetry run coverage html
 
 ### User Stories
 
-1. **As a new user**, I want to sign up with Google OAuth and input my birth information (date, time, gender, nickname), so that I can receive personalized Saju-based fortune readings and missions
-2. **As a registered user**, I want to view my daily fortune analysis and see which Chakras are deficient, so that I can understand what energy I need to collect today
-3. **As a user on a Chakra collection mission**, I want to use AR camera with real-time object detection that displays 3D Chakra objects when appropriate items are detected, so that I can collect the deficient Chakras in an engaging way
-4. **As a user collecting Chakras**, I want the system to automatically capture screenshots when I collect a Chakra, so that I can review these special moments later
-5. **As a user tracking progress**, I want to view my Chakra collection progress and history with thumbnail previews of my collection moments, so that I can see which energies I've replenished and which I still need
-6. **As a returning user**, I want to log in automatically with saved credentials
+1. As a new user who wants **personalized daily fortunes**, I want to sign up quickly, enter the required information for fortune telling, and learn the overall concept of the application so that I can understand how to use the app effectively.
+2. As a user who wants **to actively improve my fortune**, I want to collect required 오행 elements through AR Game, track my collection history, and see how these collected elements affect my fortune.
+3. As a user who **checks my fortune every day**, I want to view today’s fortunes so that I can understand how my fortune is today.
+4. As a new user who **wants to understand the core features of the app**, I want to view tutorials for the main page and AR gameplay so that I know how to use them properly.
+5. As a registered user, I want to **update my birth information** in my profile so that the system can update my fortune accordingly.
+
+
