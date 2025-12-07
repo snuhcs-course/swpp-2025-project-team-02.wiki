@@ -1051,7 +1051,7 @@ enum class Element(
 
 ---
 
-### 3.1.8 VLM Performance Validation
+### 3.1.8 VLM Accuracy/Performance Validation
 
 - Purpose: Test on-device VLM (Object Detection & Labeling), which is difficult to cover with traditional unit or integration tests
 - Framework: External validation via web dashboard and performance reports
