@@ -1,1 +1,1 @@
-Welcome to the swpp-2025-project-team-02 wiki!
+2025 Fall SWPP Team 2 Wiki
