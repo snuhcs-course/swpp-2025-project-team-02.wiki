@@ -20,7 +20,7 @@
   - [3.2 Google ARCore](#32-google-arcore)
 
 - [4. Testing Plan](#4-testing-plan)
-  - [4.1 Client Unit & Integration Testing](#41-client-unit-&-integration-testing)
+  - [4.1 Client Testing](#41-client-testing)
   - [4.2 Server Testing](#42-server-testing)
   - [4.3 Acceptance Testing](#43-acceptance-testing)
 
@@ -1366,7 +1366,9 @@ The architecture supports future extensibility through its modular design, compr
 
 # 4. Testing Plan
 
-## 4.1 Client Unit & Integration Testing
+## 4.1 Client Testing
+
+Unit & Integration test is performed
 
 ### Framework & Tools
 
