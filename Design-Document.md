@@ -1432,17 +1432,6 @@ Unit & Integration test is performed
 - **Priority**: Runs first alphabetically, so when the integrated tests begin with real device, you should do manual test for testing AR functionalities.
 - **Code**: `ARRendererE2ECoverageTest.kt`
 
-4. VLM Tests
-- **Framework**: External validation via web dashboard and performance reports
-- **Purpose**: Test on-device VLM (Object Detection & Labeling), which is difficult to cover with traditional unit or integration tests
-- **Scope**: Verification is split into two main areas:
-  - **Correctness Testing**: Verifies correct operation, detection, and labeling logic
-    - **Tool**: Independent web-based correctness test site
-    - **Report**: http://147.46.78.61:8002/
-  - **Performance Testing**: Verifies effectiveness, efficiency, and resource usage
-    - **Tool**: Weights & Biases (Wandb) test reports
-    - **Report**: https://api.wandb.ai/links/bspx/y8gmfs90
-
 ### Testing Commands
 ```bash
 ./gradlew clean
@@ -1455,7 +1444,6 @@ open app/build/reports/index.html
 - **Android Test Coverage**: `jacocoAndroidTestReport` task
 - **Combined Coverage**: `jacocoFullReport` task
 - **Output**: HTML, XML reports in `app/build/reports/`
-- **Exclusions**: R.class, BuildConfig, Tests, generated code, databinding, android framework
 
 ### Results
 - Acheived 80% coverage
