@@ -1020,9 +1020,6 @@ class VLMObjectDetector(private val vlmManager: SmolVLMManager) {
 - Runtime inference: ~200MB additional
 - Recommended device RAM: 4GB+
 
-**Performance Benchmarks:**
-- Detailed performance reports available at: https://api.wandb.ai/links/bspx/y8gmfs90
-
 ---
 
 ### 3.1.7 Element Mapping
