@@ -1112,9 +1112,10 @@ interface ARSessionManager : LifecycleObserver {
 
 ### 3.2.2 3D Element-Character Assets
 
-**3D object generation**
+**3D object generation: Self-Made 3D assets**
 - Initial 3D object constructed from 2D image using https://hyper3d.ai/
 - Refine and cutomize 3D objects with Blender
+- We manually construct 3d objects(**self-made**) by ourselves using Blender!!
 
 **📁 Core Rendering Files:**
 ```
