@@ -45,43 +45,7 @@
 
 ### 2.1.1 High-Level Architecture
 
-```mermaid
-flowchart TB
-    subgraph Android["📱 Android Client (Kotlin)"]
-        UI[MainActivity / Fragments]
-        VM[ViewModels]
-        Repo[Repositories]
-        AR[ARCore + VLM]
-        Retrofit[Retrofit HTTP Client]
-    end
-
-    subgraph Backend["🖥️ Django Backend (Python)"]
-        DRF[Django REST Framework]
-        Views[ViewSets & Serializers]
-        Services[FortuneService / ImageService]
-        Tasks[ThreadPoolExecutor Tasks]
-        Models[User / FortuneResult / ChakraImage]
-    end
-
-    subgraph External["☁️ External Services"]
-        OAuth[Google OAuth2]
-        OpenAI[OpenAI API<br/>GPT-4o / Realtime TTS]
-        Gemini[Google Gemini API<br/>2.5 Flash Image]
-        S3[AWS S3 / MinIO]
-        RDS[(PostgreSQL RDS)]
-    end
-
-    UI --> VM --> Repo --> Retrofit
-    AR --> Repo
-    Retrofit <-->|JWT Auth| DRF
-    DRF --> Views --> Services
-    Services --> Tasks
-    Services --> Models
-    Models --> RDS
-    Services --> OpenAI
-    Services --> S3
-    DRF <-->|OAuth| OAuth
-```
+<img width="618" height="480" alt="image" src="https://github.com/user-attachments/assets/20bece42-5c19-4e92-a511-fdcb0a875413" />
 
 Our project follows a client-server architecture with an Android client, Django REST backend, and external services. The Android client is built using Kotlin with **Google ARCore** for AR interactions and **Retrofit** for HTTP communication. The backend uses Django REST Framework with Python, handling fortune calculation, Saju analysis, and AI-powered content generation via **OpenAI API** (GPT-4o for fortune text, Realtime API for TTS) and **Google Gemini API** (2.5 Flash for 4-panel comic image generation). PostgreSQL (AWS RDS) serves as the main database, AWS S3 (MinIO compatible) for image storage, and ThreadPoolExecutor for async task processing. Authentication is managed through Google OAuth2 with JWT tokens (SimpleJWT).
 
