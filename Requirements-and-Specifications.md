@@ -24,6 +24,7 @@
 | Rev 4.0 | 2025-11-16 | Added Usability Feature  |
 | Rev 5.0 | 2025-11-27 | Updated NFRs and user stories to match current implementation |
 | Rev 6.0 | 2025-11-30 | Updated to Gemini image generation, added completion celebration, 6-page onboarding, TTS system details, ARFragment cache invalidation, aligned with UAT test cases (reset button, score +4/element, validation messages) |
+| Rev 7.0 | 2025-12-07 | Updated bug fix, User experience Improvement, Finalize Document |
 
 ## 2. Project Abstract
 
@@ -63,20 +64,37 @@ Fortuna, while rooted in traditional Saju principles, provides personalized, dat
 #### 5.1.1 New User Social Account Sign-up
 
 **User Story**
-As an unregistered user, I want to link my social network service account, enter my birth date and time, pick my sex, and select calendar type (solar/lunar), so that my signup is completed.
+As a new user who wants personalized daily fortunes, I want to sign up quickly, enter the required information for fortune telling, and learn the overall concept of the application so that I can understand how to use the app effectively.
 
 **User Acceptance Criteria 1**
 
-`Scenario` Successful New Sign-up
+`Scenario` Successful New Sign-up with Google Account
 `Given` an unregistered user is on the app's launch screen.
-`When` they tap a social login button, successfully authenticate with the social account, and are redirected to the additional information screen (`ProfileInputFragment`).
-`And` they enter a valid nickname (max 6 characters, validated with real-time InputFilter showing error "닉네임은 최대 6자까지 입력 가능합니다").
-`And` they enter a valid birth date and time via dark-themed spinners, select a sex, and choose calendar type (solar/lunar).
-`And` they tap the 'Complete Sign-up' button.
+`When` they tap "Login with Google Account" button and successfully authenticate with the Google account.
+`Then` they should be redirected to the profile input screen (`ProfileInputFragment`).
+
+**User Acceptance Criteria 2**
+
+`Scenario` Profile Input Validation - Nickname Length
+`Given` the profile input screen is displayed.
+`When` they enter a nickname exceeding 6 characters (e.g., "테스터테스터다").
+`Then` the system should fail to proceed and display warning message "닉네임은 최대 6자까지 입력 가능합니다" (validated with real-time InputFilter).
+
+**User Acceptance Criteria 3**
+
+`Scenario` Profile Input Persistence After App Termination
+`Given` the profile input screen is displayed.
+`When` the user turns off the app while inputting information.
+`Then` the user should navigate to profile input screen when they turn on the app again.
+
+**User Acceptance Criteria 4**
+
+`Scenario` Complete Profile Setup and Navigate to Tutorial
+`Given` the profile input screen is displayed with valid inputs (Nickname: "테스터", Birth: 2001-03-24 양력, Gender: 남성, Time: 자시).
+`When` they fill in all user information and click '프로필 저장' button.
 `Then` `ProfileUtils.isProfileComplete()` validates all required fields are populated.
 `And` the user's app account should be created and linked to their social account.
-`And` they should be logged into the app and navigated to the main screen.
-`And` if the app is terminated during profile input, user returns to profile input screen upon restart.
+`And` they should land on the saju tutorial overlay page (on main page) with message "운세가 생성되는 동안 사주 가이드를 둘러보세요!".
 
 #### 5.1.2 Existing User Social Login and Auto-Login
 
@@ -111,43 +129,248 @@ As a registered user, I want to authenticate against my social network service a
 #### 5.1.3 View Daily Fortune and Participate in Element Collection Missions
 
 **User Story**
-As a registered user, I want to check today's deficient energy based on my Saju (Four Pillars of Destiny) and collect Five Elements (Fire, Water, Wood, Metal, Earth) to replenish that energy.
+As a user who checks my fortune every day, I want to view today's fortunes so that I can understand how my fortune is today.
 
 **User Acceptance Criteria 1**
 
-`Scenario` User receives appropriate mission when accessing AR camera based on fortune information
-`Given` a user is viewing their surroundings through the AR camera lens.
-`And` camera permission is granted (if not, navigates to device settings).
-`When` they press and hold the collect button ("수집", 0.3s-3s for size selection).
-`And` the `VLMObjectDetector` crops the center circle (configurable 30%-100%) and sends it to `SmolVLMManager`.
-`And` the VLM classifies the object into one of the Five Elements (fire, water, wood, metal, earth).
-`Then` a 3D element sphere with the correct texture and animations (jumping/rotating) should be rendered via `ObjectRender`.
-`And` gamified message "몬스터 출현! 클릭하여 수집해보세요!" should be displayed.
-`And` if detection fails (e.g., dark environment), user is informed and guided to move device.
-`And` when the user taps the sphere to collect it, a photo should be captured and uploaded to S3 via presigned URL.
-`And` the collection should be recorded via the `/api/chakra/collect/` endpoint.
-`And` the user can reset all 3D characters by pressing the reset button ("리셋"), showing "AR 초기화 완료" message.
+`Scenario` View Daily Fortune with Saju Analysis
+`Given` a logged-in user navigates to the fortune screen ('홈(운세)' tab or TodayFortuneFragment).
+`And` fortune data has been generated at the server-side.
+`When` the `FortuneViewModel` loads fortune data from `/api/fortune/today/`.
+`Then` the user should see the needed element displayed in the middle of the screen (e.g., "목 木") with description "목의 기운을 모아 균형 잡으세요!".
+`And` AR game collection status in "오늘 보충한 기운" section should be displayed with initial value of 0.
+`And` daily fortune score (entropy-based 0-100) should be shown.
+`And` the user should see their Four Pillars (사주팔자) displayed via `SajuPaljaView` or `TodaySajuPaljaView` with element colors.
+`And` they should see fortune score, deficient elements, and daily guidance.
 
 **User Acceptance Criteria 2**
 
-`Scenario` User views daily fortune with Saju analysis
-`Given` a logged-in user navigates to the fortune screen (Home tab or TodayFortuneFragment).
-`When` the `FortuneViewModel` loads fortune data from `/api/fortune/today/`.
-`Then` the user should see their Four Pillars (사주팔자) displayed via `SajuPaljaView` or `TodaySajuPaljaView` with element colors.
-`And` they should see fortune score (entropy-based 0-100), deficient elements, and daily guidance.
-`And` the score increments by 4 points per collected element (score can exceed 100).
-`And` the AI-generated fortune image should be displayed via `FortuneCardView`.
-`And` they should be able to listen to the fortune via `FortuneTtsManager` (Android native or OpenAI Realtime).
-`And` when the user has collected all 5 required elements, the image changes to a celebration image with the character in a happy, cheering mood.
+`Scenario` View Detailed Fortune Information
+`Given` fortune descriptions are displayed in the Main Tab.
+`When` the user scrolls down a little bit.
+`Then` they should see "오늘의 오행 균형" and "당신의 운세를 좋게 만드는 방법" sections with AI-generated image & text.
+`And` the AI-generated fortune image should be displayed via `FortuneCardView` (e.g., cartoon of fire character harmonizing with wood elements).
+`And` they should be guided by AI with their daily fortune and methods to strengthen their luck for the day.
 
-#### 5.1.4 Element Collection Image Management
+**User Acceptance Criteria 3**
+
+`Scenario` View Saju Tables and Fortune Elements
+`Given` fortune descriptions are displayed in the Main Tab.
+`When` the user scrolls down to '오늘의 운기' section and '당신의 사주팔자' section.
+`Then` two 4x2 tables should be displayed with 간지:
+- 오늘의 운기 (대운/세운/월운/일운)
+- 당신의 사주팔자 (연주/월주/일주/시주)
+
+**User Acceptance Criteria 4**
+
+`Scenario` Listen to Fortune Audio Explanation
+`Given` the user is on the fortune screen with fortune data loaded.
+`When` the user clicks the speaker icon at "오늘의 오행 균형" or "당신의 운세를 좋게 만드는 방법".
+`Then` fun audio explanation for the fortune should be played automatically via `FortuneTtsManager` (Android native or OpenAI Realtime).
+
+**User Acceptance Criteria 5**
+
+`Scenario` Stop Fortune Audio Narration
+`Given` the app is narrating the explanation of the daily fortune.
+`When` the user clicks the big circular speaker icon at the bottom of "당신의 운세를 좋게 만드는 방법" (="운세 듣기" modal).
+`Then` audio explanation should stop.
+
+**User Acceptance Criteria 6**
+
+`Scenario` Fortune Score Updates with Element Collection
+`Given` the user has collected some of the required elements through the AR game.
+`When` they come back to the Main Tab.
+`Then` the score should increment by 4 points per collected element.
+`And` the score can exceed 100 points (to please users).
+
+**User Acceptance Criteria 7**
+
+`Scenario` Celebration Image After Complete Collection
+`Given` the user has collected all 5 required elements through the AR game.
+`When` they come back to the Main Tab.
+`Then` the image should change to a celebration image with the character in a happy, cheering mood.
+
+#### 5.1.4 AR Element Collection Gameplay
 
 **User Story**
-As a user who has collected elements, I want to review my collection history and the photos captured during element collection.
+As a user who wants to actively improve my fortune, I want to collect required 오행 elements through AR Game, track my collection history, and see how these collected elements affect my fortune.
 
 **User Acceptance Criteria 1**
 
-`Scenario` Photos are uploaded when user collects elements
+`Scenario` Camera Permission Check
+`Given` the application does not have camera permission (설정 > 애플리케이션 정보 > 권한 > 카메라 > 허용 안함).
+`When` the user enters the app to try to play AR 개운 game.
+`Then` camera permission needed notification should be shown and navigate to device settings.
+
+**User Acceptance Criteria 2**
+
+`Scenario` Initialize AR Game via Navigation
+`Given` a user is on the main screen ("홈 tab") with login status.
+`When` they navigate to '개운' tab OR click '오늘의 기운 보충하러가기' button.
+`Then` AR 개운 Game should be initialized with back camera preview and game UI.
+`And` the user should hear BGM for the game.
+
+**User Acceptance Criteria 3**
+
+`Scenario` AR Camera Auto-Focus
+`Given` AR game is active.
+`When` the user moves camera (device) to face different environment.
+`Then` AR camera should auto-focus to the new environment.
+
+**User Acceptance Criteria 4**
+
+`Scenario` Element Detection Process - Press and Hold
+`Given` AR game is active.
+`When` the user presses '수집' button and holds it (0.3s-3s for size selection).
+`Then` the circle area in the center should grow.
+`And` capturing music should be played (music is changed).
+
+**User Acceptance Criteria 5**
+
+`Scenario` VLM Analysis Starts
+`Given` the user is holding '수집' button with an image in view (e.g., Metal image).
+`When` the user releases '수집' button.
+`Then` `VLMObjectDetector` should crop the center circle (configurable 30%-100%) and send it to `SmolVLMManager`.
+`And` VLM should start element analysis on the current circle area.
+`And` spinner UI should be shown with analyze music playing.
+
+**User Acceptance Criteria 6**
+
+`Scenario` Successful Element Detection and 3D Character Spawn
+`Given` VLM is analyzing circle area (spinner UI is shown) with a valid object (e.g., Metal image).
+`When` analysis completes and the VLM classifies the object into one of the Five Elements (fire, water, wood, metal, earth).
+`Then` the corresponding element character should appear (e.g., "Metal" character).
+`And` gamified message "몬스터 출현! 클릭하여 수집해보세요!" should be displayed.
+`And` the character should be anchored at real-world location of the object via `ObjectRender`.
+`And` crying sound of 3D character should be played.
+`And` BGM should be re-played.
+`And` a 3D element sphere with the correct texture and animations (jumping/rotating) should be rendered.
+
+**User Acceptance Criteria 7**
+
+`Scenario` Detection Failure in Dark Environment
+`Given` VLM is analyzing circle area with full dark image inside the camera frame.
+`When` analysis completes.
+`Then` the system should inform the user that detection failed with message "원소를 찾을 수 없습니다. (후략)".
+`And` the user should be guided to move device around for AR camera to understand the environment and redo detection.
+`And` BGM should be re-played.
+
+**User Acceptance Criteria 8**
+
+`Scenario` 3D Character Animations
+`Given` analysis succeeded and 3D character is anchored.
+`When` the character is displayed.
+`Then` the 3D character should begin animation randomly either bouncing or rotating.
+
+**User Acceptance Criteria 9**
+
+`Scenario` 3D Character World Anchoring
+`Given` 3D characters are anchored.
+`When` the user moves from place to place while holding the device.
+`Then` 3D characters should be fixed in real-world coordinates.
+`And` bouncing animation characters should always face the direction of the device (camera).
+
+**User Acceptance Criteria 10**
+
+`Scenario` 3D Character Distance-Based Scaling
+`Given` 3D characters are anchored.
+`When` the user moves farther from an object with the device.
+`Then` 3D character scale should increase to keep apparent size consistent.
+`When` the user moves closer to the object.
+`Then` the shown 3D character size should get bigger because scale is fixed.
+
+**User Acceptance Criteria 11**
+
+`Scenario` Display Collection Mission Status
+`Given` AR game is active with tester profile.
+`When` the game interface is displayed.
+`Then` needed element of today (e.g., "목 木") and collected status (e.g., "0/5") should be shown.
+
+**User Acceptance Criteria 12**
+
+`Scenario` Collect Non-Required Element
+`Given` any element character is in AR camera view.
+`When` the user clicks the shown element character.
+`Then` the 3D character should disappear with celebration particle representing the corresponding element.
+
+**User Acceptance Criteria 13**
+
+`Scenario` Collect Required Element - Progress Update
+`Given` required element character is in AR view and mission is not completed yet.
+`When` the user clicks the shown required element character.
+`Then` a photo should be captured and uploaded to S3 via presigned URL.
+`And` the collection should be recorded via the `/api/chakra/collect/` endpoint.
+`And` collected status count should increase by 1 (e.g., "1 / 5 수집").
+`And` feedback with long vibration should be provided.
+`And` message "수집 완료! (1/5)" should be displayed.
+
+**User Acceptance Criteria 14**
+
+`Scenario` Complete Daily Mission
+`Given` the user has collected 4 required elements (only one count is left for today mission).
+`When` the user clicks the shown required element character and successfully collects it.
+`Then` pop-up modal "오늘의 기운 수집 완료!" should be shown (Today mission success notification).
+
+**User Acceptance Criteria 15**
+
+`Scenario` Attempt Collection After Mission Complete
+`Given` the user has completed today's mission (5/5 required elements collected).
+`When` the user clicks the shown required element character (수집 목표 원소).
+`Then` feedback with short vibration should be provided.
+`And` message "XX는 더 이상 필요하지 않아요" should be displayed.
+
+**User Acceptance Criteria 16**
+
+`Scenario` Collect Non-Required Element When Mission Incomplete
+`Given` the user has collected one or more required elements (e.g., anything not woody like MacBook Pro inside camera frame).
+`When` the user clicks the shown non-required element character (수집 목표 아닌 원소).
+`Then` feedback with short vibration should be provided.
+`And` message "XX는 더 이상 필요하지 않아요" should be displayed.
+
+**User Acceptance Criteria 17**
+
+`Scenario` Continue Playing After Mission Complete
+`Given` today mission success notification is shown (modal "오늘의 기운 수집 완료!") with 5/5 elements collected.
+`When` the user waits a few seconds.
+`Then` the user should be able to continue playing AR game.
+
+**User Acceptance Criteria 18**
+
+`Scenario` Exit AR After Mission Complete
+`Given` today mission success notification is shown (modal "오늘의 기운 수집 완료!") with 5/5 elements collected.
+`When` the user presses back button.
+`Then` AR game should close and return to the previous tab.
+
+**User Acceptance Criteria 19**
+
+`Scenario` Reset AR Environment
+`Given` any camera view with any element character in AR view.
+`When` the user presses '리셋' button.
+`Then` all 3D characters should be eliminated.
+`And` message "AR 초기화 완료!" should be shown.
+
+**User Acceptance Criteria 20**
+
+`Scenario` Exit AR Game via Back Button
+`Given` AR game is active.
+`When` the user presses back button UI or device navigation bar back button.
+`Then` AR game should close and return to the previous tab.
+
+**User Acceptance Criteria 21**
+
+`Scenario` Exit AR Game via Navigation
+`Given` AR game is active.
+`When` the user navigates to other tab using bottom navigation bar.
+`Then` AR game should close and navigate to the clicked tab.
+
+#### 5.1.5 Element Collection History Management
+
+**User Story**
+As a user who has collected elements, I want to review my collection history and track my collection statistics.
+
+**User Acceptance Criteria 1**
+
+`Scenario` Photos Upload During Collection
 `Given` a user has collected an element through AR interaction (tapping sphere).
 `When` the element collection occurs.
 `Then` `S3UploadService` should request a presigned URL via `/api/chakra/upload-url/`.
@@ -157,22 +380,29 @@ As a user who has collected elements, I want to review my collection history and
 
 **User Acceptance Criteria 2**
 
-`Scenario` User views monthly collection history
+`Scenario` View Element Collection Details from Profile
+`Given` the user has completed collecting today's elements (5/5) and navigates to '프로필' tab.
+`When` the user clicks the cell for count of element collected.
+`Then` the user should successfully see the date when and how many elements they collected per count.
+`And` they should be able to view element-specific collection history via `ElementHistoryDialogFragment` with `ElementHistoryAdapter`.
+
+**User Acceptance Criteria 3**
+
+`Scenario` View Monthly Collection History
 `Given` a user navigates to the Atom tab (`AtomFragment`).
 `When` the monthly history is loaded via `/api/chakra/monthly-history/`.
 `Then` the user should see a calendar grid via `CalendarAdapter` with daily collection progress indicators (checkmarks, element dots).
-`And` they should be able to view element-specific collection history via `ElementHistoryDialogFragment` with `ElementHistoryAdapter`.
 `And` monthly summarization table should display completion statistics.
 `And` daily completion status should be displayed when all needed elements were collected.
 
-#### 5.1.5 Daily Mission Creation Notifications
+#### 5.1.6 Daily Mission Creation Notifications
 
 **User Story**
 As a registered user, I want to check the energy I need for today and receive notifications that remind me to collect my daily elements.
 
 **User Acceptance Criteria 1**
 
-`Scenario` Daily fortune balance score is calculated and missions are generated when date changes
+`Scenario` Daily Fortune Balance Score Calculation
 `Given` a new day has started (batch job runs at 10 PM via `generate_daily_fortunes` command).
 `When` `FortuneService.calculate_fortune_balance()` computes entropy score across 16 elements (user Saju + date Saju + Daewoon).
 `Then` `FortuneResult` should be created with status='pending', then async generation via ThreadPoolExecutor updates to 'completed'.
@@ -181,20 +411,20 @@ As a registered user, I want to check the energy I need for today and receive no
 
 **User Acceptance Criteria 2**
 
-`Scenario` User receives scheduled daily notifications
+`Scenario` User Receives Scheduled Daily Notifications
 `Given` a user has the app installed with notification permissions granted.
 `When` the scheduled notification time arrives (configured via AlarmManager with `NotificationReceiver`).
 `Then` `FortunaFirebaseMessagingService` should create notification channel and display reminder.
 `And` tapping the notification should navigate to the fortune screen.
 
-#### 5.1.6 First-Time User Tutorial
+#### 5.1.7 First-Time User Tutorial
 
 **User Story**
-As a new user, I want to understand how to use the app through an interactive tutorial, so that I can effectively collect elements and understand the Saju system.
+As a new user who wants to understand the core features of the app, I want to view tutorials for the main page and AR gameplay so that I know how to use them properly.
 
 **User Acceptance Criteria 1**
 
-`Scenario` User completes onboarding introduction
+`Scenario` Complete Onboarding Introduction
 `Given` a user launches the app for the first time via `IntroActivity`.
 `When` they view the intro screens.
 `Then` they should see a series of 6 tutorial pages explaining the app concept via ViewPager2 with `IntroPagerAdapter` (IntroPage1-6ViewHolder).
@@ -205,26 +435,133 @@ As a new user, I want to understand how to use the app through an interactive tu
 
 **User Acceptance Criteria 2**
 
-`Scenario` User receives guided Saju education during fortune generation
-`Given` a user has completed profile setup and fortune is being generated for the first time.
-`When` `SajuGuideNudgeOverlayFragment` appears with 3-step Pokemon-style dialogue.
-`And` the user taps "가이드 보기" (View Guide) button.
-`Then` `SajuGuideFragment` should open with `SajuGuideWalkthroughOverlayFragment`.
-`And` the walkthrough should guide through 6 pages: 사주 → 일주 → 천간/지지 → 오행 → 사주팔자+운기 → 개운.
-`And` "has_completed_saju_guide_walkthrough" SharedPreferences flag should be set on completion.
+`Scenario` First-Time Saju Guide After Profile Setup
+`Given` a user has just registered the profile and arrived at the main view (User Onboarding step 5).
+`When` they see the overlaid saju explanation page with message "운세가 생성되는 동안 사주 가이드를 둘러보세요!".
+`And` they view saju guide and touch the middle of screen until '지금 가이드를 확인해 볼까요?' message appears.
+`And` they click '나중에' button.
+`Then` the user should be navigated to "Home Tab" and see '오늘의 운세' main view.
 
 **User Acceptance Criteria 3**
 
-`Scenario` User receives AR tutorial overlay
+`Scenario` Wait for Fortune Generation with Loading Messages
+`Given` the user has just registered the profile and arrived at the main view.
+`When` the user waits for AI to create the new fortune.
+`Then` while waiting, placeholders should be displayed: "운세를 생성하고 있습니다... 잠시만 기다려주세요!", "AI가 당신의 사주와 오늘의 기운을 분석하고 있습니다.", "곧 맞춤형 조언을 제공해드리겠습니다."
+`And` after waiting a few seconds, the user should successfully see a new fortune advice card.
+
+**User Acceptance Criteria 4**
+
+`Scenario` Navigate to Saju Guide from Main View
+`Given` the user sees '오늘의 운세' main view.
+`When` they click '가이드' button on bottom navigation bar (second tab).
+`And` walk through explanations.
+`Then` they should successfully see explanations for the concept of 사주팔자 and learn the concept of "개운".
+
+**User Acceptance Criteria 5**
+
+`Scenario` Home Tutorial Overlay Activation
+`Given` the user sees '오늘의 운세' main view with tester profile.
+`When` they click '오늘의 기운 보충하러가기' button.
+`Then` Home tutorial overlay should be displayed with instructions.
+
+**User Acceptance Criteria 6**
+
+`Scenario` Progress Through Home Tutorial
+`Given` Home tutorial overlay is displayed.
+`When` the user reads and touches the middle of screen.
+`Then` the tutorial should progress to the next step.
+`And` finally navigate to AR screen with AR tutorial.
+
+**User Acceptance Criteria 7**
+
+`Scenario` Main Feature Tutorial - Initial Steps
+`Given` the user is at the bottom of 'Home(홈)' tab.
+`When` they click "개운 튜토리얼" button at the bottom of "Home Tab".
+`Then` the user should see (1) explanation about "오행", (2) cute "복" character, and (3) close("닫기") button.
+
+**User Acceptance Criteria 8**
+
+`Scenario` Close Tutorial and Return to Main Page
+`Given` the user sees (1) explanation about "오행", (2) cute "복" character, and close button.
+`When` they click "닫기" button.
+`Then` the user should go back to main page before they clicked "개운 튜토리얼" button.
+
+**User Acceptance Criteria 9**
+
+`Scenario` Tutorial Progress - Representative Element
+`Given` the user sees (1) explanation about "오행", (2) cute "복" character, and close button.
+`When` they click any part of display (excluding "닫기" button).
+`Then` the user should see (1) explanation for representative 오행 (대표 오행), and (2) display spotlighting representative 오행 (대표 오행) written in 한자.
+
+**User Acceptance Criteria 10**
+
+`Scenario` Tutorial Progress - Fortune Rate
+`Given` the user sees explanation for representative 오행 (대표 오행) with spotlight.
+`When` they click any part of display (excluding "닫기" button).
+`Then` the user should see (1) explanation about fortune rate (운세 점수), and (2) display spotlighting fortune rate (운세 점수).
+
+**User Acceptance Criteria 11**
+
+`Scenario` Tutorial Progress - Saju Explanation
+`Given` the user sees explanation about fortune rate (운세 점수) with spotlight.
+`When` they click any part of display (excluding "닫기" button).
+`Then` the user should see (1) explanation about saju explanation (사주 풀이), and (2) display spotlighting saju explanation with written form (사주 글 설명) OR saju explanation with cartoon (사주 만화) for users who get cartoon explanation.
+
+**User Acceptance Criteria 12**
+
+`Scenario` Tutorial Progress - AR Game Lead Message
+`Given` the user sees explanation about saju explanation (사주 풀이) with spotlight.
+`When` they click any part of display (excluding "닫기" button).
+`Then` the user should see (1) lead message for AR game "오늘의 운을 열러 가볼까요?", and (2) display should not spotlight any part of UI.
+
+**User Acceptance Criteria 13**
+
+`Scenario` Tutorial Progress - AR Game Explanation
+`Given` the user sees lead message for AR game "오늘의 운을 열러 가볼까요?" with tester profile (date: 12.04.2025).
+`When` they click any part of display (excluding "닫기" button).
+`Then` the user should see explanation about AR Game (e.g., "주변에서 나무와 관련된 대상을 찾아보세요!").
+
+**User Acceptance Criteria 14**
+
+`Scenario` Start AR Game from Tutorial
+`Given` the user sees explanation about AR Game ("주변에서 나무와 관련된 대상을 찾아보세요!") with tester profile.
+`When` they click "시작하기" button.
+`Then` UI should switch to AR game successfully (Guide Modal disappears).
+
+**User Acceptance Criteria 15**
+
+`Scenario` Prevent Accidental Tutorial Exit
+`Given` the user sees explanation about AR Game ("주변에서 나무와 관련된 대상을 찾아보세요!") with tester profile.
+`When` they click any part of display excluding "시작하기" and "Bottom main bar".
+`Then` nothing should happen (no UI switch to any fragment, NO SIDE EFFECT).
+
+**User Acceptance Criteria 16**
+
+`Scenario` Access Full Saju Guide Tutorial
+`Given` the user sees the bottom of 'Home(홈)' tab.
+`When` they click "사주 가이드" button.
+`Then` the user should walk through all explanations in the '가이드' tab via `navigateToSajuGuideWithWalkthrough()`.
+
+**User Acceptance Criteria 17**
+
+`Scenario` Close Saju Guide and Return
+`Given` the user sees explanations in the '가이드' tab.
+`When` they click "닫기" button.
+`Then` the user should go back to main page before they clicked "사주 가이드" button.
+
+**User Acceptance Criteria 18**
+
+`Scenario` AR Tutorial Overlay (Detailed)
 `Given` a user navigates to the AR element collection feature via `ARFragment`.
 `When` they access the AR camera for the first time or request tutorial replay from `TodayFortuneFragment`.
 `Then` `TutorialOverlayFragment` should appear with Pokemon-style dialogue overlay.
 `And` `SpotlightOverlayView` should highlight specific UI elements.
 `And` the tutorial should explain press-and-hold scan, element detection, sphere collection mechanics, and daily mission objectives.
 
-**User Acceptance Criteria 4**
+**User Acceptance Criteria 19**
 
-`Scenario` User can replay tutorials via separated buttons
+`Scenario` Replay Tutorials via Separated Buttons
 `Given` a user is on `TodayFortuneFragment`.
 `When` they want to re-learn about the app.
 `Then` they should see two separated buttons: "사주 가이드" and "개운 튜토리얼".
@@ -232,34 +569,86 @@ As a new user, I want to understand how to use the app through an interactive tu
 `And` tapping "개운 튜토리얼" should reset AR tutorial flags and show `TutorialOverlayFragment`.
 `And` tapping close ("닫기") button on either tutorial returns user to the main page.
 
-#### 5.1.7 User Profile Management
+#### 5.1.8 User Profile Management
 
 **User Story**
-As a registered user, I want to view and edit my profile information including birth data, so that I can keep my Saju calculations accurate.
+As a registered user, I want to update my birth information in my profile so that the system can update my fortune accordingly.
 
 **User Acceptance Criteria 1**
 
-`Scenario` User views their profile
-`Given` a logged-in user navigates to the Profile tab (`ProfileFragment`).
-`When` the profile data is loaded via `/api/user/profile/` GET.
-`Then` they should see their nickname, birth date (solar/lunar), time (십이시), gender, and Four Pillars (간지).
+`Scenario` View User Profile
+`Given` a logged-in user is on the main screen.
+`When` they navigate to '프로필' tab.
+`Then` user profile should be displayed with name, birth date information, and element badges.
+`And` they should see their nickname, birth date (solar/lunar), time (십이시), gender, and Four Pillars (간지).
 `And` accumulated Chakra collection statistics (목·화·토·금·수) should be displayed with element icons.
-`And` clicking an element icon shows date and count of collected elements.
-`And` they should have options to edit profile, logout, or delete account (soft delete).
 
 **User Acceptance Criteria 2**
 
-`Scenario` User edits their profile
-`Given` a user is on the profile screen.
-`When` they tap the edit button and open `ProfileEditFragment` or `ProfileEditDialogFragment`.
-`And` they modify their birth information (date, calendar type, time units, gender).
-`And` they save the changes via `/api/user/profile/` PATCH.
+`Scenario` Navigate to Profile Edit Screen
+`Given` the user sees profile tab (page).
+`When` they click '프로필 수정하기' button.
+`Then` the user should navigate to profile edit screen via `ProfileEditFragment` or `ProfileEditDialogFragment`.
+
+**User Acceptance Criteria 3**
+
+`Scenario` Successfully Update Profile
+`Given` the user is on the profile edit screen with valid inputs (Nickname: "테스터", Birth: 2004-03-24 양력, Gender: 남성, Time: 자시).
+`When` they fill all fields and touch '프로필 저장' button.
 `Then` `UserProfileUpdateSerializer` should validate the input (nickname max 6 chars with InputFilter, uniqueness).
-`And` empty nickname shows toast "닉네임을 입력해주세요", exceeding 6 chars shows "닉네임은 최대 6자까지 입력 가능합니다".
+`And` profile should be saved successfully via `/api/user/profile/` PATCH.
 `And` `set_birth_date_and_calculate_saju()` should recalculate Four Pillars with calendar conversion.
 `And` existing `FortuneResult` entries should be invalidated on Saju changes.
+`And` the user should navigate to profile page.
+`And` the user can check modified profile info.
+
+**User Acceptance Criteria 4**
+
+`Scenario` Update Profile with Valid Nickname
+`Given` the user is on the profile edit screen with new nickname "새이름123".
+`When` they click '프로필 수정하기', change nickname and birth date, and save.
+`Then` profile should be updated successfully.
 `And` their daily fortune calculations should reflect the new birth data.
-`And` while new fortune is being generated, loading messages are shown: "운세를 생성하고 있습니다...", "AI가 당신의 사주와 오늘의 기운을 분석하고 있습니다.", "곧 맞춤형 조언을 제공해드리겠습니다."
+
+**User Acceptance Criteria 5**
+
+`Scenario` Profile Update Validation - Nickname Too Long
+`Given` the user is on the profile edit screen with new nickname "새이름1234" (7 characters).
+`When` they click '프로필 수정하기', change nickname and birth date, and save.
+`Then` invalid values should be rejected.
+`And` toast message "닉네임은 최대 6자까지 입력 가능합니다" should be shown.
+
+**User Acceptance Criteria 6**
+
+`Scenario` Profile Update Validation - Empty Nickname
+`Given` the user is on the profile edit screen with empty nickname.
+`When` they click '프로필 수정하기', change nickname and birth date, and save.
+`Then` invalid values should be rejected.
+`And` toast message "닉네임을 입력해주세요" should be shown.
+
+**User Acceptance Criteria 7**
+
+`Scenario` Profile Update with Fortune Regeneration
+`Given` the user has modified their profile with new birth data.
+`When` new fortune is being generated.
+`Then` loading messages should be shown: "운세를 생성하고 있습니다...", "AI가 당신의 사주와 오늘의 기운을 분석하고 있습니다.", "곧 맞춤형 조언을 제공해드리겠습니다."
+
+**User Acceptance Criteria 8**
+
+`Scenario` User Logout
+`Given` the user sees profile tab (page).
+`When` they click '로그아웃' button.
+`Then` the user should be logged out and returned to login screen.
+
+**User Acceptance Criteria 9**
+
+`Scenario` User Account Deletion
+`Given` the profile screen is displayed.
+`When` they touch '회원 탈퇴' button and confirm ("탈퇴").
+`Then` the user's account should be deleted (soft delete) and logged out.
+`And` the user should be returned to login screen.
+`And` all user data should be deleted.
+
 
 ## 6. Non-functional Requirements
 
