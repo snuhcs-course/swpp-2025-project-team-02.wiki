@@ -1399,15 +1399,15 @@ Unit & Integration test is performed
 
 ### Test Statistics
 
-| Category | Files | Description |
-|----------|-------|-------------|
-| Unit Tests | 36 | JVM-based tests in `/src/test/` |
-| Instrumented Tests | 32 | Device/emulator tests in `/src/androidTest/` |
-| Total Test Files | 68 | Combined Android test coverage |
+| Category | Files | Tests | Description |
+|----------|-------|-------|-------------|
+| Unit Tests | 59 | 1,162 | JVM-based tests in `/src/test/` |
+| Integration Tests | 37 | 647 | Device/emulator tests in `/src/androidTest/` |
+| Total Test Files | 96 | 1,809 | Combined Android test coverage |
 
 ### Coverage Goals
 
-- **Frontend**: 80%+ overall, excluding external VLM module (~545MB model files)
+- **Frontend**: 80%+ overall, excluding external VLM module and Google ARCore .java files (~545MB model files)
 
 
 ### Frontend Testing Strategy
@@ -1458,9 +1458,8 @@ open app/build/reports/index.html
 - **Exclusions**: R.class, BuildConfig, Tests, generated code, databinding, android framework
 
 ### Results
-- From previous results achieving 80% coverage, coverage fell down to 20% as debugging processes had included adhoc branching logics. This is planned to be covered after iteration 5.
-<img width="1187" height="400" alt="image" src="https://github.com/user-attachments/assets/ce09d3e4-f697-48da-899c-bcc0528ac71e" />
-<img width="814" height="484" alt="image" src="https://github.com/user-attachments/assets/50550361-6948-4e0f-a60e-0bf40f1e31b4" />
+- Acheived 80% coverage
+<img width="1151" height="333" alt="image" src="https://github.com/user-attachments/assets/3d70cc7b-0c1f-4834-9a2f-5b7a2623771b" />
 
 ---
 
