@@ -58,23 +58,7 @@ Our application integrates a sophisticated on-device Vision-Language Model (VLM)
 
 
 **VLM Model Preparation Pipeline:**
-```mermaid
-flowchart LR
-    subgraph Training["Model Training"]
-        A[SmolVLM2-500M] --> B[LoRA Fine-tuning]
-        C[COCO Dataset] --> D[GPT-4o Labels]
-        D --> B
-        B --> E[smolvlm_element_descriptive_q8.gguf<br/>436.8MB Q8]
-    end
-
-    subgraph Deployment["On-Device Deployment"]
-        E --> F[llama.cpp]
-        G[mmproj 108.8MB] --> F
-        F --> H[libllama.so<br/>ARM64]
-        H --> I[LLamaAndroid.kt<br/>JNI Bridge]
-        I --> J[SmolVLMManager<br/>Kotlin Flow]
-    end
-```
+<img width="719" height="176" alt="image" src="https://github.com/user-attachments/assets/11293ac9-93f3-4bc1-99ad-36673ca4844f" />
 
 **Runtime Detection & AR Rendering Pipeline:**
 ```mermaid
