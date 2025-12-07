@@ -30,7 +30,7 @@
 
 As of 2024, the Korean Saju (fortune-telling) market has grown to a scale of 1.4 to 3 trillion KRW. Platforms like Jeomsin have surpassed 15 million cumulative downloads and 1.64 million monthly active users (MAU). This reflects a growing interest among younger generations, especially Gen Z, who seek answers about their uncertain futures through fortune-telling. However, traditional Saju analysis remains inaccessible, relying on complex Chinese characters and abstract concepts that fail to provide practical advice.
 
-Fortuna bridges this gap by reinterpreting Saju through engaging daily interactions and offering methods to improve one's fortune(개운) on a more micro-level. Users identify which of the 5 elements (목화토금수) they lack everyday - which is based on a score calculated with 16 cells of 12간지). And they are guided to collect the lacking element by finding relevant objects around using AR game to make the daily fortune better. By completing these missions, they engage in an AR interaction to collect the "Chakra" for that attribute, thereby replenishing what they are missing. Through AR overlays and interactive elements, users capture snapshots of moments where they gathered the needed energy, transforming this process from mere data collection into an enjoyable experience. This approach encourages consistent user engagement while enabling a richer, more everyday, and participatory way to supplement one's fortune.
+Fortuna bridges this gap by reinterpreting Saju through engaging daily interactions and offering methods to improve one's fortune(개운) on a more everyday-life-level. Users identify which of the 5 elements (목화토금수) they lack everyday - which is based on a score calculated with 16 cells of 12간지. And they are guided to collect the lacking element by finding relevant objects around using AR game to make the daily fortune better. By completing these missions, they engage in an AR interaction to collect the "Chakra" for that attribute, thereby replenishing what they are missing. Through AR overlays and interactive elements, users capture snapshots of moments where they gathered the needed energy, transforming this process from mere data collection into an enjoyable experience. This approach encourages consistent user engagement while enabling a richer, more everyday, and participatory way to supplement one's fortune.
 
 Fortuna applies Object Detection technology to reinterpret traditional Saju concepts like 'Ohaeng' (the Five Elements, 오행) and 'Sipsin' (the Ten Gods, 십신) in a modern context. As a result, users not only receive clear, personalized guidance that connects ancient wisdom with their modern lifestyles but are also motivated to start with a sense of enjoyment by completing missions, especially when life feels challenging.
 
@@ -38,11 +38,11 @@ Fortuna functions as a "daily companion," transforming traditional fortune-telli
 
 ## 3. Customer
 
-Our target customers are GenZ users who check their daily fortune but often find traditional Saju difficult to use.
+Our target customers are GenZ users who check their daily fortune but often find traditional Saju difficult to use. This is why we focused on amusement of app itself, cuteness of the AR characters, and interactions between users and the app.
 
 **Primary customer segments include:**
 
-- **Existing fortune app users**: Users who regularly check apps like Jeomsin but struggle to apply generic fortune readings (e.g., "today's lucky color: blue") to their actual daily decisions and routines
+- **Existing fortune app users**: Users who regularly check apps like Jeomsin(점신) but struggle to apply generic fortune readings to their actual daily decisions and routines(e.g., "today's lucky color: blue").
 - **Casual fortune enthusiasts**: Users curious about Saju but intimidated by complex terminology and traditional interfaces
 - **People feel helpless because they just check their fortunes and think they can't improve it**
 
@@ -55,7 +55,9 @@ Complex Chinese characters and vague explanations make it hard for them to conne
 
 Compared to existing Saju services, Fortuna differentiates itself by combining accessibility, depth, and micro-level solutions to bring users peace of mind. 'Jeomsin' offers short, category-based fortunes such as business, love, or study luck, which are easy to read but overly simplistic. It often stops at generic advice, like suggesting a color for the day, or provides feedback in overly macroscopic and ambiguous sentences such as, "Don't take the easy route by following the trend; find your own unique item." Posteller, on the other hand, provides detailed interpretations rooted in the Manse Calendar, but its explanations rely heavily on technical Saju concepts that are difficult for most users to understand, and it lacks everyday guidance. Similarly, Shinhan Life delivers category-based fortunes across yearly, monthly, and daily scopes, but its content remains generalized, simple to consume, and non-actionable.
 
-Fortuna, while rooted in traditional Saju principles, provides personalized, data-driven daily guides and serves as a participatory fortune guide through "Chakra-collecting" actions using AR technology. As a game-like application, Fortuna allows users to supplement areas of deficient luck through AR interactions that make complex Saju concepts directly actionable, transforming fortune-telling from a passive act of 'reading' into an active 'daily practice.'
+Comparing to LLMs, such as ChatGPT, Google Gemini, and Claude, they even cannot calculate the Saju accurately due to lack of knowledge about the ancient Asian-culture-based concept 'Saju'. Wrong calculation can make absolutely different fortune and wrong individualization to user, which can harm the user experience.
+
+Fortuna, while rooted in traditional Saju principles, provides personalized, data-driven daily guides and serves as a participatory fortune guide through "Chakra-collecting" actions using AR technology with absolute accuracy of Saju. Moreover, as a game-like application, Fortuna allows users to supplement areas of deficient luck through AR interactions that make complex Saju concepts directly actionable, transforming fortune-telling from a passive act of 'reading' into an active 'daily practice.'
 
 ## 5. Functional Requirements
 
@@ -447,7 +449,7 @@ As a new user who wants to understand the core features of the app, I want to vi
 `Scenario` Wait for Fortune Generation with Loading Messages
 `Given` the user has just registered the profile and arrived at the main view.
 `When` the user waits for AI to create the new fortune.
-`Then` while waiting, placeholders should be displayed: "운세를 생성하고 있습니다... 잠시만 기다려주세요!", "AI가 당신의 사주와 오늘의 기운을 분석하고 있습니다.", "곧 맞춤형 조언을 제공해드리겠습니다."
+`Then` while waiting, placeholder should be displayed: "운세를 생성하고 있습니다... 잠시만 기다려주세요!"
 `And` after waiting a few seconds, the user should successfully see a new fortune advice card.
 
 **User Acceptance Criteria 4**
